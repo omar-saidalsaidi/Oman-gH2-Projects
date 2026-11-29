@@ -10,3 +10,7 @@
 - **Video prompts drawer**: frame-accurate Midjourney v6 (`--ar 9:16`) start/end keyframe prompts and Kling AI / Runway Gen-3 image-to-video and bridge prompts, with Copy, Copy all, Markdown and JSON export. The same content is in [`oman-flag-threads/PROMPTS.md`](oman-flag-threads/PROMPTS.md).
 
 Keyboard: `Space` play/pause · `R` replay · `M` mute · `P` prompts.
+
+## رحلة الهيدروجين الأخضر — Green Hydrogen Journey (educational game)
+
+`hydrogen-journey/index.html` is a single-file, offline educational simulation game (Arabic RTL by default and English). The player runs a hypothetical green-hydrogen chain in Oman: renewable power, electrolysis, green ammonia, storage, a voyage to South Korea, then direct use or cracking. It includes simple and advanced levels, editable assumptions, mass and energy balance checks, local saving and a printable results report. See [`hydrogen-journey/README.md`](hydrogen-journey/README.md).
