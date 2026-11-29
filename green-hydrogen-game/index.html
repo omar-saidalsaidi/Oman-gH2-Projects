@@ -14,12 +14,25 @@
    COLOUR sky blue ground, sun yellow, hydrogen green, Oman red accent, navy ink; certificate in green and gold
    TYPE Baloo Bhaijaan 2 (display) + Tajawal (text)
    LAYOUT laptop: toolbar + route on top, scene, guide panel beside it; phone: route, scene (8:5), then panel */
+/* bundled fonts (vendor/fonts) so the game works offline; Google Fonts stays as a fallback */
+@font-face{font-family:'GH Baloo';font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/baloo-bhaijaan-2-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'GH Baloo';font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/baloo-bhaijaan-2-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'GH Baloo';font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/baloo-bhaijaan-2-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'GH Baloo';font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/baloo-bhaijaan-2-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'GH Baloo';font-style:normal;font-weight:800;font-display:swap;src:url(vendor/fonts/baloo-bhaijaan-2-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'GH Baloo';font-style:normal;font-weight:800;font-display:swap;src:url(vendor/fonts/baloo-bhaijaan-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'GH Tajawal';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/tajawal-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'GH Tajawal';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/tajawal-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'GH Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/tajawal-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'GH Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/tajawal-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'GH Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/tajawal-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'GH Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/tajawal-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light;--sky:#8fd8ff;--sand:#f2cf86;--ink:#1d2a44;--sun:#ffc93c;--green:#1fa463;--green2:#d8f5e6;--red:#d62828;--card:#fff;--soft:#eef8ff;--gold:#c9a227}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:linear-gradient(#5ec8f5,#bfeaff);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,.disp,button,svg text{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:linear-gradient(#5ec8f5,#bfeaff);color:var(--ink);font:17px/1.6 "GH Tajawal",Tajawal,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.disp,button,svg text{font-family:"GH Baloo","Baloo Bhaijaan 2","GH Tajawal",Tajawal,sans-serif}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:max(10px,env(safe-area-inset-top,0px)) max(3vw,16px,env(safe-area-inset-right,0px)) 8px max(3vw,16px,env(safe-area-inset-left,0px))}
 h1{margin:0;font-size:clamp(22px,2.5vw,32px);line-height:1.05;color:#fff;text-shadow:0 3px 0 var(--ink);flex:1 1 200px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
@@ -44,7 +57,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:4px
 .say.bad{background:#ffe1dc}
 .clue{background:#fff7d6!important}
 .fact{background:#fff7d6;border-radius:18px;padding:10px 14px;border:3px dashed #e9b200}
-.fact b{font-family:"Baloo Bhaijaan 2";font-size:18px}
+.fact b{font-family:"GH Baloo","Baloo Bhaijaan 2";font-size:18px}
 .fact p{margin:2px 0 0}
 .big,.opt{font-size:19px;font-weight:700;border:3px solid var(--ink);border-radius:18px;padding:10px 16px;min-height:52px;cursor:pointer;background:var(--green);color:#fff;box-shadow:0 5px 0 var(--ink);touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .big:active,.opt:active,.big.hold{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
@@ -101,13 +114,15 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:4px
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .lv{border:3px solid var(--ink);border-radius:20px;background:#fff;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);font-size:18px;font-weight:800}
 .lv svg{width:64px;height:40px}
-.lv small{font-family:Tajawal;font-weight:500;font-size:14px;color:#55607a}
+.lv i{font-style:normal;font-size:14px;color:#a06d00}
+.lv small{font-family:"GH Tajawal",Tajawal;font-weight:500;font-size:14px;color:#55607a}
 .lv[aria-pressed=true]{background:var(--sun);box-shadow:0 4px 0 var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
 .chips span{background:var(--green2);border-radius:99px;padding:4px 12px;font-weight:700}
-.certwrap{background:#eef2f6;border-radius:16px;padding:10px;margin:10px 0}
-#cv{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 4px 16px #1d2a4433}
+.certwrap{background:#eef2f6;border-radius:16px;padding:10px;margin:8px 0}
+#cv{width:auto;max-width:100%;height:auto;max-height:min(46vh,560px);object-fit:contain;display:block;margin:0 auto;border-radius:6px;box-shadow:0 4px 16px #1d2a4433}
+.certwrap{display:flex;justify-content:center}
 .msg{min-height:1.6em;font-weight:700;color:var(--green)}
 .share{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;text-align:start}
 #qr{background:#fff;padding:10px;border:3px solid var(--ink);border-radius:16px;width:244px;height:244px;display:grid;place-items:center}
@@ -127,6 +142,7 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;order:
 .st{padding:4px 2px;font-size:15px}
 .share{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 }
+@media(max-height:620px){#cv{max-height:28vh}.card{padding:14px}.card h2{font-size:26px}}
 @media(max-width:460px){.levels{gap:6px}.lv{font-size:16px}.lv svg{width:48px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
 @page{size:A4 landscape;margin:0}
@@ -161,32 +177,49 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;order:
 const $=id=>document.getElementById(id);
 const stage=$('stage');
 const ART_URL='https://claude.ai/artifact/YKfjTT78pFA3TJXHz1tCiP';
+const PAGES_URL='https://omar-saidalsaidi.github.io/Oman-gH2-Projects/green-hydrogen-game/';
 
 /* ---------- text in both languages ---------- */
 const TX={
 ar:{title:'مغامرة الهيدروجين الأخضر',st:['الإنتاج','التخزين','النقل','الاستخدام'],lv:['مبتدئ','مستكشف','خبير'],age:['6 إلى 8 سنوات','9 إلى 11 سنة','12 إلى 14 سنة'],level:'المستوى',stars:'النجوم',share:'مشاركة',dyk:'هل تعلم؟',next:'المحطة التالية: ',getCert:'احصل على شهادتك',
  introT:'رحلة هيدرو',introP:'أنا هيدرو، جزيء هيدروجين صغير! ساعدني في رحلتي من الشمس والرياح في عُمان حتى المدينة، واجمع النجوم في كل محطة.',pick:'اختر مستواك',go:'ابدأ المغامرة',change:'غيّر المستوى',
- s1:{say:'اضغط على الشمس وتوربين الرياح لتوليد كهرباء نظيفة، ثم شغّل جهاز التحليل لتقسيم الماء.',sun:'رائع! الألواح الشمسية تحوّل ضوء الشمس إلى كهرباء.',cloud:'غيمة تغطي الشمس! الألواح تعطي كهرباء أقل. جرّب توربين الرياح.',turb:'ووش! الرياح تدير التوربين فيولّد كهرباء، حتى في الليل.',fac:'أوه! هذا المصنع يحرق الغاز ويُخرج ثاني أكسيد الكربون. هيدروجينه «رمادي». نحن نريد الأخضر!',bub:'فقاعات! الهيدروجين يخرج عند القطب السالب (−) والأكسجين عند القطب الموجب (+).',done:'أحسنت! صنعنا هيدروجيناً أخضر نظيفاً. لكن أين نضعه؟ هيا إلى محطة التخزين!',made:'الهيدروجين المُنتَج',run:'شغّل التحليل الكهربائي',power:'الكهرباء',fac2:'مصنع غاز',ely:'جهاز التحليل الكهربائي',water:'ماء H₂O'},
- s2:{introP:'الهيدروجين غاز خفيف ويأخذ مكاناً كبيراً. لنضغطه في خزان سيارة! اضغط باستمرار على الزر حتى يصل المؤشر إلى المنطقة الخضراء (700 بار) ثم ارفع إصبعك.',introC:'طريقة أخرى: نبرّده كثيراً حتى يصبح سائلاً! اضغط باستمرار حتى تصل الحرارة إلى حوالي −253 درجة مئوية.',btnP:'اضغط باستمرار لضخ الغاز',btnC:'اضغط باستمرار للتبريد',gP:'مقياس الضغط',gC:'مقياس الحرارة',bar:' بار',tank:r=>'خزان الهيدروجين · الجولة '+r+' من 2',overP:'أكثر من اللازم! فتح صمّام الأمان وأخرج الغاز. جرّب مرة أخرى وارفع إصبعك عند المنطقة الخضراء.',overC:'برد زائد عن الحاجة يهدر الطاقة! لنبدأ من جديد ونتوقف عند المنطقة الخضراء.',okP:'ممتاز! الخزان ممتلئ بضغط 700 بار. الآن جولة التبريد...',done:'رائع! أصبح الهيدروجين سائلاً بارداً جداً. تعلّمت طريقتين للتخزين: الضغط والتبريد. هيا إلى النقل!',more:'جيد، استمر! اضغط مرة أخرى حتى تصل إلى المنطقة الخضراء.'},
- s3:{say:'خط الأنابيب مكسور! اضغط على قطع الأنابيب لتدويرها، وصِل المصنع الأخضر (يمين) بالمدينة (يسار).',line:'حالة الخط',off:'غير متصل',on:'متصل!',ok:'وصل الهيدروجين إلى المدينة عبر الأنبوب! والآن: ما أفضل وسيلة نقل في كل حالة؟',tile:'أنبوب، اضغط للتدوير',qn:(i,n)=>'سؤال '+i+' من '+n+': ',wrong:'فكّر مرة أخرى: كم المسافة؟ وهل يوجد بحر أو طريق؟',done:'أحسنت! أنت خبير نقل الهيدروجين. هيا نرى أين نستخدمه!',lab:{pipe:'أنبوب',truck:'شاحنة',ship:'سفينة'},
+ s1:{say:'اضغط على الشمس وتوربين الرياح لتوليد كهرباء نظيفة، ثم شغّل جهاز التحليل لتقسيم الماء.',sun:'رائع! الألواح الشمسية تحوّل ضوء الشمس إلى كهرباء.',cloud:'غيمة تغطي الشمس! الألواح تعطي كهرباء أقل. جرّب توربين الرياح.',turb:'ووش! الرياح تدير التوربين فيولّد كهرباء، حتى في الليل.',fac:'أوه! هذا المصنع يصنع الهيدروجين من الغاز الطبيعي ويُطلق ثاني أكسيد الكربون، لذلك يسمّى «رمادياً». نحن نريد الأخضر!',bub:'فقاعات! الهيدروجين يخرج عند القطب السالب (−) والأكسجين عند القطب الموجب (+).',done:'أحسنت! صنعنا هيدروجيناً أخضر نظيفاً. لكن أين نضعه؟ هيا إلى محطة التخزين!',made:'الهيدروجين المُنتَج',run:'شغّل التحليل الكهربائي',power:'الكهرباء',fac2:'مصنع غاز',ely:'جهاز التحليل الكهربائي',water:'ماء H₂O'},
+ s2:{introP:'الهيدروجين غاز خفيف ويأخذ مكاناً كبيراً. لنضغطه في خزان سيارة! اضغط باستمرار على الزر حتى يصل المؤشر إلى المنطقة الخضراء (700 بار) ثم ارفع إصبعك.',introC:'طريقة أخرى: نبرّده كثيراً حتى يصبح سائلاً! اضغط باستمرار حتى تصل الحرارة إلى حوالي 253 درجة مئوية تحت الصفر.',btnP:'اضغط باستمرار لضخ الغاز',btnC:'اضغط باستمرار للتبريد',gP:'مقياس الضغط',gC:'مقياس الحرارة',bar:' بار',tank:r=>'خزان الهيدروجين · الجولة '+r+' من 2',overP:'تجاوزت الحد الآمن! في الحقيقة تتوقف محطة التعبئة تلقائياً عند الحد الآمن. لنبدأ من جديد ونتوقف في المنطقة الخضراء.',overC:'بارد أكثر من اللازم! عند 259 درجة تحت الصفر تقريباً يتجمّد الهيدروجين، والتبريد الزائد يهدر الطاقة. لنبدأ من جديد.',okP:'ممتاز! الخزان ممتلئ بضغط 700 بار. الآن جولة التبريد...',done:'رائع! أصبح الهيدروجين سائلاً بارداً جداً. تعلّمت طريقتين للتخزين: الضغط والتبريد. هيا إلى النقل!',more:'جيد، استمر! اضغط مرة أخرى حتى تصل إلى المنطقة الخضراء.'},
+ s3:{say:'خط الأنابيب مكسور! اضغط على قطع الأنابيب لتدويرها، وصِل المصنع الأخضر (يمين) بالمدينة (يسار).',line:'حالة الخط',off:'غير متصل',on:'متصل!',ok:'وصل الهيدروجين إلى المدينة عبر الأنبوب! والآن: ما أفضل وسيلة نقل في كل حالة؟',tile:'أنبوب، اضغط للتدوير',qn:(i,n)=>'سؤال '+i+' من '+n+': ',wrong:'فكّر مرة أخرى: كم المسافة؟ وهل يوجد بحر أو طريق؟',done:'أحسنت! أصبحت تعرف أفضل طرق نقل الهيدروجين. هيا نرى أين نستخدمه!',lab:{pipe:'أنبوب',truck:'شاحنة',ship:'سفينة'},
   Q:[{q:'مصنع قريب في المنطقة الصناعية بالدقم يحتاج الهيدروجين كل يوم. ما الأفضل؟',a:'pipe',why:'صحيح! الأنبوب ينقل كميات كبيرة باستمرار للمسافات القريبة.'},{q:'محطة تعبئة سيارات في مدينة لا تصلها الأنابيب. كيف نوصله؟',a:'truck',why:'صحيح! الشاحنة تحمل أسطوانات مضغوطة إلى أي مكان فيه طريق.'},{q:'نريد تصدير الهيدروجين إلى بلاد بعيدة عبر البحر.',a:'ship',why:'صحيح! السفينة تنقله لمسافات طويلة، سائلاً أو على شكل أمونيا.'},{q:'مدرسة في قرية جبلية تحتاج كمية صغيرة لمختبر العلوم مرة واحدة في الشهر.',a:'truck',why:'صحيح! لكمية صغيرة ومرة واحدة، لا نبني أنبوباً كاملاً؛ الشاحنة أنسب.'}]},
  s4:{say:'المدينة تحتاج طاقة نظيفة! اقرأ اللغز ثم اضغط على المكان الصحيح في الصورة لتوصل له الهيدروجين.',lit:'أماكن مضاءة',wrong:'ليس هذا. اقرأ اللغز مرة أخرى وابحث عن الكلمات المهمة.',done:'أضأت المدينة كلها بالهيدروجين الأخضر! انظر كيف تعمل خلية الوقود: هيدروجين + أكسجين = كهرباء + ماء.',fc:'خلية وقود',fcOut:'كهرباء + ماء',
   name:{bus:'حافلة مدرسية',steel:'مصنع الحديد',farm:'مزرعة',ship:'سفينة',power:'محطة كهرباء'},
-  clue:{bus:['أنقل الطلاب إلى المدرسة. داخلي خلية وقود تحوّل الهيدروجين إلى كهرباء، ولا يخرج مني إلا بخار الماء. من أنا؟','صحيح! حافلة الهيدروجين هادئة ونظيفة، وعادمها ماء فقط.'],steel:['أصنع الحديد للمباني والجسور. كنت أستخدم الفحم، والآن يمكنني استخدام الهيدروجين فأقلل الدخان كثيراً. من أنا؟','صحيح! «الحديد الأخضر» يُصنع بالهيدروجين بدل الفحم.'],farm:['أحتاج السماد لتنمو نباتاتي. السماد يُصنع من الأمونيا، والأمونيا تُصنع من الهيدروجين والنيتروجين. من أنا؟','صحيح! الهيدروجين الأخضر يساعد في صنع سماد للمزارع.'],ship:['أعبر البحار الواسعة، وأريد وقوداً نظيفاً مثل الأمونيا الخضراء المصنوعة من الهيدروجين. من أنا؟','صحيح! السفن يمكن أن تستخدم وقوداً من الهيدروجين بدل النفط.'],power:['في الليل تغيب الشمس، لكن الناس يحتاجون الكهرباء. أحوّل الهيدروجين المخزّن نهاراً إلى كهرباء ليلاً. من أنا؟','صحيح! الهيدروجين يخزّن طاقة الشمس لنستعملها في الليل.']}},
- facts:[['التحليل الكهربائي يقسم جزيء الماء H₂O إلى هيدروجين H₂ وأكسجين O₂.','يُسمّى الهيدروجين «أخضر» عندما تأتي الكهرباء من الشمس أو الرياح، فلا يخرج دخان.','عُمان فيها شمس قوية طوال السنة ورياح قوية في ظفار والدقم، لذلك هي مكان رائع لصنع الهيدروجين الأخضر.','نحتاج حوالي 9 لترات من الماء لصنع كيلوغرام واحد من الهيدروجين. في عُمان يمكن تحلية ماء البحر لذلك.','الهيدروجين أخف عنصر في الكون كله، وهو أيضاً الأكثر انتشاراً فيه.','تطمح عُمان لإنتاج حوالي مليون طن من الهيدروجين الأخضر كل سنة بحلول عام 2030.'],['خزان سيارة الهيدروجين يحفظ الغاز بضغط 700 بار، أي حوالي 700 مرة ضغط الهواء من حولنا.','يصبح الهيدروجين سائلاً عند −253 درجة مئوية، وهذا من أبرد الأشياء على الأرض!','يمكن ربط الهيدروجين مع النيتروجين لصنع الأمونيا، وهي أسهل في التخزين والنقل.','الخزانات مصنوعة من ألياف قوية جداً ولها صمّام أمان يُخرج الغاز إذا زاد الضغط.','يمكن تخزين كميات ضخمة من الهيدروجين في كهوف ملحية عميقة تحت الأرض.'],['الأنابيب تنقل الهيدروجين مثل طريق سريع للغاز، بكميات كبيرة وبدون توقف.','الشاحنات تحمل الهيدروجين في أسطوانات مضغوطة إلى محطات التعبئة.','السفن تنقل الهيدروجين بعيداً عبر البحار، سائلاً أو على شكل أمونيا.','ميناء الدقم وميناء صلالة في عُمان قريبان من طرق السفن العالمية، وهذا يسهّل التصدير.'],['خلية الوقود تجمع الهيدروجين مع أكسجين الهواء، فتنتج كهرباء وماء فقط.','الهيدروجين يُستخدم في صنع الأمونيا، ومنها تُصنع الأسمدة التي تساعد على إطعام مليارات الناس.','يمكن تخزين كهرباء الشمس على شكل هيدروجين، ثم استخدامها في الليل.','استبدال الفحم بالهيدروجين في مصانع الحديد يقلل التلوث بدرجة كبيرة.']],
+  clue:{bus:['أنقل الطلاب إلى المدرسة. داخلي خلية وقود تحوّل الهيدروجين إلى كهرباء، ولا يخرج مني إلا بخار الماء. من أنا؟','صحيح! حافلة الهيدروجين هادئة ونظيفة، وعادمها ماء فقط.'],steel:['أصنع الحديد للمباني والجسور. كنت أستخدم الفحم، والآن يمكنني استخدام الهيدروجين فأقلل الدخان كثيراً. من أنا؟','صحيح! «الحديد الأخضر» يُصنع بالهيدروجين بدل الفحم.'],farm:['أحتاج السماد لتنمو نباتاتي. السماد يُصنع من الأمونيا، والأمونيا تُصنع من الهيدروجين والنيتروجين. من أنا؟','صحيح! الهيدروجين الأخضر يساعد في صنع سماد للمزارع.'],ship:['أعبر البحار الواسعة، وأريد وقوداً أنظف مثل الأمونيا الخضراء المصنوعة من الهيدروجين. من أنا؟','صحيح! يمكن للسفن مستقبلاً استخدام وقود مصنوع من الهيدروجين بدل النفط.'],power:['في الليل تغيب الشمس، لكن الناس يحتاجون الكهرباء. أحوّل الهيدروجين المخزّن نهاراً إلى كهرباء ليلاً. من أنا؟','صحيح! الهيدروجين يخزّن طاقة الشمس لنستعملها في الليل.']}},
+ facts:[['التحليل الكهربائي يقسم جزيء الماء H₂O إلى هيدروجين H₂ وأكسجين O₂.','يُسمّى الهيدروجين «أخضر» عندما تأتي الكهرباء من الشمس أو الرياح، فلا يخرج دخان.','عُمان فيها شمس قوية طوال السنة ورياح قوية في ظفار والدقم، لذلك هي مكان رائع لصنع الهيدروجين الأخضر.','نحتاج 9 لترات من الماء على الأقل لصنع كيلوغرام واحد من الهيدروجين، والمصانع الحقيقية تحتاج أكثر. في عُمان يمكن تحلية ماء البحر لذلك.','الهيدروجين أخف عنصر في الكون كله، وهو أيضاً الأكثر انتشاراً فيه.','تهدف عُمان لإنتاج مليون طن على الأقل من الهيدروجين المتجدد كل سنة بحلول عام 2030.'],['خزان سيارة الهيدروجين يحفظ الغاز بضغط 700 بار، أي حوالي 700 مرة ضغط الهواء من حولنا.','يصبح الهيدروجين سائلاً عند 253 درجة مئوية تحت الصفر، وهذا أبرد بكثير من أي مكان طبيعي على الأرض!','يمكن ربط الهيدروجين مع النيتروجين لصنع الأمونيا، وهي أسهل في التخزين والنقل.','الخزانات مصنوعة من ألياف قوية جداً، ومحطة التعبئة تراقب الضغط وتتوقف عند الحد الآمن.','يمكن تخزين كميات ضخمة من الهيدروجين في كهوف ملحية عميقة تحت الأرض.'],['الأنابيب تنقل الهيدروجين مثل طريق سريع للغاز، بكميات كبيرة وبدون توقف.','الشاحنات تحمل الهيدروجين في أسطوانات مضغوطة إلى محطات التعبئة.','السفن تنقل الهيدروجين بعيداً عبر البحار، سائلاً أو على شكل أمونيا.','ميناء الدقم وميناء صلالة في عُمان قريبان من طرق السفن العالمية، وهذا يسهّل التصدير.'],['خلية الوقود تجمع الهيدروجين مع أكسجين الهواء، فتنتج كهرباء وماء وقليلاً من الحرارة، بدون دخان.','الهيدروجين يُستخدم في صنع الأمونيا، ومنها تُصنع الأسمدة التي تساعد على إطعام مليارات الناس.','يمكن تخزين كهرباء الشمس على شكل هيدروجين، ثم استخدامها في الليل.','استبدال الفحم بالهيدروجين في مصانع الحديد يقلل انبعاثات ثاني أكسيد الكربون بدرجة كبيرة.']],
+
+ factsB:[['نصنع الهيدروجين من الماء والكهرباء.','الشمس والرياح تعطينا كهرباء نظيفة بلا دخان.','في عُمان شمس قوية ورياح كثيرة.'],['الهيدروجين غاز خفيف جداً، أخف من الهواء.','نحفظ الهيدروجين في خزانات قوية جداً.','عندما نبرّد الهيدروجين كثيراً جداً يصبح سائلاً.'],['الأنابيب تنقل الهيدروجين مثل خرطوم الماء.','الشاحنات تنقل الهيدروجين إلى المدن.','السفن تنقل الهيدروجين عبر البحر إلى بلاد بعيدة.'],['حافلة الهيدروجين لا يخرج منها إلا الماء.','الهيدروجين يساعد في صنع السماد للنباتات.','الهيدروجين يمكن أن يعطينا كهرباء في الليل.']],
+ factsX:[['المعادلة: 2H₂O → 2H₂ + O₂، لذلك يكون حجم الهيدروجين الخارج ضعف حجم الأكسجين.','9 لترات من الماء لكل كيلوغرام هيدروجين هي الحد الأدنى كيميائياً؛ المصانع تحتاج ماءً إضافياً للتنقية والتبريد.','حسب تقرير الوكالة الدولية للطاقة (2023): تهدف عُمان إلى مليون طن على الأقل سنوياً بحلول 2030، و3.75 مليون طن بحلول 2040، و8.5 مليون طن بحلول 2050.','خصّصت عُمان أكثر من 50 ألف كيلومتر مربع في محافظتي الوسطى وظفار لمشاريع الهيدروجين الأخضر.'],['يتجمّد الهيدروجين عند حوالي 259 درجة تحت الصفر، لذلك يبقى سائلاً في مجال ضيق قرب 253 درجة تحت الصفر.','تسييل الهيدروجين يستهلك طاقة كبيرة، وهذا أحد أسباب تحويله إلى أمونيا قبل نقله.'],['الأمونيا NH₃ تصبح سائلة عند حوالي 33 درجة تحت الصفر فقط، وهذا أسهل بكثير من 253 درجة تحت الصفر.','توقعت الوكالة الدولية للطاقة أن تصبح عُمان سادس أكبر مصدّر للهيدروجين في العالم والأكبر في الشرق الأوسط بحلول 2030.'],['في صناعة الحديد بالهيدروجين: Fe₂O₃ + 3H₂ → 2Fe + 3H₂O، فيخرج بخار ماء بدل ثاني أكسيد الكربون.','كل تحويل للطاقة يضيّع جزءاً منها: من كهرباء إلى هيدروجين ثم إلى كهرباء مرة أخرى، نسترجع أقل مما استخدمنا.']],
+ chkT:'سؤال المحطة',
+ chk:[[{q:'ماذا نقسم لنحصل على الهيدروجين؟',o:['الماء','الرمل','الحليب'],a:0,why:'صحيح! نقسم الماء بالكهرباء فنحصل على هيدروجين وأكسجين.'},{q:'الهيدروجين في الهواء العادي يكون:',o:['حجراً','غازاً','عصيراً'],a:1,why:'صحيح! هو غاز خفيف جداً، لذلك نضغطه أو نبرّده لنحفظه.'},{q:'ما الذي ينقل الهيدروجين عبر البحر؟',o:['دراجة','طائرة ورقية','سفينة'],a:2,why:'صحيح! السفن تنقل الهيدروجين إلى بلاد بعيدة.'},{q:'ماذا يخرج من حافلة الهيدروجين؟',o:['دخان أسود','ماء','رمل'],a:1,why:'صحيح! حافلة الهيدروجين لا يخرج منها إلا الماء.'}],
+  [{q:'لماذا نسمّي هذا الهيدروجين «أخضر»؟',o:['لأن لونه أخضر','لأن كهرباءه من الشمس والرياح','لأنه يُصنع في الحدائق'],a:1,why:'صحيح! الهيدروجين غاز بلا لون؛ كلمة «أخضر» تعني أن الكهرباء المستخدمة نظيفة.'},{q:'عند أي درجة حرارة يصبح الهيدروجين سائلاً؟',o:['0 درجة','100 درجة','253 درجة تحت الصفر'],a:2,why:'صحيح! عند 253 درجة تحت الصفر تقريباً يصبح الهيدروجين سائلاً.'},{q:'لماذا يُحوَّل الهيدروجين غالباً إلى أمونيا قبل شحنه بعيداً؟',o:['لأنها أسهل في النقل والتخزين','لأنها أخف من الهيدروجين','لأنها لا تحتاج سفناً'],a:0,why:'صحيح! الأمونيا تصبح سائلة عند حوالي 33 درجة تحت الصفر فقط، وهذا أسهل بكثير من 253 درجة تحت الصفر.'},{q:'خلية الوقود تجمع الهيدروجين مع ماذا لتنتج الكهرباء؟',o:['الملح','الأكسجين','ثاني أكسيد الكربون'],a:1,why:'صحيح! الهيدروجين + الأكسجين = كهرباء + ماء.'}],
+  [{q:'في التحليل الكهربائي للماء، كم جزيء هيدروجين يتكوّن مقابل كل جزيء أكسجين؟',o:['1','2','3'],a:1,why:'صحيح! 2H₂O → 2H₂ + O₂، لذلك فقاعات الهيدروجين ضعف فقاعات الأكسجين.'},{q:'لماذا نحتاج ضغطاً عالياً أو تبريداً شديداً لتخزين الهيدروجين؟',o:['لأنه ثقيل جداً','لأن كثافته منخفضة جداً فيشغل حجماً كبيراً','لأنه سائل في درجة حرارة الغرفة'],a:1,why:'صحيح! الهيدروجين أخف عنصر، فيشغل حجماً كبيراً جداً إذا لم نضغطه أو نسيّله.'},{q:'بأي شكل يتوقع تقرير الوكالة الدولية للطاقة أن تصدّر عُمان الهيدروجين في البداية؟',o:['أمونيا','أسطوانات صغيرة','هيدروجين صلب'],a:0,why:'صحيح! يتوقع تقرير الوكالة (2023) أن تبدأ الصادرات على شكل أمونيا.'},{q:'صنع الحديد بالهيدروجين بدل الفحم يقلّل انبعاث أي غاز؟',o:['الأكسجين','الهيليوم','ثاني أكسيد الكربون'],a:2,why:'صحيح! يتحد الهيدروجين مع أكسجين خام الحديد فيخرج بخار ماء بدل ثاني أكسيد الكربون.'}]],
+ progress:'تقدّمك',
  sh:{t:'شارك اللعبة',p:'امسح الرمز بكاميرا الهاتف، أو انسخ الرابط وأرسله لأصدقائك ومعلميك.',copy:'نسخ الرابط',copied:'تم نسخ الرابط!',copyFail:'حدّد الرابط وانسخه يدوياً.',wa:'واتساب',native:'مشاركة عبر الهاتف',qr:'حفظ رمز QR',close:'إغلاق',msg:'العب «مغامرة الهيدروجين الأخضر» وتعلّم عن الطاقة النظيفة: '},
  c:{head:'شهادتك جاهزة!',name:'اكتب اسمك كما تريده على الشهادة',ph:'اسم البطل',png:'حفظ صورة',pdf:'حفظ PDF للطباعة',print:'طباعة',again:'العب من جديد',close:'إغلاق',saved:'تم الحفظ.',fail:'تعذّر الحفظ هنا. افتح اللعبة في المتصفح وحاول مرة أخرى.',making:'جارٍ تجهيز الملف...',
-  title:'شهادة إتمام',sub:'مهندس الهيدروجين الأخضر الصغير',to:'تُمنح هذه الشهادة بكل فخر إلى',b1:l=>'تقديراً لإتمامه رحلة الهيدروجين الأخضر بنجاح في مستوى «'+l+'»',b2:'وتعلّمه إنتاج الهيدروجين الأخضر وتخزينه ونقله واستخدامه',score:(s)=>s+' من 12 نجمة',date:'التاريخ',sign:'هيدرو',signL:'مرشد الرحلة',id:'رقم الشهادة',game:'مغامرة الهيدروجين الأخضر'}},
+  title:'شهادة إتمام',sub:'برنامج المهندس الصغير للهيدروجين الأخضر',to:'تُمنح هذه الشهادة بكل فخر إلى',b1:l=>'تقديراً لإتمام رحلة الهيدروجين الأخضر بنجاح في مستوى «'+l+'»',b2:'والتعرّف على إنتاج الهيدروجين الأخضر وتخزينه ونقله واستخدامه',score:(s)=>s+' من 12 نجمة',date:'التاريخ',sign:'هيدرو',signL:'مرشد الرحلة',id:'رقم الشهادة',game:'مغامرة الهيدروجين الأخضر'}},
 en:{title:'Green Hydrogen Adventure',st:['Production','Storage','Transport','Use'],lv:['Beginner','Explorer','Expert'],age:['ages 6 to 8','ages 9 to 11','ages 12 to 14'],level:'Level',stars:'Stars',share:'Share',dyk:'Did you know?',next:'Next station: ',getCert:'Get your certificate',
  introT:"Hydro's Journey",introP:"I'm Hydro, a little hydrogen molecule! Help me travel from Oman's sun and wind all the way to the city, and collect stars at every station.",pick:'Choose your level',go:'Start the adventure',change:'Change level',
- s1:{say:'Tap the sun and the wind turbine to make clean electricity, then run the electrolyser to split water.',sun:'Great! Solar panels turn sunlight into electricity.',cloud:'A cloud is covering the sun! The panels make less power. Try the wind turbine.',turb:'Whoosh! Wind spins the turbine and makes electricity, even at night.',fac:'Oops! This plant burns gas and releases carbon dioxide. Its hydrogen is "grey". We want green!',bub:'Bubbles! Hydrogen comes out at the negative electrode (−) and oxygen at the positive one (+).',done:"Well done! We made clean green hydrogen. But where do we keep it? On to the storage station!",made:'Hydrogen made',run:'Run the electrolyser',power:'Power',fac2:'Gas plant',ely:'Electrolyser',water:'Water H₂O'},
- s2:{introP:"Hydrogen is a light gas that takes up lots of space. Let's squeeze it into a car tank! Press and hold the button until the needle reaches the green zone (700 bar), then let go.",introC:"Another way: cool it down until it turns into a liquid! Press and hold until the temperature reaches about −253 °C.",btnP:'Press and hold to pump',btnC:'Press and hold to cool',gP:'Pressure gauge',gC:'Thermometer',bar:' bar',tank:r=>'Hydrogen tank · round '+r+' of 2',overP:'Too much! The safety valve let the gas out. Try again and let go in the green zone.',overC:'Colder than needed wastes energy! Start again and stop in the green zone.',okP:'Excellent! The tank is full at 700 bar. Now the cooling round...',done:'Amazing! The hydrogen is now a super-cold liquid. You learned two ways to store it: squeezing and cooling. On to transport!',more:'Good, keep going! Press again until you reach the green zone.'},
- s3:{say:'The pipeline is broken! Tap the pipe pieces to turn them and connect the green plant (right) to the city (left).',line:'Pipeline',off:'Not connected',on:'Connected!',ok:'Hydrogen reached the city through the pipe! Now: what is the best way to move it in each case?',tile:'Pipe, tap to turn',qn:(i,n)=>'Question '+i+' of '+n+': ',wrong:'Think again: how far is it? Is there a sea or a road?',done:"Well done! You're a hydrogen transport expert. Let's see where we use it!",lab:{pipe:'Pipeline',truck:'Truck',ship:'Ship'},
+ s1:{say:'Tap the sun and the wind turbine to make clean electricity, then run the electrolyser to split water.',sun:'Great! Solar panels turn sunlight into electricity.',cloud:'A cloud is covering the sun! The panels make less power. Try the wind turbine.',turb:'Whoosh! Wind spins the turbine and makes electricity, even at night.',fac:'Oops! This plant makes hydrogen from natural gas and releases carbon dioxide, so it is called "grey". We want green!',bub:'Bubbles! Hydrogen comes out at the negative electrode (−) and oxygen at the positive one (+).',done:"Well done! We made clean green hydrogen. But where do we keep it? On to the storage station!",made:'Hydrogen made',run:'Run the electrolyser',power:'Power',fac2:'Gas plant',ely:'Electrolyser',water:'Water H₂O'},
+ s2:{introP:"Hydrogen is a light gas that takes up lots of space. Let's squeeze it into a car tank! Press and hold the button until the needle reaches the green zone (700 bar), then let go.",introC:"Another way: cool it down until it turns into a liquid! Press and hold until the temperature reaches about ⁦−⁠253 °C⁩.",btnP:'Press and hold to pump',btnC:'Press and hold to cool',gP:'Pressure gauge',gC:'Thermometer',bar:' bar',tank:r=>'Hydrogen tank · round '+r+' of 2',overP:'Over the safe limit! In real life the filling station stops by itself at the safe limit. Start again and stop in the green zone.',overC:'Too cold! Below about ⁦−⁠259 °C⁩ hydrogen freezes, and extra cooling wastes energy. Start again.',okP:'Excellent! The tank is full at 700 bar. Now the cooling round...',done:'Amazing! The hydrogen is now a super-cold liquid. You learned two ways to store it: squeezing and cooling. On to transport!',more:'Good, keep going! Press again until you reach the green zone.'},
+ s3:{say:'The pipeline is broken! Tap the pipe pieces to turn them and connect the green plant (right) to the city (left).',line:'Pipeline',off:'Not connected',on:'Connected!',ok:'Hydrogen reached the city through the pipe! Now: what is the best way to move it in each case?',tile:'Pipe, tap to turn',qn:(i,n)=>'Question '+i+' of '+n+': ',wrong:'Think again: how far is it? Is there a sea or a road?',done:"Well done! Now you know the best ways to move hydrogen. Let's see where we use it!",lab:{pipe:'Pipeline',truck:'Truck',ship:'Ship'},
   Q:[{q:'A nearby factory in the Duqm industrial zone needs hydrogen every day. What is best?',a:'pipe',why:'Right! A pipeline moves large amounts non-stop over short distances.'},{q:'A car filling station in a town with no pipeline. How do we get it there?',a:'truck',why:'Right! A truck carries pressurised cylinders anywhere there is a road.'},{q:'We want to export hydrogen to faraway countries across the sea.',a:'ship',why:'Right! Ships carry it over long distances, as a liquid or as ammonia.'},{q:'A school in a mountain village needs a small amount for its science lab once a month.',a:'truck',why:'Right! For a small amount once in a while, we don’t build a whole pipeline; a truck fits better.'}]},
  s4:{say:'The city needs clean energy! Read the riddle, then tap the right place in the picture to send it hydrogen.',lit:'Places powered',wrong:'Not this one. Read the riddle again and look for the key words.',done:'You powered the whole city with green hydrogen! See how a fuel cell works: hydrogen + oxygen = electricity + water.',fc:'Fuel cell',fcOut:'Electricity + water',
   name:{bus:'School bus',steel:'Steel plant',farm:'Farm',ship:'Ship',power:'Power station'},
-  clue:{bus:['I take students to school. My fuel cell turns hydrogen into electricity, and only water vapour comes out of me. Who am I?','Right! A hydrogen bus is quiet and clean; its exhaust is just water.'],steel:['I make steel for buildings and bridges. I used to burn coal, but now I can use hydrogen and make much less smoke. Who am I?','Right! "Green steel" is made with hydrogen instead of coal.'],farm:['My plants need fertiliser to grow. Fertiliser is made from ammonia, and ammonia is made from hydrogen and nitrogen. Who am I?','Right! Green hydrogen helps make fertiliser for farms.'],ship:['I cross wide oceans and want clean fuel like green ammonia made from hydrogen. Who am I?','Right! Ships can run on hydrogen-based fuel instead of oil.'],power:['At night the sun is gone, but people still need electricity. I turn hydrogen stored during the day into power at night. Who am I?','Right! Hydrogen stores the sun’s energy so we can use it at night.']}},
- facts:[['Electrolysis splits a water molecule, H₂O, into hydrogen (H₂) and oxygen (O₂).','Hydrogen is called "green" when the electricity comes from the sun or wind, so there is no smoke.','Oman has strong sunshine all year and strong winds in Dhofar and Duqm, which makes it a great place to make green hydrogen.','It takes about 9 litres of water to make 1 kilogram of hydrogen. In Oman, seawater can be desalinated for this.','Hydrogen is the lightest element in the universe, and also the most common one.','Oman aims to produce about one million tonnes of green hydrogen every year by 2030.'],['A hydrogen car tank keeps the gas at 700 bar, about 700 times the pressure of the air around us.','Hydrogen turns into a liquid at −253 °C, one of the coldest things on Earth!','Hydrogen can be joined with nitrogen to make ammonia, which is easier to store and ship.','Tanks are made of super-strong fibres and have a safety valve that releases gas if the pressure gets too high.','Huge amounts of hydrogen can be stored in deep salt caverns underground.'],['Pipelines move hydrogen like a motorway for gas: large amounts, non-stop.','Trucks carry hydrogen in pressurised cylinders to filling stations.','Ships carry hydrogen across the seas, as a liquid or as ammonia.','Oman’s ports at Duqm and Salalah are close to global shipping routes, which makes exporting easier.'],['A fuel cell combines hydrogen with oxygen from the air and makes only electricity and water.','Hydrogen is used to make ammonia, and ammonia makes the fertilisers that help feed billions of people.','Solar electricity can be stored as hydrogen and used later at night.','Using hydrogen instead of coal in steel plants cuts pollution a lot.']],
+  clue:{bus:['I take students to school. My fuel cell turns hydrogen into electricity, and only water vapour comes out of me. Who am I?','Right! A hydrogen bus is quiet and clean; its exhaust is just water.'],steel:['I make steel for buildings and bridges. I used to burn coal, but now I can use hydrogen and make much less smoke. Who am I?','Right! "Green steel" is made with hydrogen instead of coal.'],farm:['My plants need fertiliser to grow. Fertiliser is made from ammonia, and ammonia is made from hydrogen and nitrogen. Who am I?','Right! Green hydrogen helps make fertiliser for farms.'],ship:['I cross wide oceans and want a cleaner fuel like green ammonia made from hydrogen. Who am I?','Right! In the future, ships can run on hydrogen-based fuel instead of oil.'],power:['At night the sun is gone, but people still need electricity. I turn hydrogen stored during the day into power at night. Who am I?','Right! Hydrogen stores the sun’s energy so we can use it at night.']}},
+ facts:[['Electrolysis splits a water molecule, H₂O, into hydrogen (H₂) and oxygen (O₂).','Hydrogen is called "green" when the electricity comes from the sun or wind, so there is no smoke.','Oman has strong sunshine all year and strong winds in Dhofar and Duqm, which makes it a great place to make green hydrogen.','It takes at least 9 litres of water to make 1 kilogram of hydrogen, and real plants need more. In Oman, seawater can be desalinated for this.','Hydrogen is the lightest element in the universe, and also the most common one.','Oman aims to produce at least one million tonnes of renewable hydrogen every year by 2030.'],['A hydrogen car tank keeps the gas at 700 bar, about 700 times the pressure of the air around us.','Hydrogen turns into a liquid at ⁦−⁠253 °C⁩, far colder than anywhere in nature on Earth!','Hydrogen can be joined with nitrogen to make ammonia, which is easier to store and ship.','Tanks are made of super-strong fibres, and the filling station watches the pressure and stops at the safe limit.','Huge amounts of hydrogen can be stored in deep salt caverns underground.'],['Pipelines move hydrogen like a motorway for gas: large amounts, non-stop.','Trucks carry hydrogen in pressurised cylinders to filling stations.','Ships carry hydrogen across the seas, as a liquid or as ammonia.','Oman’s ports at Duqm and Salalah are close to global shipping routes, which makes exporting easier.'],['A fuel cell combines hydrogen with oxygen from the air and makes electricity, water and a little heat, with no smoke.','Hydrogen is used to make ammonia, and ammonia makes the fertilisers that help feed billions of people.','Solar electricity can be stored as hydrogen and used later at night.','Using hydrogen instead of coal in steel plants cuts carbon dioxide emissions a lot.']],
+
+ factsB:[['We make hydrogen from water and electricity.','The sun and the wind give us clean electricity with no smoke.','Oman has strong sunshine and lots of wind.'],['Hydrogen is a very light gas, lighter than air.','We keep hydrogen in very strong tanks.','When we make hydrogen very, very cold, it turns into a liquid.'],['Pipelines carry hydrogen like a water hose.','Trucks carry hydrogen to towns.','Ships carry hydrogen across the sea to faraway countries.'],['Only water comes out of a hydrogen bus.','Hydrogen helps make fertiliser for plants.','Hydrogen can give us electricity at night.']],
+ factsX:[['The equation is 2H₂O → 2H₂ + O₂, so twice as much hydrogen comes out as oxygen.','9 litres of water per kilogram of hydrogen is the chemical minimum; real plants need extra water for purification and cooling.','According to the IEA (2023), Oman aims for at least 1 million tonnes a year by 2030, 3.75 million by 2040 and 8.5 million by 2050.','Oman has set aside more than 50,000 square kilometres in Al Wusta and Dhofar for green hydrogen projects.'],['Hydrogen freezes at about ⁦−⁠259 °C⁩, so it stays liquid only in a narrow range near ⁦−⁠253 °C⁩.','Liquefying hydrogen uses a lot of energy, which is one reason it is often turned into ammonia before shipping.'],['Ammonia (NH₃) turns liquid at only about ⁦−⁠33 °C⁩, much easier than ⁦−⁠253 °C⁩.','The IEA expects Oman to become the sixth-largest hydrogen exporter in the world, and the largest in the Middle East, by 2030.'],['In hydrogen steelmaking, Fe₂O₃ + 3H₂ → 2Fe + 3H₂O, so water vapour comes out instead of carbon dioxide.','Every energy conversion loses some energy: going from electricity to hydrogen and back to electricity, we get back less than we put in.']],
+ chkT:'Station question',
+ chk:[[{q:'What do we split to get hydrogen?',o:['Water','Sand','Milk'],a:0,why:'Right! We split water with electricity and get hydrogen and oxygen.'},{q:'In normal air, hydrogen is a:',o:['Rock','Gas','Juice'],a:1,why:'Right! It is a very light gas, so we squeeze or cool it to store it.'},{q:'What carries hydrogen across the sea?',o:['A bicycle','A kite','A ship'],a:2,why:'Right! Ships carry hydrogen to faraway countries.'},{q:'What comes out of a hydrogen bus?',o:['Black smoke','Water','Sand'],a:1,why:'Right! Only water comes out of a hydrogen bus.'}],
+  [{q:'Why do we call this hydrogen "green"?',o:['Because it is green in colour','Because its electricity comes from sun and wind','Because it is made in gardens'],a:1,why:'Right! Hydrogen has no colour; "green" means the electricity used was clean.'},{q:'At what temperature does hydrogen become a liquid?',o:['0 °C','100 °C','⁦−⁠253 °C⁩'],a:2,why:'Right! At about ⁦−⁠253 °C⁩ hydrogen becomes a liquid.'},{q:'Why is hydrogen often turned into ammonia before shipping it far?',o:['It is easier to ship and store','It is lighter than hydrogen','It needs no ships'],a:0,why:'Right! Ammonia turns liquid at only about ⁦−⁠33 °C⁩, much easier than ⁦−⁠253 °C⁩.'},{q:'A fuel cell combines hydrogen with what to make electricity?',o:['Salt','Oxygen','Carbon dioxide'],a:1,why:'Right! Hydrogen + oxygen = electricity + water.'}],
+  [{q:'In water electrolysis, how many hydrogen molecules form for each oxygen molecule?',o:['1','2','3'],a:1,why:'Right! 2H₂O → 2H₂ + O₂, so there are twice as many hydrogen bubbles.'},{q:'Why does storing hydrogen need high pressure or deep cooling?',o:['It is very heavy','Its density is very low, so it takes up a lot of space','It is a liquid at room temperature'],a:1,why:'Right! Hydrogen is the lightest element, so it takes up a huge volume unless we compress or liquefy it.'},{q:'According to the IEA, in what form is Oman expected to export hydrogen at first?',o:['Ammonia','Small cylinders','Solid hydrogen'],a:0,why:'Right! The IEA report (2023) expects early exports to be shipped as ammonia.'},{q:'Making steel with hydrogen instead of coal cuts emissions of which gas?',o:['Oxygen','Helium','Carbon dioxide'],a:2,why:'Right! Hydrogen joins with the oxygen in iron ore, giving water vapour instead of carbon dioxide.'}]],
+ progress:'Your progress',
  sh:{t:'Share the game',p:'Scan the code with a phone camera, or copy the link and send it to friends and teachers.',copy:'Copy link',copied:'Link copied!',copyFail:'Select the link and copy it by hand.',wa:'WhatsApp',native:'Share from phone',qr:'Save QR code',close:'Close',msg:'Play "Green Hydrogen Adventure" and learn about clean energy: '},
  c:{head:'Your certificate is ready!',name:'Type your name as you want it on the certificate',ph:"Hero's name",png:'Save image',pdf:'Save PDF to print',print:'Print',again:'Play again',close:'Close',saved:'Saved.',fail:"Couldn't save here. Open the game in a browser and try again.",making:'Preparing the file...',
   title:'Certificate of Completion',sub:'Young Green Hydrogen Engineer',to:'This certificate is proudly presented to',b1:l=>'for successfully completing the Green Hydrogen Adventure at the "'+l+'" level',b2:'and learning how green hydrogen is produced, stored, transported and used',score:s=>s+' of 12 stars',date:'Date',sign:'Hydro',signL:'Journey guide',id:'Certificate no.',game:'Green Hydrogen Adventure'}}
@@ -197,11 +230,24 @@ let miss=0,timers=[],raf=0,factIx=0,facts=[];
 
 /* ---------- difficulty ---------- */
 const DIFF=[
- {goal:8,cost:20,cloud:0,zoneP:[610,770],zoneC:[-270,-236],speed:.17,rows:3,cols:4,quiz:2,use:['bus','farm','ship']},
- {goal:12,cost:25,cloud:9000,zoneP:[660,740],zoneC:[-262,-244],speed:.24,rows:4,cols:5,quiz:3,use:['bus','steel','farm','ship']},
- {goal:16,cost:30,cloud:6000,zoneP:[680,720],zoneC:[-258,-248],speed:.3,rows:5,cols:6,quiz:4,use:['bus','steel','farm','ship','power']}
+ {goal:8,cost:20,cloud:0,zoneP:[640,760],zoneC:[-259,-247],speed:.12,rows:3,cols:4,quiz:2,use:['bus','farm','ship']},
+ {goal:12,cost:25,cloud:9000,zoneP:[660,740],zoneC:[-258,-248],speed:.2,rows:4,cols:5,quiz:3,use:['bus','steel','farm','ship']},
+ {goal:16,cost:30,cloud:6000,zoneP:[680,720],zoneC:[-257,-250],speed:.26,rows:5,cols:6,quiz:4,use:['bus','steel','farm','ship','power']}
 ];
 const D=()=>DIFF[S.diff];
+const TEST={};
+if(/[?&]selftest\b/.test(location.search))window.__gh2=TEST;
+const SKEY='gh2state';
+function persist(){try{localStorage.setItem(SKEY,JSON.stringify({v:1,cur:S.cur,diff:S.diff,lang:S.lang,stars:S.stars,name:S.name}))}catch(e){}}
+function restore(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(e){return null}}
+function levelFacts(i){const t=T();return S.diff===0?t.factsB[i]:S.diff===1?t.facts[i]:t.factsX[i].concat(t.facts[i])}
+function endCheck(after){
+  const t=T(),q=t.chk[S.diff][S.cur];TEST.chk=q.a;
+  ctrl(`<p class="q">${t.chkT}: ${q.q}</p><div class="opts" id="chk">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`);
+  $('chk').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    if(+b.dataset.i===q.a){b.classList.add('ok');$('chk').querySelectorAll('.opt').forEach(o=>o.disabled=true);say(q.why,'good');delete TEST.chk;if(after)after();finish()}
+    else{b.classList.add('no');b.disabled=true;miss++;bad();say(S.lang==='ar'?'ليست هذه الإجابة. فكّر مرة أخرى!':'Not that one. Think again!','bad')}};
+}
 
 /* ---------- helpers ---------- */
 let ac=null;
@@ -238,15 +284,15 @@ function renderChrome(){
   $('lvTitle').textContent=t.st[S.cur];$('lvTag').textContent=t.lv[S.diff];
 }
 $('nav').addEventListener('click',e=>{const b=e.target.closest('.st');if(b)go(+b.dataset.i)});
-$('langBtn').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';try{localStorage.setItem('gh2lang',S.lang)}catch(e){}go(S.cur)};
+$('langBtn').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';go(S.cur)};
 $('lvBtn').onclick=()=>levelPicker(false);
 $('shareBtn').onclick=shareBox;
 function finish(){
-  const st=Math.max(1,3-miss);S.stars[S.diff][S.cur]=Math.max(S.stars[S.diff][S.cur],st);renderChrome();party();good();
+  const st=Math.max(1,3-miss);S.stars[S.diff][S.cur]=Math.max(S.stars[S.diff][S.cur],st);persist();renderChrome();party();good();
   const n=$('next');n.hidden=false;n.textContent=S.cur<3?T().next+T().st[S.cur+1]:T().getCert;
 }
 $('next').onclick=()=>{if(S.cur<3)go(S.cur+1);else cert()};
-function go(i){cleanup();S.cur=i;miss=0;$('next').hidden=true;stage.style.background=['#5ec8f5','#e3f4ff','#b8e9c9','#5ec8f5'][i];renderChrome();setFacts(T().facts[i]);LV[i]()}
+function go(i){cleanup();S.cur=i;miss=0;$('next').hidden=true;stage.style.background=['#5ec8f5','#e3f4ff','#b8e9c9','#5ec8f5'][i];renderChrome();setFacts(levelFacts(i));persist();LV[i]()}
 
 /* ---------- Station 1: production ---------- */
 function L1(){
@@ -280,7 +326,7 @@ function L1(){
   </svg>`;
   say(t.say);
   ctrl(`<div class="meter"><span>${t.made}</span><b id="hc">0 / ${goal}</b></div><button class="big" id="run" style="width:100%;margin-top:10px" disabled>${t.run}</button>`);
-  const upd=()=>{E=Math.min(100,E);$('ebar').setAttribute('width',E/100*202);$('etx').textContent=t.power+' '+Math.round(E)+'%';['cab1','cab2'].forEach(c=>$(c).classList.toggle('live',E>=d.cost));$('run').disabled=E<d.cost||H>=goal};
+  const upd=()=>{E=Math.min(100,E);$('ebar').setAttribute('width',E/100*202);$('etx').textContent=t.power+' '+Math.round(E)+'%';['cab1','cab2'].forEach(c=>$(c).classList.toggle('live',E>=d.cost));const rb=$('run');if(rb)rb.disabled=E<d.cost||H>=goal};
   $('sun').onclick=()=>{popEl($('sun'));if(cloudy){E+=3;beep(300);say(t.cloud)}else{E+=12;beep(520);say(t.sun,'good')}upd()};
   $('turb').onclick=()=>{E+=10;beep(440);const b=$('blades');b.style.animationDuration='.35s';timers.push(setTimeout(()=>b.style.animationDuration='',1500));say(t.turb,'good');upd()};
   $('fac').onclick=()=>{miss++;bad();shakeEl($('fac'));say(t.fac,'bad')};
@@ -291,7 +337,7 @@ function L1(){
     timers.push(setTimeout(()=>{while(g.childNodes.length>6)g.firstChild.remove()},2600));
     good();$('hc').textContent=H+' / '+goal;nextFact();
     say(H>=goal?t.done:t.bub,'good');
-    upd();if(H>=goal)timers.push(setTimeout(finish,900));
+    upd();if(H>=goal)timers.push(setTimeout(()=>endCheck(),900));
   };
   if(d.cloud)timers.push(setInterval(()=>{cloudy=true;$('cloud').classList.add('over');timers.push(setTimeout(()=>{cloudy=false;const c=$('cloud');if(c)c.classList.remove('over')},3800))},d.cloud));
   upd();
@@ -306,7 +352,7 @@ function L2(){
   const arc=(a,b,rad)=>{const t0=Math.PI*(1-a),t1=Math.PI*(1-b);return `M${230+rad*Math.cos(t0)} ${300-rad*Math.sin(t0)} A${rad} ${rad} 0 0 1 ${230+rad*Math.cos(t1)} ${300-rad*Math.sin(t1)}`};
   function draw(){
     const c=R[r];let za=(c.zone[0]-c.from)/(c.to-c.from),zb=(c.zone[1]-c.from)/(c.to-c.from);if(za>zb)[za,zb]=[zb,za];c.za=za;c.zb=zb;
-    let ticks='';for(let i=0;i<=4;i++){const vv=i/4,th=Math.PI*(1-vv);ticks+=`<text x="${230+178*Math.cos(th)}" y="${306-172*Math.sin(th)}" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2a44">${Math.round(c.from+(c.to-c.from)*vv)}</text>`}
+    let ticks='';for(let i=0;i<=4;i++){const vv=i/4,th=Math.PI*(1-vv);ticks+=`<text direction="ltr" unicode-bidi="embed" x="${230+178*Math.cos(th)}" y="${306-172*Math.sin(th)}" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2a44">${Math.round(c.from+(c.to-c.from)*vv)}</text>`}
     stage.innerHTML=`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${c.mode==='p'?t.gP:t.gC}">
     <rect width="800" height="500" fill="#e3f4ff"/><rect y="425" width="800" height="75" fill="#c4dcec"/>
     <path d="M80 300 A150 150 0 0 1 380 300 Z" fill="#fff" stroke="#1d2a44" stroke-width="6"/>
@@ -315,7 +361,7 @@ function L2(){
     <path d="${arc(za,zb,126)}" fill="none" stroke="#1fa463" stroke-width="24"/>
     ${ticks}
     <g id="needle"><line x1="230" y1="300" x2="118" y2="300" stroke="#d62828" stroke-width="8" stroke-linecap="round"/><circle cx="230" cy="300" r="15" fill="#1d2a44"/></g>
-    <rect x="140" y="318" width="180" height="54" rx="14" fill="#1d2a44"/><text id="rd" x="230" y="356" text-anchor="middle" font-size="30" font-weight="800" fill="#ffc93c"></text>
+    <rect x="140" y="318" width="180" height="54" rx="14" fill="#1d2a44"/><text id="rd" direction="ltr" unicode-bidi="embed" x="230" y="356" text-anchor="middle" font-size="30" font-weight="800" fill="#ffc93c"></text>
     <text x="230" y="406" text-anchor="middle" font-size="22" font-weight="800" fill="#1d2a44">${c.mode==='p'?t.gP:t.gC}</text>
     <path d="M320 345 Q420 345 480 260" fill="none" stroke="#1d2a44" stroke-width="10"/>
     <defs><clipPath id="tc"><rect x="484" y="124" width="222" height="272" rx="66"/></clipPath></defs>
@@ -340,7 +386,7 @@ function L2(){
     if(v>c.zb){miss++;bad();v=0;shakeEl(stage.firstElementChild);say(c.mode==='p'?t.overP:t.overC,'bad')}
     else if(v>=c.za){good();nextFact();done=true;
       if(r===0){say(t.okP,'good');timers.push(setTimeout(()=>{r=1;v=0;done=false;draw()},1800))}
-      else{say(t.done,'good');finish()}}
+      else{say(t.done,'good');endCheck()}}
     else say(t.more);
   }
   function loop(ts){
@@ -392,6 +438,7 @@ function L3(){
     for(let c=0;c<CL;c++){const i=r*CL+c;cells+=`<button class="tile" data-i="${i}" style="grid-row:${r+1};grid-column:${c+2}" aria-label="${t.tile}">${tileSvg(Tl[i].base,Tl[i].deg)}</button>`}
     cells+=r===sr?`<div class="end" style="grid-row:${r+1};grid-column:${CL+2}">${plant}</div>`:'';
   }
+  TEST.pipe=()=>Tl.map((x,i)=>{const w=PATH[x.r+','+x.c];if(!w)return null;for(let k=0;k<4;k++)if(rot(x.base,(x.ro+k)%4)===w)return {i,k};return null}).filter(Boolean);
   stage.innerHTML=`<div class="pipes" id="pipes" style="--t:min(84px,${(92/(CL+2)).toFixed(2)}cqw,${(56/RW).toFixed(2)}cqw);grid-template-columns:repeat(${CL+2},var(--t));grid-template-rows:repeat(${RW},var(--t))">${cells}</div>`;
   say(t.say);
   ctrl(`<div class="meter"><span>${t.line}</span><b id="ps">${t.off}</b></div>`);
@@ -409,8 +456,8 @@ function L3(){
   const ICON={pipe:'<svg viewBox="0 0 60 36"><rect x="2" y="12" width="56" height="12" rx="3" fill="#7a8699"/><rect x="18" y="8" width="6" height="20" fill="#1d2a44"/><rect x="38" y="8" width="6" height="20" fill="#1d2a44"/></svg>',truck:'<svg viewBox="0 0 60 36"><rect x="2" y="6" width="36" height="20" rx="6" fill="#1fa463"/><rect x="38" y="12" width="18" height="14" rx="3" fill="#d62828"/><circle cx="14" cy="29" r="5" fill="#1d2a44"/><circle cx="46" cy="29" r="5" fill="#1d2a44"/></svg>',ship:'<svg viewBox="0 0 60 36"><path d="M2 20 H58 L50 32 H10Z" fill="#1d2a44"/><rect x="14" y="10" width="12" height="10" fill="#1fa463"/><rect x="28" y="10" width="12" height="10" fill="#ffc93c"/><rect x="42" y="4" width="8" height="16" fill="#fff" stroke="#1d2a44" stroke-width="2"/></svg>'};
   const Q=t.Q.slice(0,d.quiz);let qi=0;
   function quiz(){
-    if(qi>=Q.length){say(t.done,'good');finish();return}
-    const x=Q[qi];
+    if(qi>=Q.length){say(t.done,'good');delete TEST.quiz;endCheck();return}
+    const x=Q[qi];TEST.quiz=x.a;
     ctrl(`<p class="q">${t.qn(qi+1,Q.length)}${x.q}</p><div class="opts">${['pipe','truck','ship'].map(k=>`<button class="opt" data-k="${k}">${ICON[k]}${t.lab[k]}</button>`).join('')}</div>`);
     $('ctrl').querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
       if(b.dataset.k===x.a){b.classList.add('ok');good();say(x.why,'good');nextFact();$('ctrl').querySelectorAll('.opt').forEach(o=>o.disabled=true);qi++;timers.push(setTimeout(quiz,1700))}
@@ -441,12 +488,12 @@ function L4(){
   </svg>`;
   const C=d.use.slice().sort(()=>Math.random()-.5);
   let ci=0;
-  const show=()=>{ctrl(`<div class="meter"><span>${t.lit}</span><b>${ci} / ${C.length}</b></div><p class="say clue" style="margin-top:10px">${t.clue[C[ci]][0]}</p>`)};
+  const show=()=>{TEST.clue=C[ci];ctrl(`<div class="meter"><span>${t.lit}</span><b>${ci} / ${C.length}</b></div><p class="say clue" style="margin-top:10px">${t.clue[C[ci]][0]}</p>`)};
   say(t.say);show();
   stage.querySelector('svg').addEventListener('click',e=>{
     const h=e.target.closest('.hs');if(!h||ci>=C.length||h.classList.contains('lit'))return;
     if(h.dataset.k===C[ci]){h.classList.add('lit');$('ln-'+h.dataset.k).classList.add('lit');good();say(t.clue[C[ci]][1],'good');nextFact();ci++;
-      if(ci<C.length)show();else{ctrl(fuelCell(t));say(t.done,'good');finish()}}
+      if(ci<C.length)show();else{say(t.done,'good');delete TEST.clue;endCheck(()=>{$('ctrl').insertAdjacentHTML('beforeend',fuelCell(t))})}}
     else{miss++;bad();shakeEl(h);say(t.wrong,'bad')}
   });
 }
@@ -462,6 +509,7 @@ async function saveFile(name,blob){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}catch(e){return false}
 }
 const scripts={};
+function loadLib(local,cdn){return loadScript(local).catch(()=>loadScript(cdn))}
 function loadScript(src){return scripts[src]||(scripts[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete scripts[src];no()};document.head.appendChild(s)}))}
 
 /* ---------- overlays ---------- */
@@ -470,16 +518,16 @@ $('ov').addEventListener('click',e=>{if(e.target.id==='ov'&&!$('ov').dataset.loc
 function levelPicker(first){
   const t=T(),o=$('ov');o.hidden=false;o.dataset.lock=first?'1':'';
   let pick=S.diff;
-  o.innerHTML=`<div class="card">${first?mascot(140,'mg2')+`<h2>${t.introT}</h2><p>${t.introP}</p><div class="chips">${t.st.map(n=>'<span>'+n+'</span>').join('')}</div>`:`<h2>${t.change}</h2>`}<p><b>${t.pick}</b></p><div class="levels">${t.lv.map((n,i)=>`<button class="lv" data-i="${i}" aria-pressed="${i===pick}">${LVICON[i]}${n}<small>${t.age[i]}</small></button>`).join('')}</div><button class="big" id="go">${t.go}</button></div>`;
+  o.innerHTML=`<div class="card">${first?mascot(140,'mg2')+`<h2>${t.introT}</h2><p>${t.introP}</p><div class="chips">${t.st.map(n=>'<span>'+n+'</span>').join('')}</div>`:`<h2>${t.change}</h2>`}<p><b>${t.pick}</b></p><div class="levels">${t.lv.map((n,i)=>`<button class="lv" data-i="${i}" aria-pressed="${i===pick}">${LVICON[i]}${n}<small>${t.age[i]}</small><i>★ ${S.stars[i].reduce((a,b)=>a+b,0)} / 12</i></button>`).join('')}</div><button class="big" id="go">${t.go}</button></div>`;
   o.querySelector('.levels').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;pick=+b.dataset.i;o.querySelectorAll('.lv').forEach(x=>x.setAttribute('aria-pressed',x===b));beep(520,.08)};
-  $('go').onclick=()=>{const ch=pick!==S.diff;S.diff=pick;o.dataset.lock='';closeOv();beep(520);go(first||ch?0:S.cur)};
+  $('go').onclick=()=>{const ch=pick!==S.diff;S.diff=pick;o.dataset.lock='';closeOv();beep(520);go(ch?0:S.cur)};
 }
 function shareBox(){
   const t=T().sh,o=$('ov');o.hidden=false;o.dataset.lock='';
-  const url=(location.protocol==='https:'&&!window.claude)?location.href.split('#')[0]:ART_URL;
+  const url=window.claude?ART_URL:/^https?:$/.test(location.protocol)?location.origin+location.pathname:PAGES_URL;
   const wa='https://wa.me/?text='+encodeURIComponent(t.msg+url);
   o.innerHTML=`<div class="card"><h2>${t.t}</h2><div class="share"><div id="qr" aria-label="QR"></div><div><p>${t.p}</p><div class="link" id="lnk">${esc(url)}</div><div class="row" style="justify-content:flex-start"><button class="big" id="cp">${t.copy}</button><a class="big alt" href="${esc(wa)}" target="_blank" rel="noopener">${t.wa}</a>${navigator.share&&!window.claude?`<button class="big white" id="ns">${t.native}</button>`:''}</div></div></div><p class="msg" id="smsg"></p><div class="row"><button class="big white" id="sq">${t.qr}</button><button class="big dark" id="sc">${t.close}</button></div></div>`;
-  loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js').then(()=>{const q=$('qr');if(q){q.innerHTML='';new QRCode(q,{text:url,width:220,height:220,colorDark:'#1d2a44',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}}).catch(()=>{const q=$('qr');if(q)q.hidden=true});
+  loadLib('vendor/qrcode.min.js','https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js').then(()=>{const q=$('qr');if(q){q.innerHTML='';new QRCode(q,{text:url,width:220,height:220,colorDark:'#1d2a44',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}}).catch(()=>{const q=$('qr');if(q)q.hidden=true});
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('smsg').textContent=t.copied}catch(e){const r=document.createRange();r.selectNodeContents($('lnk'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('smsg').textContent=t.copyFail}};
   if($('ns'))$('ns').onclick=()=>{navigator.share({title:T().title,text:t.msg,url}).catch(()=>{})};
   $('sq').onclick=()=>{const c=$('qr').querySelector('canvas');if(!c)return;c.toBlob(async b=>{const r=await saveFile('green-hydrogen-game-qr.png',b);$('smsg').textContent=r===false?T().c.fail:r?T().c.saved:''})};
@@ -494,9 +542,9 @@ let mascotImg=null;
 function getMascot(){if(mascotImg)return Promise.resolve(mascotImg);return new Promise(ok=>{const i=new Image();i.onload=()=>{mascotImg=i;ok(i)};i.onerror=()=>ok(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mascot(240,'mgc'))})}
 async function drawCert(cv){
   const W=1754,H=1240,t=T().c,ar=S.lang==='ar';cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  try{await Promise.all(['800 90px "Baloo Bhaijaan 2"','700 40px "Baloo Bhaijaan 2"','500 30px Tajawal','700 30px Tajawal'].map(f=>document.fonts.load(f,ar?'شهادة':'Cert')))}catch(e){}
+  try{await Promise.all(['800 90px "GH Baloo"','700 40px "GH Baloo"','500 30px "GH Tajawal"','700 30px "GH Tajawal"','800 90px "Baloo Bhaijaan 2"','500 30px Tajawal'].map(f=>document.fonts.load(f,ar?'شهادة':'Cert')))}catch(e){}
   const img=await getMascot();
-  const DF='"Baloo Bhaijaan 2", Tajawal, sans-serif',TF='Tajawal, "Segoe UI", sans-serif';
+  const DF='"GH Baloo", "Baloo Bhaijaan 2", "GH Tajawal", Tajawal, sans-serif',TF='"GH Tajawal", Tajawal, "Segoe UI", sans-serif';
   c.direction=ar?'rtl':'ltr';c.textAlign='center';c.textBaseline='alphabetic';
   const bgG=c.createRadialGradient(W/2,H/2,100,W/2,H/2,1000);bgG.addColorStop(0,'#ffffff');bgG.addColorStop(1,'#fbf6e4');c.fillStyle=bgG;c.fillRect(0,0,W,H);
   c.save();c.globalAlpha=.045;c.fillStyle='#0f6e44';c.font='800 640px '+DF;c.fillText('H₂',W/2,H/2+230);c.restore();
@@ -516,7 +564,7 @@ async function drawCert(cv){
   c.font='500 34px '+TF;c.fillStyle='#3b4660';c.fillText(t.b1(T().lv[S.diff]),W/2,768);c.fillText(t.b2,W/2,818);
   const sc=total();for(let i=0;i<12;i++)star(c,W/2+(i-5.5)*58,872,25,i<sc?'#f2b705':'#dfe3ea');
   c.font='700 30px '+TF;c.fillStyle='#1d2a44';c.fillText(t.score(sc),W/2,930);
-  const dX=ar?W-400:400,sX=ar?400:W-400,dateStr=new Date().toLocaleDateString(ar?'ar-OM':'en-GB',{year:'numeric',month:'long',day:'numeric'});
+  const dX=ar?W-400:400,sX=ar?400:W-400,dateStr=new Date().toLocaleDateString(ar?'ar-OM-u-nu-latn':'en-GB',{year:'numeric',month:'long',day:'numeric'});
   c.strokeStyle='#1d2a44';c.lineWidth=2;
   c.font='700 34px '+TF;c.fillStyle='#1d2a44';c.fillText(dateStr,dX,1058);c.beginPath();c.moveTo(dX-200,1078);c.lineTo(dX+200,1078);c.stroke();
   c.font='500 26px '+TF;c.fillStyle='#5b667e';c.fillText(t.date,dX,1114);
@@ -537,13 +585,13 @@ function cert(){
   o.innerHTML=`<div class="card wide">${''}<h2>${t.head}</h2><label for="nm"><b>${t.name}</b></label><div style="margin-top:6px"><input id="nm" maxlength="40" placeholder="${t.ph}" autocomplete="name"></div><div class="certwrap"><canvas id="cv" aria-label="${t.title}"></canvas></div><p class="msg" id="cmsg" aria-live="polite"></p><div class="row"><button class="big" id="bPng">${t.png} (PNG)</button><button class="big alt" id="bPdf">${t.pdf}</button>${inViewer?'':`<button class="big white" id="bPrint">${t.print}</button>`}</div><div class="row"><button class="big white" id="again">${t.again}</button><button class="big dark" id="close">${t.close}</button></div></div>`;
   const cv=$('cv'),nm=$('nm');nm.value=S.name;
   let tm=0;const redraw=()=>drawCert(cv);redraw();
-  nm.oninput=()=>{S.name=nm.value;clearTimeout(tm);tm=setTimeout(redraw,120)};
+  nm.oninput=()=>{S.name=nm.value;persist();clearTimeout(tm);tm=setTimeout(redraw,120)};
   const msg=r=>{$('cmsg').textContent=r===false?t.fail:r?t.saved:''};
   const fname=ext=>'green-hydrogen-certificate'+((S.name.trim().replace(/[^A-Za-z0-9]+/g,''))?'-'+S.name.trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,''):'')+'.'+ext;
   $('bPng').onclick=async()=>{await redraw();cv.toBlob(async b=>msg(await saveFile(fname('png'),b)),'image/png')};
-  $('bPdf').onclick=async()=>{$('cmsg').textContent=t.making;try{await redraw();await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,297,210);msg(await saveFile(fname('pdf'),pdf.output('blob')))}catch(e){msg(false)}};
+  $('bPdf').onclick=async()=>{$('cmsg').textContent=t.making;try{await redraw();await loadLib('vendor/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,297,210);msg(await saveFile(fname('pdf'),pdf.output('blob')))}catch(e){msg(false)}};
   if($('bPrint'))$('bPrint').onclick=async()=>{await redraw();const im=$('printImg');im.onload=()=>{try{window.print()}catch(e){}};im.src=cv.toDataURL('image/png')};
-  $('again').onclick=()=>{S.stars[S.diff]=[0,0,0,0];S.cur=0;closeOv();levelPicker(false)};
+  $('again').onclick=()=>{S.stars[S.diff]=[0,0,0,0];S.cur=0;persist();closeOv();levelPicker(false)};
   $('close').onclick=closeOv;
   party();
 }
@@ -553,7 +601,8 @@ window.claude?.hot?.snapshot?.(()=>({cur:S.cur,diff:S.diff,lang:S.lang,stars:S.s
 function start(d){
   const has=d&&Array.isArray(d.stars)&&Array.isArray(d.stars[0]);
   if(has){S.stars=[0,1,2].map(i=>[0,1,2,3].map(j=>Math.max(0,Math.min(3,+(d.stars[i]||[])[j]||0))));S.cur=Math.max(0,Math.min(3,+d.cur||0));S.diff=Math.max(0,Math.min(2,+d.diff||0));S.lang=d.lang==='en'?'en':'ar';S.name=String(d.name||'')}
-  else{let l=null;try{l=localStorage.getItem('gh2lang')}catch(e){}const q=new URLSearchParams(location.search).get('lang');S.lang=(q||l)==='en'?'en':'ar'}
+  else{const sv=restore();if(sv&&Array.isArray(sv.stars)&&Array.isArray(sv.stars[0])){S.stars=[0,1,2].map(i=>[0,1,2,3].map(j=>Math.max(0,Math.min(3,+(sv.stars[i]||[])[j]||0))));S.diff=Math.max(0,Math.min(2,+sv.diff||0));S.cur=Math.max(0,Math.min(3,+sv.cur||0));S.lang=sv.lang==='en'?'en':'ar';S.name=String(sv.name||'').slice(0,40)}
+    const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')S.lang=q}
   go(S.cur);
   if(!has)levelPicker(true);
 }
