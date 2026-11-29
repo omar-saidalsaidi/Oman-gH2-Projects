@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>رحلة الهيدروجين الأخضر: من عُمان إلى كوريا الجنوبية</title>
+<style>
+:root{
+  --green:#0a8a4a;--green-d:#06663a;--green-l:#e3f4ea;
+  --blue:#0b5fa5;--blue-d:#08406f;--blue-l:#e2eef9;--sea:#cfe6f5;--sea-d:#9dcbe9;
+  --sand:#e8d3a6;--sand-d:#c9a86a;--terra:#b5562f;--frank:#f4ecdc;
+  --om-red:#c8102e;--kr-red:#cd2e3a;--kr-blue:#0047a0;
+  --ink:#13261f;--muted:#5b6d66;--line:#dfe6e1;--bg:#f7f4ec;--card:#ffffff;
+  --warn:#b26a00;--warn-l:#fff3d9;--bad:#b42318;--bad-l:#fde8e6;--ok:#0a8a4a;
+  --r:16px;--shadow:0 6px 22px rgba(19,38,31,.08);
+  --font:"Segoe UI","Noto Sans Arabic","Noto Sans",Tahoma,"Geeza Pro","Arial",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* header */
+.top{position:relative;z-index:20;background:linear-gradient(90deg,var(--green-d),var(--blue-d));color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top-in{max-width:1200px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}
+.brand h1{font-size:15px;margin:0;line-height:1.3;font-weight:700}
+.brand small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.flags{display:flex;gap:4px;flex:none}
+.flags svg{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tbtn{min-height:40px;min-width:40px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.tbtn[aria-pressed="true"]{background:#fff;color:var(--green-d)}
+.tbtn:hover{background:rgba(255,255,255,.25)}
+/* stepper */
+.stepper{max-width:1200px;margin:auto;padding:10px 16px 0}
+.steps{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.steps li{flex:1;min-width:0}
+.steps button{width:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:11px}
+.steps .bar{height:6px;width:100%;border-radius:4px;background:#d9dfd9}
+.steps li.done .bar{background:var(--green)}
+.steps li.cur .bar{background:linear-gradient(90deg,var(--green),var(--blue))}
+.steps li.cur button{color:var(--ink);font-weight:700}
+.steps button:disabled{cursor:default}
+.steps .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (max-width:640px){.steps .lbl{display:none}.steps li.cur .lbl{display:block;position:absolute;inset-inline:16px;text-align:center}.stepper{padding-bottom:18px;position:relative}}
+/* HUD */
+.hud{max-width:1200px;margin:8px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.kpi .k{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:17px;font-weight:700;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:end}
+[dir=ltr] .kpi .v{text-align:start}
+.kpi .meter{height:5px;background:#eef1ee;border-radius:3px;margin-top:4px;overflow:hidden}
+.kpi .meter i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .4s}
+.kpi.warn .meter i{background:var(--warn)}.kpi.bad .meter i{background:var(--bad)}
+.hud-note{grid-column:1/-1;font-size:11px;color:var(--muted);margin:0}
+@media (max-width:640px){.hud{grid-template-columns:repeat(2,1fr)}}
+/* main */
+main{max-width:1200px;margin:auto;padding:12px 16px 110px}
+.stage{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.scene{overflow:hidden;position:relative}
+.scene svg{display:block;width:100%;height:auto}
+.scene-bar{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.scene-cap{font-size:12px;color:var(--muted);flex:1 1 160px}
+.panel{padding:16px}
+.panel h2{margin:0 0 4px;font-size:21px;line-height:1.3}
+.eyebrow{font-size:12px;color:var(--green-d);font-weight:700;letter-spacing:.02em}
+.lead{margin:6px 0 12px;color:#2c3e37}
+.q{margin:14px 0 6px;font-weight:700;font-size:15px}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+@media (max-width:420px){.opts.two{grid-template-columns:1fr}}
+.opt{position:relative;display:block;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;text-align:start;min-height:48px;width:100%}
+.opt:hover{border-color:#b9cbc1}
+.opt[aria-checked="true"],.opt.on{border-color:var(--green);background:var(--green-l)}
+.opt b{display:block;font-size:15px}
+.opt span{display:block;font-size:13px;color:var(--muted)}
+.opt .tag{position:absolute;top:8px;inset-inline-end:10px;font-size:11px;background:var(--blue-l);color:var(--blue-d);padding:1px 7px;border-radius:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green);flex:none}
+.chk.on{border-color:var(--green);background:var(--green-l)}
+.chk b{display:block;font-size:14px}.chk span{font-size:12.5px;color:var(--muted)}
+.range{margin:8px 0}
+.range label{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.range input{width:100%;height:36px;accent-color:var(--green)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.out div{background:var(--frank);border-radius:10px;padding:8px 10px}
+.out small{display:block;color:var(--muted);font-size:11.5px}
+.out strong{font-size:16px}
+.btn{min-height:46px;padding:10px 18px;border-radius:12px;border:0;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--green);color:#fff}
+.btn.pri:hover{background:var(--green-d)}
+.btn.sec{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mini{min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13px}
+.navbar{position:fixed;bottom:0;inset-inline:0;z-index:15;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.navbar-in{max-width:1200px;margin:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+.navbar .grow{flex:1;font-size:12px;color:var(--muted);text-align:center}
+.note{font-size:12.5px;color:var(--muted);background:#f3f5f2;border-radius:10px;padding:8px 10px;margin:10px 0}
+.note.warn{background:var(--warn-l);color:#6b4300}
+.note.bad{background:var(--bad-l);color:#7a1a12}
+.note.info{background:var(--blue-l);color:var(--blue-d)}
+.eq{direction:ltr;unicode-bidi:isolate;font-family:Consolas,"Courier New",monospace;background:#0f2a22;color:#d8f5e5;padding:8px 12px;border-radius:10px;display:inline-block;font-size:15px;margin:4px 0}
+.adv-only{display:none!important}
+body.adv .adv-only{display:revert!important}
+body.adv .adv-only.blockish{display:block!important}
+body.adv .simple-only{display:none!important}
+details.more{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fcfbf8}
+details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--blue-d)}
+details.more ul{margin:0 0 10px;padding-inline-start:20px;font-size:14px}
+.badge{display:inline-block;font-size:11px;border-radius:20px;padding:1px 8px;font-weight:700;white-space:nowrap}
+.badge.doc{background:#dff3e6;color:#06663a}
+.badge.edu{background:#fff0d1;color:#7a4b00}
+.badge.calc{background:var(--blue-l);color:var(--blue-d)}
+/* modal */
+dialog{border:0;border-radius:18px;padding:0;max-width:min(720px,calc(100vw - 24px));width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink)}
+dialog::backdrop{background:rgba(10,25,20,.55)}
+.dlg-h{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.dlg-h h3{margin:0;flex:1;font-size:18px}
+.dlg-b{padding:14px 16px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:start;vertical-align:top}
+th{background:#f3f5f2;font-size:12px}
+td.num{direction:ltr;text-align:end;white-space:nowrap}
+.tbl-wrap{overflow-x:auto}
+td input{width:90px;min-height:34px;border:1px solid var(--line);border-radius:8px;padding:2px 6px;direction:ltr}
+/* quiz */
+.quiz{border:2px dashed #c6d8cd;border-radius:14px;padding:12px;margin-top:14px;background:#fbfdfb}
+.quiz h4{margin:0 0 6px;font-size:15px}
+.quiz .opt{padding:8px 12px}
+.quiz .opt.right{border-color:var(--green);background:var(--green-l)}
+.quiz .opt.wrong{border-color:var(--bad);background:var(--bad-l)}
+/* toast */
+.toast{position:fixed;inset-inline:16px;bottom:84px;z-index:40;max-width:560px;margin:auto;background:#13261f;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:var(--shadow);display:none}
+.toast.show{display:block}
+/* results */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.res-grid .card{padding:12px}
+.res-grid small{color:var(--muted);display:block;font-size:12px}
+.res-grid strong{font-size:20px;display:block}
+.score{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.ring{width:120px;height:120px;flex:none}
+.score-parts{flex:1;min-width:220px;display:grid;gap:6px}
+.sp{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:13px}
+.sp b{direction:ltr;unicode-bidi:isolate}
+.sp .m{height:10px;background:#eef1ee;border-radius:6px;overflow:hidden}
+.sp .m i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue))}
+.section{margin-top:16px}
+.section h3{margin:0 0 8px;font-size:17px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.flow .f{flex:1 1 120px;background:var(--blue-l);border-radius:10px;padding:8px;font-size:12px}
+.flow .f strong{display:block;font-size:15px}
+.flow .f.nh3{background:#eaf0ff}.flow .f.h2{background:var(--blue-l)}.flow .f.el{background:#fff4d6}.flow .f.loss{background:var(--bad-l)}
+.decisions li{margin-bottom:4px}
+.cmp td,.cmp th{font-size:12.5px}
+.cmp tr.sel td{background:var(--green-l);font-weight:600}
+/* scene animations */
+.spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin var(--spd,3s) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sunarc{transform-origin:200px 230px;animation:sunarc 12s ease-in-out infinite}
+@keyframes sunarc{0%{transform:rotate(-70deg)}50%{transform:rotate(0)}100%{transform:rotate(70deg)}}
+.bub{animation:bub var(--d,2.4s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes bub{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.flowdash{stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.blink{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.mol{animation:mol var(--d,3s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes mol{0%{transform:translate(0,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(var(--tx,80px),var(--ty,0));opacity:0}}
+.wave{animation:wave 4s ease-in-out infinite}
+@keyframes wave{50%{transform:translateX(-12px)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .5s ease-in-out infinite alternate}
+@keyframes flame{to{transform:scaleY(1.25)}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(2px)}}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+body.reduced *,body.reduced *::before,body.reduced *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){body:not(.motion-ok) *{animation:none!important;transition:none!important}}
+/* presentation */
+body.present{font-size:19px}
+body.present .panel h2{font-size:28px}
+body.present .stage{grid-template-columns:1.4fr 1fr}
+body.present main,body.present .top-in,body.present .hud,body.present .stepper{max-width:1600px}
+body.present .kpi .v{font-size:22px}
+body.present .lead{font-size:20px}
+/* intro */
+.hero{padding:18px;display:grid;gap:12px}
+.hero h2{font-size:24px;margin:0}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.levels{grid-template-columns:1fr}}
+.disclaimer{font-size:12.5px;background:var(--warn-l);color:#5e3b00;border-radius:12px;padding:10px 12px}
+#report-print{display:none}
+@media (min-width:861px){.top{position:sticky;top:0}}
+@media (max-width:640px){.tbtn{font-size:12px;padding:5px 8px;min-height:38px}.brand h1{font-size:14px}}
+/* print */
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.stepper,.hud,.navbar,.toast,dialog,#app{display:none!important}
+  #report-print{display:block!important}
+  #report-print .card{box-shadow:none;break-inside:avoid}
+  #report-print h1{font-size:18pt;margin:0 0 4pt}
+  #report-print table{font-size:9pt}
+  .res-grid{grid-template-columns:repeat(3,1fr)}
+  .section{break-inside:avoid-page}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="flags" aria-hidden="true">
+        <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#c8102e"/><rect y="13.33" width="30" height="6.67" fill="#008000"/><rect width="8" height="20" fill="#c8102e"/></svg>
+        <svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g transform="translate(15 10) rotate(33.7)"><circle r="5" fill="#0047a0"/><path d="M-5 0A5 5 0 0 1 5 0A2.5 2.5 0 0 1 0 0A2.5 2.5 0 0 0 -5 0Z" fill="#cd2e3a"/></g><g fill="#000"><rect x="3.2" y="3" width="4" height=".8" transform="rotate(-56 5.2 3.4)"/><rect x="22.8" y="15.8" width="4" height=".8" transform="rotate(-56 24.8 16.2)"/><rect x="22.8" y="3" width="4" height=".8" transform="rotate(56 24.8 3.4)"/><rect x="3.2" y="15.8" width="4" height=".8" transform="rotate(56 5.2 16.2)"/></g></svg>
+      </div>
+      <h1 id="appTitle"></h1>
+    </div>
+    <div class="tools">
+      <button class="tbtn" id="bLang" type="button"></button>
+      <button class="tbtn" id="bLevel" type="button"></button>
+      <button class="tbtn" id="bMotion" type="button" aria-pressed="false"></button>
+      <button class="tbtn" id="bPresent" type="button" aria-pressed="false"></button>
+      <button class="tbtn" id="bSources" type="button"></button>
+      <button class="tbtn" id="bRestart" type="button"></button>
+    </div>
+  </div>
+</header>
+<nav class="stepper" aria-label="progress"><ol class="steps" id="steps"></ol></nav>
+<section class="hud" id="hud" aria-live="polite"></section>
+<main id="app"></main>
+<div class="navbar"><div class="navbar-in">
+  <button class="btn sec" id="bPrev" type="button"></button>
+  <div class="grow" id="navInfo"></div>
+  <button class="btn pri" id="bNext" type="button"></button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg"><div class="dlg-h"><h3 id="dlgT"></h3><button class="x" id="dlgX" type="button" aria-label="close">✕</button></div><div class="dlg-b" id="dlgB"></div><div class="dlg-f" id="dlgF"></div></dialog>
+<div id="report-print"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   Green Hydrogen Journey: Oman → South Korea — educational simulation
+   Single-file, offline. All project, port and buyer names are hypothetical.
+   ===================================================================== */
+
+/* ---------- physical constants (standard values) ---------- */
+const M_H = 1.008, M_N = 14.007, M_O = 15.999;
+const M_H2 = 2*M_H, M_N2 = 2*M_N, M_O2 = 2*M_O, M_H2O = 2*M_H+M_O, M_NH3 = M_N+3*M_H;
+const H_FRAC = 3*M_H/M_NH3;            // mass fraction of H in NH3 ≈ 0.1776
+const N_FRAC = M_N/M_NH3;              // ≈ 0.8224
+const WATER_STOICH = M_H2O/M_H2;       // kg water per kg H2 ≈ 8.94
+const O2_PER_H2 = (M_O2/2)/M_H2;       // kg O2 per kg H2 ≈ 7.94
+
+/* ---------- sources ---------- */
+const SOURCES = {
+  iea_ghg:{t:"IEA — Global Hydrogen Review 2024: GHG emissions of hydrogen and its derivatives",y:2024,u:"https://www.iea.org/reports/global-hydrogen-review-2024/ghg-emissions-of-hydrogen-and-its-derivatives",
+    s:{ar:"إطار عام لاحتساب انبعاثات الهيدروجين ومشتقاته وسلاسل النقل (حدود الحساب).",en:"General framing of emissions accounting for hydrogen, derivatives and transport chains (system boundaries)."}},
+  iea_annex:{t:"IEA — Global Hydrogen Review 2024, Assumptions Annex (PDF)",y:2024,u:"https://www.iea.org/files/c87963ad-339e-47be-8b50-fca1fbc3d4b8/GlobalHydrogenReview2024AssumptionsAnnex.pdf",
+    s:{ar:"مرجع لنطاقات افتراضات التحليل الكهربائي وتكسير الأمونيا واستعادة الهيدروجين. القيم في اللعبة افتراضات تعليمية تقريبية وليست منقولة حرفيًا.",en:"Reference for ranges of electrolysis, ammonia-cracking and hydrogen-recovery assumptions. Game values are rounded educational assumptions, not copied figures."}},
+  irena:{t:"IRENA — Shaping sustainable international hydrogen value chains (PDF)",y:2024,u:"https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2024/Sep/IRENA_Shaping_sustainable_hydrogen_value_chains_2024.pdf",
+    s:{ar:"سياق سلاسل القيمة الدولية: الأمونيا كناقل، والمياه، والاستدامة.",en:"Context on international value chains: ammonia as a carrier, water and sustainability."}},
+  doe_safe:{t:"U.S. DOE — Hydrogen safety",y:null,u:"https://www.energy.gov/cmei/fuels/hydrogen-safe",
+    s:{ar:"مبادئ عامة لسلامة الهيدروجين (التهوية، الكشف عن التسرب، المعايير).",en:"General hydrogen safety principles (ventilation, leak detection, codes and standards)."}},
+  ipcc:{t:"IPCC AR5 WGIII Annex III — Technology-specific cost and performance parameters (PDF)",y:2014,u:"https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf",
+    s:{ar:"قيم وسيطة لانبعاثات دورة الحياة: الطاقة الشمسية واسعة النطاق ≈48 والرياح البرية ≈11 غرام CO₂e/ك.و.س.",en:"Median life-cycle emissions: utility PV ≈48 and onshore wind ≈11 gCO₂e/kWh."}},
+  imo:{t:"IMO — Guidelines on the EEDI calculation method (Resolution MEPC.308(73), 2018)",y:2018,u:"https://www.imo.org/en/OurWork/Environment/Pages/Technical-and-Operational-Measures.aspx",
+    s:{ar:"معاملات تحويل الوقود إلى CO₂: زيت الوقود الثقيل 3.114 والغاز الطبيعي المسال 2.750 طن CO₂/طن وقود.",en:"Fuel-to-CO₂ conversion factors Cf: HFO 3.114, LNG 2.750 t CO₂/t fuel."}},
+  chem:{t:"Standard atomic weights (IUPAC) & reaction stoichiometry",y:null,u:"https://iupac.qmul.ac.uk/AtWt/",
+    s:{ar:"الكتل الذرية القياسية؛ تُحسب منها نسب الكتلة في المعادلات. القيم الحرارية الدنيا (LHV) للهيدروجين والأمونيا قيم مرجعية شائعة.",en:"Standard atomic weights; mass ratios follow from the equations. Lower heating values of H₂ and NH₃ are common reference values."}}
+};
+
+/* ---------- assumptions (all editable in advanced mode) ----------
+   type: doc = documented value (see source) · edu = educational assumption · calc = derived */
+const A0 = {
+  target:{v:40000,u:"t NH₃",g:"game",t:"edu",min:5000,max:80000,step:1000,l:{ar:"هدف الشحنة",en:"Shipment target"}},
+  budget:{v:34,u:"M$",g:"game",t:"edu",min:5,max:200,step:1,l:{ar:"الميزانية الافتراضية",en:"Virtual budget"}},
+  days:{v:60,u:"day",g:"s2",t:"edu",min:10,max:365,step:5,l:{ar:"مدة حملة الإنتاج",en:"Production campaign length"}},
+  cfS_duqm:{v:0.24,u:"–",g:"s2",t:"edu",min:.05,max:.4,step:.01,l:{ar:"معامل قدرة الشمس – موقع قرب الدقم",en:"Solar capacity factor – near Duqm"}},
+  cfW_duqm:{v:0.38,u:"–",g:"s2",t:"edu",min:.05,max:.6,step:.01,l:{ar:"معامل قدرة الرياح – موقع قرب الدقم",en:"Wind capacity factor – near Duqm"}},
+  cfS_sal:{v:0.22,u:"–",g:"s2",t:"edu",min:.05,max:.4,step:.01,l:{ar:"معامل قدرة الشمس – موقع قرب صلالة",en:"Solar capacity factor – near Salalah"}},
+  cfW_sal:{v:0.40,u:"–",g:"s2",t:"edu",min:.05,max:.6,step:.01,l:{ar:"معامل قدرة الرياح – موقع قرب صلالة",en:"Wind capacity factor – near Salalah"}},
+  lcoeS:{v:28,u:"$/MWh",g:"s2",t:"edu",min:5,max:150,step:1,l:{ar:"تكلفة الكهرباء الشمسية",en:"Solar electricity cost"}},
+  lcoeW:{v:38,u:"$/MWh",g:"s2",t:"edu",min:5,max:150,step:1,l:{ar:"تكلفة كهرباء الرياح",en:"Wind electricity cost"}},
+  efS:{v:48,u:"gCO₂e/kWh",g:"em",t:"doc",src:"ipcc",min:0,max:200,step:1,l:{ar:"انبعاثات دورة حياة الشمسية",en:"Solar life-cycle emissions"}},
+  efW:{v:11,u:"gCO₂e/kWh",g:"em",t:"doc",src:"ipcc",min:0,max:100,step:1,l:{ar:"انبعاثات دورة حياة الرياح",en:"Wind life-cycle emissions"}},
+  batt:{v:3,u:"M$",g:"s2",t:"edu",min:0,max:50,step:.5,l:{ar:"تكلفة البطاريات للحملة",en:"Battery cost for campaign"}},
+  battGain:{v:0.04,u:"–",g:"s2",t:"edu",min:0,max:.15,step:.01,l:{ar:"تحسن الاستفادة بالبطاريات",en:"Utilisation gain from batteries"}},
+  dust:{v:0.06,u:"–",g:"s2",t:"edu",min:0,max:.3,step:.01,l:{ar:"فاقد الغبار على الألواح",en:"Dust loss on panels"}},
+  clean:{v:0.4,u:"M$",g:"s2",t:"edu",min:0,max:5,step:.1,l:{ar:"تكلفة تنظيف الألواح",en:"Panel cleaning cost"}},
+  eAlk:{v:53,u:"kWh/kg H₂",g:"s3",t:"edu",src:"iea_annex",min:39.4,max:80,step:.5,l:{ar:"استهلاك المحلل القلوي",en:"Alkaline electrolyser consumption"}},
+  ePem:{v:55,u:"kWh/kg H₂",g:"s3",t:"edu",src:"iea_annex",min:39.4,max:80,step:.5,l:{ar:"استهلاك محلل PEM",en:"PEM electrolyser consumption"}},
+  cAlk:{v:0.9,u:"$/kg H₂",g:"s3",t:"edu",min:0,max:5,step:.05,l:{ar:"تكلفة غير الطاقة – قلوي",en:"Non-energy cost – alkaline"}},
+  cPem:{v:1.2,u:"$/kg H₂",g:"s3",t:"edu",min:0,max:5,step:.05,l:{ar:"تكلفة غير الطاقة – PEM",en:"Non-energy cost – PEM"}},
+  waterL:{v:15,u:"L/kg H₂",g:"s3",t:"edu",min:WATER_STOICH,max:40,step:.5,l:{ar:"مياه منقاة لكل كجم هيدروجين",en:"Purified water per kg H₂"}},
+  eDesal:{v:4.0,u:"kWh/m³",g:"s3",t:"edu",min:0,max:15,step:.1,l:{ar:"طاقة التحلية والتنقية",en:"Desalination + polishing energy"}},
+  eReuse:{v:2.0,u:"kWh/m³",g:"s3",t:"edu",min:0,max:15,step:.1,l:{ar:"طاقة معالجة المياه المعاد استخدامها",en:"Treated-wastewater energy"}},
+  eGround:{v:1.0,u:"kWh/m³",g:"s3",t:"edu",min:0,max:15,step:.1,l:{ar:"طاقة ضخ ومعالجة المياه الجوفية",en:"Groundwater pumping + treatment energy"}},
+  cDesal:{v:1.2,u:"$/m³",g:"s3",t:"edu",min:0,max:10,step:.1,l:{ar:"تكلفة المياه المحلاة",en:"Desalinated water cost"}},
+  cReuse:{v:1.0,u:"$/m³",g:"s3",t:"edu",min:0,max:10,step:.1,l:{ar:"تكلفة المياه المعالجة",en:"Treated-wastewater cost"}},
+  cGround:{v:0.4,u:"$/m³",g:"s3",t:"edu",min:0,max:10,step:.1,l:{ar:"تكلفة المياه الجوفية",en:"Groundwater cost"}},
+  eSyn:{v:600,u:"kWh/t NH₃",g:"s4",t:"edu",src:"iea_annex",min:100,max:2000,step:10,l:{ar:"كهرباء فصل الهواء + تصنيع الأمونيا",en:"ASU + ammonia-synthesis electricity"}},
+  convBuf:{v:0.985,u:"–",g:"s4",t:"edu",min:.8,max:1,step:.005,l:{ar:"كفاءة تحويل الهيدروجين (تشغيل مستقر)",en:"H₂ conversion efficiency (steady)"}},
+  convFlex:{v:0.95,u:"–",g:"s4",t:"edu",min:.8,max:1,step:.005,l:{ar:"كفاءة تحويل الهيدروجين (تشغيل متذبذب)",en:"H₂ conversion efficiency (flexible)"}},
+  cSyn:{v:60,u:"$/t NH₃",g:"s4",t:"edu",min:0,max:500,step:5,l:{ar:"تكلفة تصنيع الأمونيا (غير الطاقة)",en:"Synthesis non-energy cost"}},
+  cBuf:{v:2,u:"M$",g:"s4",t:"edu",min:0,max:30,step:.5,l:{ar:"تكلفة خزن الهيدروجين المؤقت",en:"H₂ buffer-storage cost"}},
+  storeDays:{v:10,u:"day",g:"s5",t:"edu",min:0,max:60,step:1,l:{ar:"أيام التخزين قبل التحميل",en:"Storage days before loading"}},
+  lossBasic:{v:0.04,u:"%/day",g:"s5",t:"edu",min:0,max:.5,step:.01,l:{ar:"فاقد التبخر دون إعادة تسييل",en:"Boil-off loss without reliquefaction"}},
+  lossReliq:{v:0.005,u:"%/day",g:"s5",t:"edu",min:0,max:.5,step:.005,l:{ar:"فاقد مع إعادة التسييل",en:"Loss with reliquefaction"}},
+  eReliq:{v:15,u:"kWh/t NH₃",g:"s5",t:"edu",min:0,max:100,step:1,l:{ar:"كهرباء التبريد وإعادة التسييل",en:"Refrigeration / reliquefaction electricity"}},
+  cStore:{v:12,u:"$/t NH₃",g:"s5",t:"edu",min:0,max:100,step:1,l:{ar:"تكلفة التخزين والمناولة",en:"Storage & handling cost"}},
+  cReliq:{v:3,u:"$/t NH₃",g:"s5",t:"edu",min:0,max:50,step:.5,l:{ar:"تكلفة إضافية لإعادة التسييل",en:"Extra reliquefaction cost"}},
+  loadLoss:{v:0.05,u:"%",g:"s5",t:"edu",min:0,max:2,step:.01,l:{ar:"فاقد التحميل",en:"Loading loss"}},
+  sDetect:{v:0.3,u:"M$",g:"s5",t:"edu",min:0,max:5,step:.05,l:{ar:"أجهزة الكشف عن التسرب",en:"Leak detection"}},
+  sEsd:{v:0.4,u:"M$",g:"s5",t:"edu",min:0,max:5,step:.05,l:{ar:"نظام الإيقاف الطارئ",en:"Emergency shutdown"}},
+  sScrub:{v:0.5,u:"M$",g:"s5",t:"edu",min:0,max:5,step:.05,l:{ar:"ستائر مائية وغسل الغاز",en:"Water curtains & scrubbers"}},
+  sTrain:{v:0.15,u:"M$",g:"s5",t:"edu",min:0,max:5,step:.05,l:{ar:"تدريب الفريق",en:"Crew training"}},
+  shipCap:{v:50000,u:"t NH₃",g:"s6",t:"edu",min:5000,max:90000,step:1000,l:{ar:"سعة الناقلة",en:"Carrier capacity"}},
+  fuel16:{v:40,u:"t/day",g:"s6",t:"edu",min:5,max:150,step:1,l:{ar:"استهلاك الوقود عند 16 عقدة (مكافئ زيت)",en:"Fuel use at 16 kn (oil-equivalent)"}},
+  ballast:{v:0.85,u:"–",g:"s6",t:"edu",min:.3,max:1,step:.05,l:{ar:"نسبة وقود رحلة العودة الفارغة",en:"Ballast-leg fuel ratio"}},
+  lhvOil:{v:41,u:"GJ/t",g:"s6",t:"edu",min:35,max:45,step:.5,l:{ar:"القيمة الحرارية لزيت الوقود",en:"Fuel-oil LHV"}},
+  lhvLng:{v:48,u:"GJ/t",g:"s6",t:"edu",min:40,max:55,step:.5,l:{ar:"القيمة الحرارية للغاز المسال",en:"LNG LHV"}},
+  lhvNh3:{v:18.6,u:"GJ/t",g:"s6",t:"doc",src:"chem",min:15,max:22,step:.1,l:{ar:"القيمة الحرارية للأمونيا",en:"Ammonia LHV"}},
+  cfOil:{v:3.114,u:"t CO₂/t",g:"em",t:"doc",src:"imo",min:2,max:4,step:.001,l:{ar:"معامل CO₂ لزيت الوقود الثقيل",en:"HFO CO₂ factor"}},
+  cfLng:{v:2.750,u:"t CO₂/t",g:"em",t:"doc",src:"imo",min:2,max:4,step:.001,l:{ar:"معامل CO₂ للغاز المسال",en:"LNG CO₂ factor"}},
+  slip:{v:0.15,u:"–",g:"em",t:"edu",min:0,max:1,step:.01,l:{ar:"علاوة تسرب الميثان (LNG)",en:"Methane-slip uplift (LNG)"}},
+  n2oNh3:{v:0.05,u:"t CO₂e/t NH₃",g:"em",t:"edu",min:0,max:1,step:.01,l:{ar:"علاوة N₂O لوقود الأمونيا",en:"N₂O allowance for NH₃ fuel"}},
+  pOil:{v:620,u:"$/t",g:"s6",t:"edu",min:100,max:2000,step:10,l:{ar:"سعر زيت الوقود",en:"Fuel-oil price"}},
+  pLng:{v:700,u:"$/t",g:"s6",t:"edu",min:100,max:2000,step:10,l:{ar:"سعر الغاز المسال",en:"LNG price"}},
+  charter:{v:45000,u:"$/day",g:"s6",t:"edu",min:5000,max:200000,step:1000,l:{ar:"إيجار الناقلة اليومي",en:"Daily charter rate"}},
+  portDays:{v:4,u:"day",g:"s6",t:"edu",min:0,max:20,step:1,l:{ar:"أيام الموانئ",en:"Port days"}},
+  portFees:{v:0.3,u:"M$",g:"s6",t:"edu",min:0,max:5,step:.05,l:{ar:"رسوم الموانئ",en:"Port fees"}},
+  boilShip:{v:0.02,u:"%/day",g:"s6",t:"edu",min:0,max:.5,step:.005,l:{ar:"فاقد الشحنة في البحر",en:"Cargo loss at sea"}},
+  unload:{v:0.05,u:"%",g:"s7",t:"edu",min:0,max:2,step:.01,l:{ar:"فاقد التفريغ",en:"Unloading loss"}},
+  cTerm:{v:12,u:"$/t NH₃",g:"s7",t:"edu",min:0,max:100,step:1,l:{ar:"تكلفة محطة الاستقبال",en:"Receiving-terminal cost"}},
+  eTerm:{v:5,u:"kWh/t NH₃",g:"s7",t:"edu",min:0,max:50,step:1,l:{ar:"كهرباء محطة الاستقبال",en:"Terminal electricity"}},
+  cFeed:{v:8,u:"$/t NH₃",g:"s7",t:"edu",min:0,max:100,step:1,l:{ar:"توصيل الأمونيا لمستخدم صناعي",en:"Delivery to industrial user"}},
+  cofEff:{v:0.40,u:"–",g:"s7",t:"edu",min:.2,max:.6,step:.01,l:{ar:"كفاءة توليد الكهرباء بحرق مشترك",en:"Co-firing power efficiency"}},
+  crackHeat:{v:7.5,u:"kWh/kg H₂",g:"s7",t:"edu",src:"iea_annex",min:4.2,max:20,step:.1,l:{ar:"حرارة التكسير (النظري ≈4.2)",en:"Cracking heat (theory ≈4.2)"}},
+  crackConv:{v:0.99,u:"–",g:"s7",t:"edu",src:"iea_annex",min:.8,max:1,step:.005,l:{ar:"نسبة تحول الأمونيا في المكسّر",en:"Cracker NH₃ conversion"}},
+  psa:{v:0.88,u:"–",g:"s7",t:"edu",src:"iea_annex",min:.6,max:1,step:.01,l:{ar:"نسبة استعادة الهيدروجين في التنقية",en:"H₂ recovery in purification"}},
+  cCrack:{v:0.6,u:"$/kg H₂",g:"s7",t:"edu",min:0,max:5,step:.05,l:{ar:"تكلفة التكسير والتنقية (غير الطاقة)",en:"Cracking + purification non-energy cost"}},
+  burnEff:{v:0.90,u:"–",g:"s7",t:"edu",min:.5,max:1,step:.01,l:{ar:"كفاءة الحارق",en:"Burner efficiency"}},
+  heatEff:{v:0.95,u:"–",g:"s7",t:"edu",min:.5,max:1,step:.01,l:{ar:"كفاءة السخان الكهربائي",en:"Electric heater efficiency"}},
+  efGrid:{v:0.436,u:"kg CO₂/kWh",g:"em",t:"edu",min:0,max:1.2,step:.005,l:{ar:"انبعاثات شبكة الكهرباء في كوريا (تقريبي)",en:"Korean grid emissions (approx.)"}},
+  efRe:{v:0.03,u:"kg CO₂/kWh",g:"em",t:"edu",min:0,max:.2,step:.005,l:{ar:"انبعاثات الكهرباء المتجددة المشتراة",en:"Purchased renewable electricity emissions"}},
+  pGrid:{v:95,u:"$/MWh",g:"s7",t:"edu",min:10,max:300,step:1,l:{ar:"سعر كهرباء الشبكة في كوريا",en:"Korean grid electricity price"}},
+  pRe:{v:120,u:"$/MWh",g:"s7",t:"edu",min:10,max:300,step:1,l:{ar:"سعر الكهرباء المتجددة في كوريا",en:"Korean renewable electricity price"}},
+  fcEff:{v:0.50,u:"–",g:"s7",t:"edu",min:.3,max:.7,step:.01,l:{ar:"كفاءة محطة خلايا الوقود",en:"Fuel-cell plant efficiency"}},
+  lhvH2:{v:33.33,u:"kWh/kg",g:"s7",t:"doc",src:"chem",min:30,max:40,step:.01,l:{ar:"القيمة الحرارية الدنيا للهيدروجين",en:"Hydrogen LHV"}},
+};
+const GROUPS = {game:{ar:"اللعبة",en:"Game"},s2:{ar:"الكهرباء",en:"Electricity"},s3:{ar:"المياه والتحليل",en:"Water & electrolysis"},s4:{ar:"الأمونيا",en:"Ammonia"},s5:{ar:"التخزين والسلامة",en:"Storage & safety"},s6:{ar:"الشحن",en:"Shipping"},s7:{ar:"كوريا والاستخدام",en:"Korea & use"},em:{ar:"الانبعاثات",en:"Emissions"}};
+const LOCS = {
+  duqm:{ll:[57.75,19.62],cfS:"cfS_duqm",cfW:"cfW_duqm"},
+  salalah:{ll:[54.05,16.93],cfS:"cfS_sal",cfW:"cfW_sal"}
+};
+const KR_PORT=[129.38,35.45];
+const ROUTE_TAIL=[[66,13],[75,7.2],[80.6,5.6],[88,5.8],[94.6,6.2],[97.9,4.6],[100.9,2.6],[103.7,1.2],[105.2,2.6],[109,7],[113,12],[117,17.5],[120.7,20.8],[122.6,23.8],[124.2,28.2],[126.6,32.6],[129,34.8],KR_PORT];
+function route(loc){const s=LOCS[loc].ll;return loc==="duqm"?[s,[59.4,18.2],...ROUTE_TAIL]:[s,[57,15.4],...ROUTE_TAIL];}
+function hav(a,b){const R=3440.065,r=Math.PI/180;const dla=(b[1]-a[1])*r,dlo=(b[0]-a[0])*r;const x=Math.sin(dla/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dlo/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+function routeNm(loc){const p=route(loc);let d=0;for(let i=1;i<p.length;i++)d+=hav(p[i-1],p[i]);return d;}
+
+/* ---------- state ---------- */
+const DEFAULTS = ()=>({
+  loc:null, preset:"balanced", solar:650, wind:400, battery:false, dust:null,
+  water:"desal", elec:"pem", synth:"buffer",
+  storage:"reliq", safety:{detect:true,esd:true,scrub:false,train:true},
+  speed:15, fuel:"oil", eventsOn:true, events:{}, sailed:false,
+  path:null, directUse:"feed", heat:"nh3", h2Use:"fc",
+  quiz:{}, seed:(Math.random()*1e9)|0
+});
+let S = {lang:"ar",level:"simple",stage:0,maxStage:0,motion:"auto",present:false,over:{},d:DEFAULTS()};
+let storageOK = true;
+const KEY="gh2-journey-v1";
+function save(){if(!storageOK)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storageOK=false;toast(t("noStorage"));}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.d){S=Object.assign(S,o);S.d=Object.assign(DEFAULTS(),o.d);return true;}}}catch(e){storageOK=false;}return false;}
+function A(k){return (k in S.over)?S.over[k]:A0[k].v;}
+
+/* ---------- seeded random ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const EVENT_IDS=["storm","fuel","leak","congest"];
+function pickEvents(d){if(!d.eventsOn)return[];const r=rng(d.seed);const ids=[...EVENT_IDS].sort(()=>r()-.5);return ids.slice(0,2);}
+function stormDamage(d){return rng(d.seed+7)()<0.35;}
+
+/* =====================================================================
+   MODEL — one pass, every quantity computed once
+   ===================================================================== */
+function compute(d, pathOverride){
+  const o={}; const loc=d.loc||"duqm"; const L=LOCS[loc];
+  const days=A("days"), hours=days*24;
+  // --- Stage 2: electricity
+  const cfS=A(L.cfS)*(d.dust==="ignore"?1-A("dust"):1), cfW=A(L.cfW);
+  o.eSolar=d.solar*cfS*hours; o.eWind=d.wind*cfW*hours;      // MWh
+  o.eGen=o.eSolar+o.eWind;
+  const s=o.eGen>0?o.eSolar/o.eGen:0;
+  let u=0.78*s+0.85*(1-s)+0.5*s*(1-s);                         // mix complementarity (simplified)
+  if(d.battery)u+=A("battGain");
+  u+= d.elec==="pem"?0.02:-0.02;                               // load-following flexibility
+  if(d.synth==="flex")u+=0.01;
+  o.util=Math.min(0.98,Math.max(0,u));
+  o.eUse=o.eGen*o.util; o.eCurt=o.eGen-o.eUse;
+  // --- Stages 3-5 Oman: solve H2 from usable electricity (linear, no double counting)
+  const eEl=d.elec==="pem"?A("ePem"):A("eAlk");
+  const wSrc={desal:["eDesal","cDesal"],reuse:["eReuse","cReuse"],ground:["eGround","cGround"]}[d.water];
+  const eW=A(wSrc[0]), cW=A(wSrc[1]), wL=A("waterL");
+  const conv=d.synth==="buffer"?A("convBuf"):A("convFlex");
+  const nh3PerH2=conv/H_FRAC;                                  // t NH3 per t H2
+  const eStoreT=d.storage==="reliq"?A("eReliq"):A("eReliq")*0.3; // kWh/t NH3 (basic tank still cooled)
+  const perKg={el:eEl, water:wL/1000*eW, syn:nh3PerH2*A("eSyn")/1000, store:nh3PerH2*eStoreT/1000}; // kWh per kg H2
+  o.perKg=perKg; o.kWhPerKg=perKg.el+perKg.water+perKg.syn+perKg.store;
+  o.h2=o.eUse*1000/o.kWhPerKg/1000;                            // t H2
+  o.eSplit={el:o.h2*perKg.el,water:o.h2*perKg.water,syn:o.h2*perKg.syn,store:o.h2*perKg.store}; // MWh (t*kWh/kg = MWh)
+  o.water=o.h2*wL;                                             // m³ (t * L/kg = m³)
+  o.waterStoich=o.h2*WATER_STOICH;                             // t
+  o.o2=o.h2*O2_PER_H2;
+  o.h2ToNh3Theo=o.h2/H_FRAC;
+  o.nh3=o.h2*nh3PerH2;                                         // t NH3 produced
+  o.h2Lost=o.h2*(1-conv);
+  o.n2=o.nh3*N_FRAC;
+  // storage in Oman
+  const lossDay=(d.storage==="reliq"?A("lossReliq"):A("lossBasic"))/100;
+  o.storeLoss=o.nh3*(1-Math.pow(1-lossDay,A("storeDays")));
+  const afterStore=o.nh3-o.storeLoss;
+  const cap=A("shipCap");
+  const loadable=afterStore*(1-A("loadLoss")/100);
+  o.loadLoss=afterStore-loadable;
+  o.shipped=Math.min(loadable,cap); o.leftover=loadable-o.shipped;
+  // --- Stage 6 shipping
+  const ev=pickEvents(d); o.eventIds=ev; let delay=0,extra=0,risk=0,priceMult=1,speedAdj=0;
+  const E=d.events||{};
+  if(ev.includes("storm")){ if(E.storm==="a")delay+=1.5; else if(E.storm==="b"){risk+=5; if(stormDamage(d))extra+=0.8;} }
+  if(ev.includes("fuel")){ priceMult=1.25; if(E.fuel==="b")speedAdj=-1.5; }
+  if(ev.includes("leak")){ if(E.leak==="a")delay+=0.5; else if(E.leak==="b")risk+=8; }
+  if(ev.includes("congest")){ if(E.congest==="a")delay+=2; else if(E.congest==="b")extra+=0.25; }
+  o.dist=routeNm(loc);
+  const v=Math.max(8,d.speed+speedAdj); o.vEff=v;
+  o.sailDays=o.dist/(v*24); o.daysOut=o.sailDays+delay; o.daysBack=o.dist/(d.speed*24); o.delay=delay;
+  const fuelDayEq=A("fuel16")*Math.pow(v/16,3), fuelDayBack=A("fuel16")*Math.pow(d.speed/16,3)*A("ballast");
+  const gj=(fuelDayEq*o.sailDays + A("fuel16")*0.15*delay + fuelDayBack*o.daysBack)*A("lhvOil"); // delays: idle at ~15%
+  o.fuelGJ=gj;
+  let fuelT,co2Ship,fuelCost,cargoFuel=0;
+  if(d.fuel==="oil"){fuelT=gj/A("lhvOil");co2Ship=fuelT*A("cfOil");fuelCost=fuelT*A("pOil")*priceMult;}
+  else if(d.fuel==="lng"){fuelT=gj/A("lhvLng");co2Ship=fuelT*A("cfLng")*(1+A("slip"));fuelCost=fuelT*A("pLng")*priceMult;}
+  else {fuelT=gj/A("lhvNh3");co2Ship=fuelT*A("n2oNh3");fuelCost=0;cargoFuel=fuelT;}  // NH3 fuel taken from cargo (cost already in production)
+  o.fuelT=fuelT; o.cargoFuel=cargoFuel; o.priceMult=priceMult;
+  const atSea=o.shipped*Math.pow(1-A("boilShip")/100,o.daysOut);
+  o.seaLoss=o.shipped-atSea;
+  o.arrived=Math.max(0,atSea-cargoFuel);
+  o.unloadLoss=o.arrived*A("unload")/100;
+  o.avail=o.arrived-o.unloadLoss;                               // t NH3 available in Korea
+  o.h2Content=o.avail*H_FRAC;                                  // theoretical H2 contained — NOT recovered H2
+  const charterDays=o.daysOut+o.daysBack+A("portDays");
+  // --- Stage 7 both paths on the same basis (o.avail)
+  const lhvNH3kWh=A("lhvNh3")/3.6;                             // kWh/kg
+  const P={};
+  P.direct={feed:{nh3:o.avail,cost:o.avail*A("cFeed")/1e6,co2:0},
+            cofire:{nh3:o.avail,mwh:o.avail*lhvNH3kWh*A("cofEff"),cost:o.avail*6/1e6,co2:0}};
+  const k=H_FRAC*A("crackConv")*A("psa");                      // t H2 recovered per t NH3 cracked
+  const qh=A("crackHeat");                                      // kWh heat / kg H2
+  const crack=(heat)=>{
+    let x=o.avail,y=0,eEl=0,co2=0,ecost=0;
+    if(heat==="nh3"){ x=o.avail/(1+qh*k/(lhvNH3kWh*A("burnEff"))); y=o.avail-x; }
+    const h2=x*k;
+    if(heat!=="nh3"){ eEl=h2*qh/A("heatEff"); /* MWh */ const ef=heat==="grid"?A("efGrid"):A("efRe"); co2=eEl*ef; ecost=eEl*(heat==="grid"?A("pGrid"):A("pRe"))/1e6; }
+    const theo=x*H_FRAC;
+    return {x,y,h2,theo,unconv:theo*(1-A("crackConv")),psaLoss:theo*A("crackConv")*(1-A("psa")),eEl,co2,
+            cost:h2*1000*A("cCrack")/1e6+ecost,ecost,mwhFC:h2*A("lhvH2")*A("fcEff")};
+  };
+  P.crack={nh3:crack("nh3"),grid:crack("grid"),re:crack("re")};
+  o.P=P;
+  const path=pathOverride||d.path||"direct";
+  o.path=path;
+  let use;
+  if(path==="direct"){use=P.direct[d.directUse];}
+  else {use=P.crack[d.heat];}
+  o.use=use;
+  // --- costs (M$) by stage
+  const c={};
+  c.s2=(o.eSolar*A("lcoeS")+o.eWind*A("lcoeW"))/1e6+(d.battery?A("batt"):0)+(d.dust==="clean"?A("clean"):0);
+  c.s3=(o.water*cW + o.h2*1000*(d.elec==="pem"?A("cPem"):A("cAlk")))/1e6;
+  c.s4=o.nh3*A("cSyn")/1e6+(d.synth==="buffer"?A("cBuf"):0);
+  const sf=d.safety||{};
+  c.s5=o.nh3*(A("cStore")+(d.storage==="reliq"?A("cReliq"):0))/1e6+(sf.detect?A("sDetect"):0)+(sf.esd?A("sEsd"):0)+(sf.scrub?A("sScrub"):0)+(sf.train?A("sTrain"):0);
+  c.s6=(charterDays*A("charter")+fuelCost)/1e6+A("portFees")+extra;
+  c.s7=o.arrived*A("cTerm")/1e6+o.arrived*A("eTerm")/1000*A("pGrid")/1e6+use.cost;
+  o.cost=c; o.costTotal=Object.values(c).reduce((a,b)=>a+b,0);
+  o.charterDays=charterDays; o.fuelCost=fuelCost/1e6; o.extraCost=extra;
+  // --- emissions (t CO2e) with explicit boundary
+  const e={};
+  e.elec=(o.eSolar*A("efS")+o.eWind*A("efW"))/1000;           // MWh*g/kWh = kg → /1000 t
+  e.ship=co2Ship;
+  e.korea=o.arrived*A("eTerm")/1000*A("efGrid")+(use.co2||0);
+  o.em=e; o.emTotal=e.elec+e.ship+e.korea;
+  o.delivered = path==="direct"?o.avail:use.h2;
+  o.emPerNh3 = o.avail>0?o.emTotal*1000/o.avail:0;              // kg CO2e / t NH3 available
+  o.emPerH2  = (path==="crack"&&use.h2>0)? o.emTotal/use.h2 : (o.h2Content>0?o.emTotal/o.h2Content:0); // kg/kg
+  // --- scoring (educational only)
+  const tgt=A("target"),bud=A("budget");
+  const sT=25*Math.min(1,o.avail/tgt);
+  const r=o.costTotal/bud; const sC=r<=0.85?25:r<=1?25-12.5*(r-0.85)/0.15:Math.max(0,12.5-12.5*(r-1)/0.3);
+  const ep=o.emPerNh3; const sE=ep<=250?25:Math.max(0,25-25*(ep-250)/650);
+  let rk=25; if(!sf.detect)rk-=7; if(!sf.esd)rk-=6; if(!sf.scrub)rk-=3; if(!sf.train)rk-=4; if(d.water==="ground")rk-=4; if(d.storage!=="reliq")rk-=1; rk-=risk;
+  const sR=Math.max(0,rk);
+  o.score={target:sT,cost:sC,em:sE,risk:sR,total:sT+sC+sE+sR}; o.risk=risk;
+  return o;
+}
+/* mass-balance self-check (used by tests and the advanced panel) */
+function checkBalance(o){
+  const errs=[];
+  const h2InNh3=o.nh3*H_FRAC, conv=h2InNh3/o.h2;
+  if(Math.abs(h2InNh3+o.h2Lost-o.h2)>1e-6*o.h2)errs.push("H2 → NH3 balance");
+  const chain=o.nh3-o.storeLoss-o.loadLoss-o.leftover-o.shipped; if(Math.abs(chain)>1e-6*o.nh3)errs.push("Oman NH3 chain");
+  const sea=o.shipped-o.seaLoss-o.cargoFuel-o.arrived; if(o.arrived>0&&Math.abs(sea)>1e-6*o.shipped)errs.push("Sea chain");
+  const e=o.eSplit.el+o.eSplit.water+o.eSplit.syn+o.eSplit.store; if(Math.abs(e-o.eUse)>1e-6*o.eUse)errs.push("Energy split");
+  for(const h of ["nh3","grid","re"]){const c=o.P.crack[h];const bal=c.theo-c.unconv-c.psaLoss-c.h2;if(Math.abs(bal)>1e-6*Math.max(1,c.theo))errs.push("Crack H balance "+h);
+    if(Math.abs(c.x+c.y-o.avail)>1e-6*Math.max(1,o.avail))errs.push("Crack NH3 split "+h);}
+  return {ok:errs.length===0,errs,conv};
+}
+
+/* =====================================================================
+   I18N
+   ===================================================================== */
+const T={
+ar:{title:"رحلة الهيدروجين الأخضر: من عُمان إلى كوريا الجنوبية",sub:"لعبة محاكاة تعليمية",lang:"English",lvlS:"المستوى: مبسّط",lvlA:"المستوى: متقدم",motion:"⏸ الحركة",motionOff:"▶ الحركة",present:"🖥 عرض",sources:"📚 المصادر",restart:"↺ من جديد",
+ prev:"→ السابق",next:"التالي ←",finish:"النتائج ←",start:"ابدأ الرحلة ←",again:"↺ العب مجددًا",
+ kBudget:"التكلفة / الميزانية",kNh3:"أمونيا متوقعة في كوريا",kCo2:"الانبعاثات (كجم/طن أمونيا)",kScore:"النقاط التعليمية",hudNote:"توقعات فورية وفق النموذج التعليمي وقراراتك حتى الآن (القرارات اللاحقة بقيمها الافتراضية).",
+ learn:"اعرف أكثر",quiz:"سؤال سريع (اختياري)",skip:"تخطَّ",correct:"إجابة صحيحة! ⭐",wrong:"ليست الإجابة الأدق.",
+ play:"▶ تشغيل",pause:"⏸ إيقاف",replay:"↺ إعادة",noStorage:"تعذّر الحفظ المحلي في هذا المتصفح؛ ستعمل اللعبة لكن لن يُحفظ تقدمك.",resumed:"تمت استعادة تقدمك السابق.",
+ restartQ:"هل تريد البدء من جديد؟ ستُمسح قراراتك الحالية.",yes:"نعم",cancel:"إلغاء",close:"إغلاق",
+ needChoice:"اختر قرارًا للمتابعة",stage:"المرحلة",of:"من",
+ st:["البداية","الموقع","الكهرباء","المياه والتحليل","الأمونيا","التخزين والتصدير","الرحلة البحرية","كوريا الجنوبية","النتائج"],
+ srcTitle:"المصادر والافتراضات",srcNote:"لم يتسنَّ فتح روابط المصادر من بيئة البناء (الشبكة محجوبة)، لذا لم يُتحقق منها آليًا. القيم المصنفة «موثّقة» مأخوذة من المصادر المذكورة وفق معرفة الفريق، ويُنصح بمراجعتها قبل الاعتماد عليها. كل القيم الأخرى افتراضات تعليمية.",
+ doc:"قيمة موثّقة",edu:"افتراض تعليمي",calc:"محسوبة",resetA:"استعادة القيم الافتراضية",editHint:"في المستوى المتقدم يمكنك تعديل القيم مباشرة، وتتحدث النتائج فورًا.",
+ colName:"المعامل",colVal:"القيمة",colUnit:"الوحدة",colType:"التصنيف",colSrc:"المصدر",
+ print:"🖨 طباعة / حفظ PDF",
+},
+en:{title:"Green Hydrogen Journey: Oman to South Korea",sub:"An educational simulation game",lang:"العربية",lvlS:"Level: Simple",lvlA:"Level: Advanced",motion:"⏸ Motion",motionOff:"▶ Motion",present:"🖥 Present",sources:"📚 Sources",restart:"↺ Restart",
+ prev:"← Back",next:"Next →",finish:"Results →",start:"Start the journey →",again:"↺ Play again",
+ kBudget:"Cost / budget",kNh3:"Expected NH₃ in Korea",kCo2:"Emissions (kg/t NH₃)",kScore:"Learning score",hudNote:"Live forecast from the educational model and your decisions so far (later decisions use defaults).",
+ learn:"Learn more",quiz:"Quick question (optional)",skip:"Skip",correct:"Correct! ⭐",wrong:"Not the best answer.",
+ play:"▶ Play",pause:"⏸ Pause",replay:"↺ Replay",noStorage:"Local saving is unavailable in this browser; the game works but progress won't be saved.",resumed:"Your previous progress was restored.",
+ restartQ:"Start over? Your current decisions will be cleared.",yes:"Yes",cancel:"Cancel",close:"Close",
+ needChoice:"Make a choice to continue",stage:"Stage",of:"of",
+ st:["Start","Site","Electricity","Water & electrolysis","Ammonia","Storage & export","Voyage","South Korea","Results"],
+ srcTitle:"Sources & assumptions",srcNote:"The source links could not be opened from the build environment (network blocked), so they were not verified automatically. Values marked “documented” come from the cited sources to the best of the team's knowledge and should be checked before relying on them. All other values are educational assumptions.",
+ doc:"Documented",edu:"Educational assumption",calc:"Derived",resetA:"Reset defaults",editHint:"In Advanced level you can edit values directly; results update instantly.",
+ colName:"Parameter",colVal:"Value",colUnit:"Unit",colType:"Type",colSrc:"Source",
+ print:"🖨 Print / save PDF",
+}};
+function t(k){return T[S.lang][k];}
+function L(o){return o?(o[S.lang]??o.en):"";}
+function fmt(n,dg=0){if(!isFinite(n))return"–";return n.toLocaleString(S.lang==="ar"?"ar-u-nu-latn":"en-US",{maximumFractionDigits:dg,minimumFractionDigits:dg});}
+const U=(ar,en)=>S.lang==="ar"?ar:en;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* =====================================================================
+   SVG helpers / scenes
+   ===================================================================== */
+const LAND=[[45,12.8],[49,14.2],[52.2,15.6],[53.1,16.65],[54,16.95],[55,17.4],[55.4,17.9],[56.4,17.9],[56.8,18.6],[57.8,18.9],[57.7,19.7],[58.3,20.4],[58.9,21.5],[59.8,22.4],[59.4,22.8],[58.8,23.6],[58.1,23.7],[57.4,23.9],[56.9,24.3],[56.4,24.9],[56.3,26.3],[55,25.3],[54,24.2],[51.6,24.2],[51.2,26.1],[50,26.5],[48.5,28.4],[48,30],[50,30],[51.4,27.9],[54,26.7],[56.3,27.2],[57.3,25.8],[61.5,25.2],[66.6,25.4],[67.5,24],[68.5,23.5],[70,22.5],[72.6,21.5],[72.9,19],[73.5,15.5],[74.8,12.8],[76.2,9.8],[77.5,8.1],[78.2,9],[79.8,10.3],[80.3,13.5],[80.1,15.5],[82.3,17],[85,19.5],[87,21.5],[89,22],[91,22.5],[92.2,21],[94,18],[94.4,16],[97.5,16.5],[98.5,13],[98.3,10],[98.3,8],[100.2,5.5],[101,3],[103.5,1.3],[104.2,1.4],[103.4,4],[103,5.5],[102,6.2],[100.5,7.5],[100,9.5],[99.2,10.5],[99.9,12.6],[100.9,13.4],[102,12.4],[103,11],[104.8,8.6],[106.5,9.6],[109.2,11.5],[109.3,13.5],[108.8,15.2],[106.6,17.5],[105.7,19],[106.8,20.7],[108.5,21.6],[110.5,21],[113,22.2],[116.5,22.9],[119.5,25.5],[121.5,28.5],[122,30.8],[120.8,32.6],[119.2,34.5],[120.3,36.5],[122.5,37],[121,37.8],[118.8,37.4],[118,38.6],[121,40.8],[122.3,40.5],[121.5,39],[124.4,40],[125,39.5],[124.7,38],[126.1,37.7],[126.6,37],[126.3,35],[126.5,34.4],[127.5,34.6],[129.3,35.2],[129.5,36],[129.4,37.4],[128.4,38.7],[127.5,39.8],[129.7,41],[130.6,42.4],[133,43],[136,44.5],[145,47],[145,55],[40,55],[40,12.8]];
+const ISLANDS=[
+ [[79.8,9.8],[81.8,7.5],[81.2,6.2],[80.1,6],[79.8,8]],
+ [[95.3,5.6],[97.5,5.2],[100.3,2.3],[103.7,-1],[106,-3],[106,-5.9],[104.5,-5.9],[102.3,-4],[100.3,-1],[98.7,1.7]],
+ [[109,1.8],[110,1],[111,1.5],[113,3.1],[115.5,5],[117,7],[119.2,5],[118,4.2],[117.7,1],[116.5,-1.5],[116,-3.5],[114.5,-4],[111,-3],[110,-1.5],[109,0]],
+ [[120.1,23],[120.9,22],[121.5,23.5],[121.9,25],[121,25.1]],
+ [[108.6,19.2],[110,18.2],[111,19.6],[110.2,20.1]],
+ [[120,18.5],[122.2,18.5],[122,16],[121.6,14],[124,12.5],[122.5,13.3],[120.6,13.9],[119.8,16.3]],
+ [[129.6,33.2],[130.9,31.2],[131.7,32.6],[132.3,33.9],[135,33.5],[136.8,34.5],[140,35],[141,38],[141.5,40.5],[140,41],[139.8,38.5],[137,37],[135.7,35.5],[133,35.5],[131,34.4]],
+ [[56.1,25.6],[56.4,26.4],[56.5,26],[56.3,25.6]]
+];
+const OMAN=[[53.1,16.65],[54,16.95],[55,17.4],[55.4,17.9],[56.4,17.9],[56.8,18.6],[57.8,18.9],[57.7,19.7],[58.3,20.4],[58.9,21.5],[59.8,22.4],[59.4,22.8],[58.8,23.6],[58.1,23.7],[57.4,23.9],[56.9,24.3],[56.4,24.9],[56,24],[55.5,23.9],[55.2,22.7],[55.6,22],[55,20],[52,19],[52.8,17.3]];
+const KOREA=[[126.1,37.7],[126.6,37],[126.3,35],[126.5,34.4],[127.5,34.6],[129.3,35.2],[129.5,36],[129.4,37.4],[128.4,38.6],[127.2,38.3]];
+function proj(bb,W,H){return([lo,la])=>[((lo-bb[0])/(bb[2]-bb[0])*W),((bb[3]-la)/(bb[3]-bb[1])*H)];}
+function poly(pts,P){return pts.map((p,i)=>{const[x,y]=P(p);return(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);}).join("")+"Z";}
+function line(pts,P){return pts.map((p,i)=>{const[x,y]=P(p);return(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);}).join("");}
+function mapSVG(opts){
+  const bb=opts.bb||[44,-7,142,46],W=400,H=Math.round(W*(bb[3]-bb[1])/(bb[2]-bb[0])*1.08);
+  const P=proj(bb,W,H);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria||"")}"><defs><pattern id="wv" width="20" height="8" patternUnits="userSpaceOnUse"><path d="M0 4Q5 0 10 4T20 4" fill="none" stroke="#b6d9ef" stroke-width=".7"/></pattern></defs>
+  <rect width="${W}" height="${H}" fill="#cfe6f5"/><rect width="${W}" height="${H}" fill="url(#wv)" opacity=".6"/>
+  <path d="${poly(LAND,P)}" fill="#efe2c4" stroke="#c9a86a" stroke-width=".8"/>`;
+  ISLANDS.forEach(i=>s+=`<path d="${poly(i,P)}" fill="#efe2c4" stroke="#c9a86a" stroke-width=".8"/>`);
+  s+=`<path d="${poly(OMAN,P)}" fill="#bfe3c9" stroke="#0a8a4a" stroke-width="1.2"/><path d="${poly(ISLANDS[7],P)}" fill="#bfe3c9" stroke="#0a8a4a" stroke-width="1"/>`;
+  s+=`<path d="${poly(KOREA,P)}" fill="#c9d9f3" stroke="#0047a0" stroke-width="1.2"/>`;
+  if(opts.route){s+=`<path id="routeP" d="${line(route(opts.route),P)}" fill="none" stroke="#0b5fa5" stroke-width="1.8" stroke-dasharray="5 4" class="${opts.animRoute?"flowdash":""}"/>`;}
+  (opts.labels||[]).forEach(l=>{const[x,y]=P(l.ll);s+=`<text x="${x+(l.dx||0)}" y="${y+(l.dy||0)}" font-size="${l.fs||9}" fill="${l.c||"#13261f"}" font-weight="${l.b?700:400}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="2.5">${esc(l.t)}</text>`;});
+  (opts.pins||[]).forEach(p=>{const[x,y]=P(p.ll);s+=`<g class="${p.cls||""}" ${p.id?`data-pin="${p.id}" role="button" tabindex="0" aria-label="${esc(p.t)}" style="cursor:pointer"`:""}>${p.id?`<circle cx="${x}" cy="${y}" r="22" fill="transparent"/>`:""}<circle cx="${x}" cy="${y}" r="${p.r||6}" fill="${p.c}" stroke="#fff" stroke-width="2" ${p.on?'class="pulse"':""}/>${p.r>8?`<circle cx="${x}" cy="${y}" r="${p.r+6}" fill="none" stroke="${p.c}" stroke-opacity=".35" stroke-width="3"/>`:""}<text x="${x}" y="${y-(p.r||6)-5}" font-size="${p.fs||10}" font-weight="700" text-anchor="middle" fill="#13261f" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(p.t)}</text></g>`;});
+  if(opts.ship){s+=`<g id="ship"><path d="M-8 -2 L8 -2 L5 4 L-6 4 Z" fill="#0b5fa5"/><rect x="-4" y="-6" width="7" height="4" fill="#fff" stroke="#0b5fa5"/><circle cx="-1" cy="-4" r="1.2" fill="#0a8a4a"/></g>`;}
+  s+=`<text x="${W-6}" y="${H-6}" font-size="8" text-anchor="end" fill="#5b6d66">${esc(U("خريطة مبسطة وغير دقيقة للتوضيح فقط","Simplified, not-to-scale illustrative map"))}</text></svg>`;
+  return s;
+}
+function sky(top="#bfe3ff",bot="#fff3d9"){return `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient><linearGradient id="dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c98d"/><stop offset="1" stop-color="#c99a55"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe7ea"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#b9c6cc"/></linearGradient></defs><rect width="400" height="230" fill="url(#sky)"/>`;}
+function turbine(x,y,h,spd){return `<g><path d="M${x-1.5} ${y} L${x-.6} ${y-h} L${x+.6} ${y-h} L${x+1.5} ${y}Z" fill="#f4f6f7" stroke="#aab6bb" stroke-width=".5"/><g transform="translate(${x} ${y-h})"><g class="spin" style="--spd:${spd}s"><path d="M0 0 L-1.5 -1 L0 -${h*.55} L1.5 -1Z M0 0 L-1 1.5 L${h*.48} ${h*.27} L1 -1Z M0 0 L1 1.5 L-${h*.48} ${h*.27} L-1 -1Z" fill="#fff" stroke="#95a5ab" stroke-width=".5"/><circle r="2" fill="#0a8a4a"/></g></g></g>`;}
+function panel(x,y){return `<g transform="translate(${x} ${y})"><path d="M0 0 L22 0 L26 -9 L4 -9Z" fill="#1f4e79" stroke="#0e2f4d" stroke-width=".6"/><path d="M8 0 L12 -9 M15 0 L19 -9 M2 -4.5 L24 -4.5" stroke="#6fa3d6" stroke-width=".5"/><rect x="11" y="0" width="1.5" height="5" fill="#777"/></g>`;}
+function sceneEnergy(d){
+  const nP=Math.min(18,Math.round(d.solar/80)),nT=Math.min(8,Math.round(d.wind/120));
+  let s=`<svg viewBox="0 0 400 230" role="img" aria-label="${esc(U("مشهد ألواح شمسية وتوربينات رياح","Solar panels and wind turbines scene"))}">${sky()}`;
+  s+=`<g class="sunarc"><g transform="translate(200 60)"><circle r="16" fill="#ffd24a"/><circle r="24" fill="#ffd24a" opacity=".25" class="pulse"/></g></g>`;
+  s+=`<path d="M0 170 Q80 140 160 165 T320 160 T400 150 V230 H0Z" fill="url(#dune)"/><path d="M0 190 Q100 172 200 192 T400 185 V230 H0Z" fill="#d9b77e"/>`;
+  for(let i=0;i<nT;i++)s+=turbine(250+((i%4)*36)+(i>3?18:0),165-(i>3?10:0),48-(i>3?10:0),Math.max(1.2,4.5-d.wind/300));
+  for(let i=0;i<nP;i++){const r=Math.floor(i/6),c=i%6;s+=panel(18+c*30+r*8,200+r*12);}
+  if(d.dust==="ignore")s+=`<rect x="10" y="185" width="200" height="40" fill="#c99a55" opacity=".25"/>`;
+  if(d.battery)s+=`<g transform="translate(340 196)"><rect width="40" height="22" rx="3" fill="#fff" stroke="#0a8a4a"/><rect x="5" y="6" width="${10+((Date.now()/1000)%1)*0}" height="10" fill="#0a8a4a" class="blink"/><text x="20" y="34" font-size="8" text-anchor="middle">${esc(U("بطاريات","Battery"))}</text></g>`;
+  s+=`<path d="M210 205 H330" stroke="#ffb400" stroke-width="2.5" class="flowdash"/><text x="270" y="222" font-size="9" text-anchor="middle" fill="#5e3b00">⚡ ${esc(U("إلى المحلل الكهربائي","to electrolyser"))}</text></svg>`;
+  return s;
+}
+function sceneWater(d){
+  const src={desal:U("محطة تحلية","Desalination"),reuse:U("مياه معالجة","Treated water"),ground:U("مياه جوفية","Groundwater")}[d.water];
+  let s=`<svg viewBox="0 0 400 230" role="img" aria-label="${esc(U("محطة مياه ومحلل كهربائي","Water plant and electrolyser"))}">${sky("#d8efff","#f5fbff")}`;
+  s+=`<rect y="185" width="400" height="45" fill="#e8d3a6"/>`;
+  if(d.water==="desal")s+=`<path d="M0 190 Q20 184 40 190 T80 190 V230 H0Z" fill="#7fbde6" class="wave"/>`;
+  s+=`<g transform="translate(30 120)"><rect width="70" height="65" rx="6" fill="url(#steel)" stroke="#8aa"/><rect x="8" y="10" width="54" height="10" rx="5" fill="#7fbde6"/><rect x="8" y="26" width="54" height="10" rx="5" fill="#7fbde6"/><rect x="8" y="42" width="54" height="10" rx="5" fill="#7fbde6"/><text x="35" y="-6" text-anchor="middle" font-size="10" font-weight="700">${esc(src)}</text></g>`;
+  s+=`<path d="M100 165 H150" stroke="#3a8fd0" stroke-width="4" class="flowdash"/><text x="125" y="158" font-size="8" text-anchor="middle">H₂O</text>`;
+  s+=`<g transform="translate(150 95)"><rect width="110" height="90" rx="8" fill="#fff" stroke="#0a8a4a" stroke-width="2"/><rect x="10" y="20" width="90" height="60" rx="4" fill="#d9f0ff"/><rect x="52" y="20" width="6" height="60" fill="#aab"/><rect x="20" y="25" width="6" height="52" fill="#555"/><rect x="84" y="25" width="6" height="52" fill="#555"/><text x="55" y="13" text-anchor="middle" font-size="10" font-weight="700">${esc(U("المحلل الكهربائي","Electrolyser"))} ${d.elec==="pem"?"PEM":"ALK"}</text>`;
+  for(let i=0;i<6;i++)s+=`<circle cx="${30+(i%3)*7}" cy="74" r="2.6" fill="#0b5fa5" class="bub" style="--d:${1.6+i*.2}s;--dl:${i*.3}s"/>`;
+  for(let i=0;i<3;i++)s+=`<circle cx="${70+i*7}" cy="74" r="2.6" fill="#c8102e" class="bub" style="--d:${2.2+i*.3}s;--dl:${i*.5}s"/>`;
+  s+=`<text x="30" y="98" font-size="9" fill="#0b5fa5" font-weight="700">H₂ ×2</text><text x="70" y="98" font-size="9" fill="#c8102e" font-weight="700">O₂ ×1</text></g>`;
+  s+=`<path d="M260 120 H330" stroke="#0b5fa5" stroke-width="4" class="flowdash"/><circle cx="355" cy="120" r="22" fill="#e2eef9" stroke="#0b5fa5" stroke-width="2"/><text x="355" y="124" font-size="11" text-anchor="middle" font-weight="700" fill="#0b5fa5">H₂</text>`;
+  s+=`<path d="M260 160 H320" stroke="#c8102e" stroke-width="3" class="flowdash" opacity=".7"/><text x="345" y="164" font-size="9" text-anchor="middle" fill="#c8102e">O₂ ↑</text>`;
+  s+=`<path d="M205 40 V95" stroke="#ffb400" stroke-width="3" class="flowdash"/><text x="212" y="52" font-size="12">⚡</text></svg>`;
+  return s;
+}
+function sceneAmmonia(d){
+  let s=`<svg viewBox="0 0 400 230" role="img" aria-label="${esc(U("وحدة فصل الهواء ومفاعل الأمونيا","Air separation unit and ammonia reactor"))}">${sky("#e5f3ec","#fbfaf5")}<rect y="190" width="400" height="40" fill="#e8d3a6"/>`;
+  s+=`<g transform="translate(30 70)"><rect width="34" height="120" rx="10" fill="url(#steel)" stroke="#8aa"/><text x="17" y="-6" text-anchor="middle" font-size="9" font-weight="700">${esc(U("فصل الهواء","Air separation"))}</text><text x="17" y="64" text-anchor="middle" font-size="9">N₂</text></g>`;
+  for(let i=0;i<4;i++)s+=`<g class="mol" style="--d:3s;--dl:${i*.7}s;--tx:-30px;--ty:0"><text x="20" y="${90+i*18}" font-size="8" fill="#5b6d66">${esc(U("هواء","air"))}</text></g>`;
+  s+=`<g transform="translate(150 80)"><rect width="90" height="110" rx="14" fill="#fff" stroke="#0a8a4a" stroke-width="2"/><rect x="12" y="20" width="66" height="76" rx="8" fill="#ffe9d6"/><text x="45" y="-6" text-anchor="middle" font-size="9" font-weight="700">${esc(U("مفاعل الأمونيا","Ammonia reactor"))}</text><text x="45" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#b5562f">N₂ + 3H₂</text><text x="45" y="78" text-anchor="middle" font-size="9" fill="#b5562f">→ 2NH₃</text></g>`;
+  for(let i=0;i<3;i++)s+=`<g class="mol" style="--d:2.6s;--dl:${i*.8}s;--tx:80px;--ty:0"><circle cx="70" cy="${110+i*16}" r="4" fill="#5c7cfa"/><circle cx="77" cy="${110+i*16}" r="4" fill="#5c7cfa"/></g>`;
+  for(let i=0;i<4;i++)s+=`<g class="mol" style="--d:2.2s;--dl:${i*.55}s;--tx:-60px;--ty:0"><circle cx="300" cy="${95+i*14}" r="3" fill="#0b5fa5"/><circle cx="305" cy="${95+i*14}" r="3" fill="#0b5fa5"/></g>`;
+  s+=`<circle cx="330" cy="105" r="22" fill="#e2eef9" stroke="#0b5fa5" stroke-width="2"/><text x="330" y="109" font-size="11" text-anchor="middle" font-weight="700" fill="#0b5fa5">H₂</text>`;
+  if(d.synth==="buffer")s+=`<text x="330" y="142" font-size="8" text-anchor="middle">${esc(U("خزن مؤقت للهيدروجين","H₂ buffer"))}</text>`;
+  for(let i=0;i<3;i++)s+=`<g class="mol" style="--d:2.4s;--dl:${i*.8}s;--tx:0px;--ty:40px"><circle cx="${180+i*14}" cy="190" r="4" fill="#7b61ff"/><circle cx="${176+i*14}" cy="196" r="2" fill="#fff" stroke="#7b61ff"/><circle cx="${184+i*14}" cy="196" r="2" fill="#fff" stroke="#7b61ff"/><circle cx="${180+i*14}" cy="184" r="2" fill="#fff" stroke="#7b61ff"/></g>`;
+  s+=`<text x="300" y="210" font-size="10" font-weight="700" fill="#7b61ff">NH₃ ${esc(U("أمونيا (ليست هيدروجينًا سائلًا)","ammonia (not liquid hydrogen)"))}</text></svg>`;
+  return s;
+}
+function sceneStorage(d){
+  const sf=d.safety;
+  let s=`<svg viewBox="0 0 400 230" role="img" aria-label="${esc(U("خزانات الأمونيا والميناء","Ammonia tanks and port"))}">${sky("#dff0fb","#fbfaf5")}<rect y="175" width="250" height="55" fill="#e8d3a6"/><path d="M250 175 Q300 170 400 176 V230 H250Z" fill="#7fbde6"/><path d="M250 190 Q275 185 300 190 T350 190 T400 190" stroke="#fff" fill="none" opacity=".6" class="wave"/>`;
+  for(let i=0;i<2;i++){const x=30+i*90;s+=`<g transform="translate(${x} 95)"><rect width="70" height="80" fill="url(#steel)" stroke="#8aa"/><ellipse cx="35" cy="0" rx="35" ry="9" fill="#eef3f5" stroke="#8aa"/>${d.storage==="reliq"?`<text x="35" y="48" text-anchor="middle" font-size="11" fill="#0b5fa5">❄ −33°C</text>`:`<text x="35" y="48" text-anchor="middle" font-size="10" fill="#b26a00">−33°C</text>`}<text x="35" y="64" text-anchor="middle" font-size="9" font-weight="700">NH₃</text>${sf.detect?`<circle cx="62" cy="10" r="4" fill="#0a8a4a" class="blink"/>`:""}</g>`;}
+  if(sf.scrub)s+=`<g fill="#7fbde6" opacity=".7"><rect x="20" y="88" width="3" height="88" class="blink"/><rect x="200" y="88" width="3" height="88" class="blink"/></g>`;
+  if(sf.esd)s+=`<g transform="translate(212 150)"><rect width="22" height="22" rx="4" fill="#c8102e"/><text x="11" y="15" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">ESD</text></g>`;
+  if(sf.train)s+=`<g transform="translate(225 120)"><circle r="5" fill="#f2b97a"/><rect x="-5" y="5" width="10" height="14" rx="3" fill="#ff8f00"/><path d="M-6 -3 Q0 -10 6 -3Z" fill="#ffd24a"/></g>`;
+  s+=`<path d="M170 140 H285" stroke="#7b61ff" stroke-width="4" class="flowdash"/>`;
+  s+=`<g transform="translate(270 145)" class="bob"><path d="M0 20 L120 20 L110 40 L8 40Z" fill="#0b5fa5"/><rect x="88" y="4" width="22" height="16" fill="#fff" stroke="#0b5fa5"/><g fill="#eef3f5" stroke="#8aa"><circle cx="25" cy="16" r="9"/><circle cx="48" cy="16" r="9"/><circle cx="71" cy="16" r="9"/></g><text x="60" y="34" font-size="8" fill="#fff" text-anchor="middle">NH₃ CARRIER</text></g>`;
+  s+=`<text x="10" y="222" font-size="9" fill="#5e3b00">${esc(U("ميناء تصدير افتراضي","Hypothetical export port"))}</text></svg>`;
+  return s;
+}
+function sceneKorea(d){
+  const crack=d.path==="crack";
+  let s=`<svg viewBox="0 0 400 230" role="img" aria-label="${esc(U("محطة الاستقبال في كوريا","Receiving terminal in Korea"))}">${sky("#e6efff","#fbfaf5")}<path d="M0 175 Q50 170 110 176 V230 H0Z" fill="#7fbde6"/><rect x="110" y="175" width="290" height="55" fill="#d8dde3"/>`;
+  s+=`<g transform="translate(8 150)" class="bob"><path d="M0 20 L90 20 L82 36 L6 36Z" fill="#0b5fa5"/><g fill="#eef3f5" stroke="#8aa"><circle cx="22" cy="16" r="8"/><circle cx="44" cy="16" r="8"/></g></g>`;
+  s+=`<g transform="translate(120 110)"><rect width="50" height="65" fill="url(#steel)" stroke="#8aa"/><ellipse cx="25" cy="0" rx="25" ry="7" fill="#eef3f5" stroke="#8aa"/><text x="25" y="38" text-anchor="middle" font-size="9" font-weight="700">NH₃</text></g><path d="M95 165 H120" stroke="#7b61ff" stroke-width="3" class="flowdash"/>`;
+  const dimA=crack?0.35:1, dimB=crack?1:(d.path?0.35:1);
+  s+=`<g opacity="${dimA}"><path d="M170 130 Q210 90 250 70" stroke="#7b61ff" stroke-width="3" fill="none" class="flowdash"/><g transform="translate(250 40)"><rect width="70" height="45" fill="#fff" stroke="#7b61ff" stroke-width="2"/><rect x="10" y="-18" width="10" height="18" fill="#aab"/><rect x="45" y="-12" width="10" height="12" fill="#aab"/><text x="35" y="20" text-anchor="middle" font-size="8" font-weight="700">${esc(U("استخدام مباشر","Direct use"))}</text><text x="35" y="33" text-anchor="middle" font-size="7.5">${esc(d.directUse==="cofire"?U("توليد كهرباء","power"):U("مادة أولية كيميائية","chemical feedstock"))}</text></g></g>`;
+  s+=`<g opacity="${dimB}"><path d="M170 160 H210" stroke="#7b61ff" stroke-width="3" class="flowdash"/><g transform="translate(210 130)"><rect width="56" height="45" rx="6" fill="#fff" stroke="#b5562f" stroke-width="2"/><text x="28" y="18" text-anchor="middle" font-size="8" font-weight="700">${esc(U("مكسّر","Cracker"))}</text><text x="28" y="30" text-anchor="middle" font-size="7">2NH₃→N₂+3H₂</text>${crack?`<path d="M18 45 Q22 34 26 45 Q30 32 34 45 Q38 36 40 45Z" fill="#ff8f00" class="flame"/>`:""}</g><path d="M266 152 H290" stroke="#0b5fa5" stroke-width="3" class="flowdash"/><g transform="translate(290 135)"><rect width="34" height="34" rx="5" fill="#e2eef9" stroke="#0b5fa5"/><text x="17" y="21" text-anchor="middle" font-size="8" font-weight="700">PSA</text></g><path d="M324 152 H345" stroke="#0b5fa5" stroke-width="3" class="flowdash"/><g transform="translate(345 128)"><rect width="48" height="45" rx="6" fill="#fff" stroke="#0b5fa5" stroke-width="2"/><text x="24" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#0b5fa5">H₂</text><text x="24" y="33" text-anchor="middle" font-size="7">${esc(d.h2Use==="industry"?U("صناعة","industry"):U("خلايا وقود","fuel cell"))}</text></g></g>`;
+  s+=`<text x="392" y="222" font-size="9" text-anchor="end" fill="#13261f">${esc(U("محطة استقبال افتراضية – جنوب شرق كوريا","Hypothetical terminal – SE Korea"))}</text></svg>`;
+  return s;
+}
+
+/* =====================================================================
+   UI helpers
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+let toastTimer;
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),3800);}
+function opt(name,val,cur,title,desc,tag){return `<button type="button" class="opt" role="radio" aria-checked="${cur===val}" data-k="${name}" data-v="${val}"><b>${title}</b>${desc?`<span>${desc}</span>`:""}${tag?`<em class="tag">${tag}</em>`:""}</button>`;}
+function group(label,html,cls=""){return `<p class="q">${label}</p><div class="opts ${cls}" role="radiogroup" aria-label="${esc(label.replace(/<[^>]+>/g,""))}">${html}</div>`;}
+function more(items){return `<details class="more"><summary>ⓘ ${t("learn")}</summary><ul>${items.map(i=>`<li>${i}</li>`).join("")}</ul></details>`;}
+function outs(arr){return `<div class="out">${arr.map(([k,v,cls])=>`<div class="${cls||""}"><small>${k}</small><strong>${v}</strong></div>`).join("")}</div>`;}
+function sceneWrap(svg,cap){return `<div class="card scene"><div id="sceneBox">${svg}</div><div class="scene-bar"><span class="scene-cap">${cap||""}</span><button class="mini" data-act="pp" type="button">${document.body.classList.contains("paused")?t("play"):t("pause")}</button><button class="mini" data-act="replay" type="button">${t("replay")}</button></div></div>`;}
+const tn=v=>`${fmt(v)} ${U("طن","t")}`;
+const mwh=v=>v>=1e5?`${fmt(v/1000)} ${U("ج.و.س","GWh")}`:`${fmt(v)} ${U("م.و.س","MWh")}`;
+const musd=v=>`${fmt(v,2)} ${U("مليون $","M$")}`;
+function srcBadge(k){const a=A0[k];return `<span class="badge ${a.t}">${a.t==="doc"?t("doc"):t("edu")}</span>`;}
+
+/* ---------- quizzes ---------- */
+const QUIZ={
+ 1:{q:{ar:"لماذا يُفضَّل موقع المشروع قرب ميناء؟",en:"Why is a project site near a port preferred?"},o:[{ar:"لتسهيل تصدير الأمونيا بالسفن",en:"To make exporting ammonia by ship easier"},{ar:"لأن الشمس أقوى قرب البحر دائمًا",en:"Because the sun is always stronger near the sea"},{ar:"لأن الهيدروجين يُنتج من ماء البحر مباشرة دون معالجة",en:"Because H₂ is made from untreated seawater directly"}],a:0,e:{ar:"القرب من الميناء يقلل نقل الأمونيا برًا، ويسهّل الحصول على مياه البحر للتحلية.",en:"Being near a port reduces overland transport and gives access to seawater for desalination."}},
+ 2:{q:{ar:"لماذا يساعد مزج الشمس والرياح على استقرار الإنتاج؟",en:"Why does mixing solar and wind help stabilise output?"},o:[{ar:"لأن الرياح قد تهب ليلًا حين تغيب الشمس",en:"Wind can blow at night when there is no sun"},{ar:"لأن التوربينات تُخزّن ضوء الشمس",en:"Turbines store sunlight"},{ar:"لا فرق بينهما",en:"There is no difference"}],a:0,e:{ar:"المصدران يتكاملان زمنيًا، فيقل التذبذب ويستفيد المحلل من وقت تشغيل أطول.",en:"They complement each other in time, reducing variability so the electrolyser runs more hours."}},
+ 3:{q:{ar:"ما الذي ينتجه التحليل الكهربائي للماء؟",en:"What does water electrolysis produce?"},o:[{ar:"هيدروجين وأكسجين",en:"Hydrogen and oxygen"},{ar:"أمونيا مباشرة",en:"Ammonia directly"},{ar:"هيدروجين وثاني أكسيد الكربون",en:"Hydrogen and CO₂"}],a:0,e:{ar:"2H₂O → 2H₂ + O₂ ؛ جزيئان من الهيدروجين لكل جزيء أكسجين.",en:"2H₂O → 2H₂ + O₂; two hydrogen molecules per oxygen molecule."}},
+ 4:{q:{ar:"هل الأمونيا هيدروجين سائل؟",en:"Is ammonia liquid hydrogen?"},o:[{ar:"لا، هي مركّب من النيتروجين والهيدروجين",en:"No, it is a compound of nitrogen and hydrogen"},{ar:"نعم، هي الاسم التجاري للهيدروجين السائل",en:"Yes, it is the trade name for liquid hydrogen"}],a:0,e:{ar:"NH₃ تحتوي نحو 17.8% هيدروجين بالكتلة، وتُسال عند نحو −33°C مقابل −253°C للهيدروجين.",en:"NH₃ is about 17.8% hydrogen by mass and liquefies at about −33°C versus −253°C for H₂."}},
+ 5:{q:{ar:"ما أهم إجراء لاكتشاف مشكلة مبكرًا في خزانات الأمونيا؟",en:"What helps detect a problem early in ammonia tanks?"},o:[{ar:"أجهزة الكشف عن التسرب",en:"Leak detectors"},{ar:"طلاء الخزانات بلون فاتح فقط",en:"Only painting tanks a light colour"},{ar:"زيادة الضغط",en:"Raising the pressure"}],a:0,e:{ar:"الأمونيا سامة؛ الكشف المبكر مع الإيقاف الطارئ والتدريب يحدّ من أثر أي تسرب.",en:"Ammonia is toxic; early detection with emergency shutdown and training limits the impact of a leak."}},
+ 6:{q:{ar:"ماذا يحدث غالبًا لاستهلاك الوقود عند خفض سرعة السفينة؟",en:"What usually happens to fuel use when a ship slows down?"},o:[{ar:"ينخفض الوقود للرحلة كلها رغم طولها",en:"Total voyage fuel drops even though the trip is longer"},{ar:"يزيد دائمًا",en:"It always increases"},{ar:"لا يتغير",en:"It does not change"}],a:0,e:{ar:"في النموذج يتناسب الوقود اليومي تقريبًا مع مكعب السرعة، فيقل الوقود الكلي مع زيادة أيام الإيجار.",en:"In the model daily fuel scales roughly with speed cubed, so total fuel falls while charter days rise."}},
+ 7:{q:{ar:"لماذا لا تساوي كمية الهيدروجين المستعاد محتوى الأمونيا النظري من الهيدروجين؟",en:"Why is recovered H₂ less than the theoretical H₂ in the ammonia?"},o:[{ar:"بسبب طاقة التكسير وفاقد التنقية والتحول غير الكامل",en:"Cracking energy, purification losses and incomplete conversion"},{ar:"لأن الهيدروجين يتبخر من الأمونيا أثناء الرحلة",en:"Because hydrogen evaporates out of the ammonia at sea"},{ar:"لا فرق بينهما",en:"There is no difference"}],a:0,e:{ar:"جزء من الأمونيا قد يُحرق للتسخين، وجزء من الهيدروجين يبقى في الغاز المتبقي من التنقية.",en:"Some ammonia may be burned for heat and some hydrogen stays in the purification off-gas."}}
+};
+function quizHTML(n){
+  const qz=QUIZ[n]; if(!qz)return""; const st=S.d.quiz[n];
+  let h=`<div class="quiz"><h4>🎯 ${t("quiz")}</h4><p style="margin:0 0 8px">${L(qz.q)}</p><div class="opts">`;
+  qz.o.forEach((o,i)=>{let cls="";if(st!==undefined&&st!=="skip"){if(i===qz.a)cls="right";else if(i===st)cls="wrong";}
+    h+=`<button type="button" class="opt ${cls}" data-quiz="${n}" data-i="${i}" ${st!==undefined?"disabled":""}>${L(o)}</button>`;});
+  h+=`</div>`;
+  if(st===undefined)h+=`<button type="button" class="mini" data-quiz="${n}" data-i="skip" style="margin-top:8px">${t("skip")}</button>`;
+  else if(st!=="skip")h+=`<p class="note ${st===qz.a?"":"warn"}">${st===qz.a?t("correct"):t("wrong")} ${L(qz.e)}</p>`;
+  return h+`</div>`;
+}
+
+/* =====================================================================
+   STAGE RENDERERS
+   ===================================================================== */
+function rIntro(){
+  return `<div class="card hero">
+   <div class="eyebrow">${U("مرحبًا بك، مدير المشروع","Welcome, project manager")}</div>
+   <h2>${t("title")}</h2>
+   <p class="lead" style="margin:0">${U("مهمتك: إيصال شحنة طاقة نظيفة من عُمان إلى كوريا الجنوبية. ستنتج كهرباء متجددة، ثم هيدروجينًا أخضر، ثم أمونيا، وتشحنها بحرًا، ثم تقرر كيف تُستخدم.","Your mission: deliver a clean-energy shipment from Oman to South Korea. Generate renewable power, make green hydrogen, turn it into ammonia, ship it, then decide how it is used.")}</p>
+   ${mapSVG({route:"duqm",animRoute:true,aria:U("خريطة من عُمان إلى كوريا","Map Oman to Korea"),pins:[{ll:LOCS.duqm.ll,c:"#0a8a4a",t:U("عُمان","Oman"),r:6},{ll:KR_PORT,c:"#0047a0",t:U("كوريا الجنوبية","South Korea"),r:6}]})}
+   <div class="out"><div><small>${U("الهدف","Target")}</small><strong>${tn(A("target"))} NH₃</strong></div><div><small>${U("الميزانية الافتراضية","Virtual budget")}</small><strong>${musd(A("budget"))}</strong></div><div><small>${U("المراحل","Stages")}</small><strong>8</strong></div></div>
+   <p class="q">${U("اختر مستوى التجربة","Choose your level")}</p>
+   <div class="levels">${opt("level","simple",S.level,U("🎒 مبسّط","🎒 Simple"),U("للطلاب والزوار: قرارات محدودة، شرح قصير، رسوم أكثر.","For students & visitors: fewer decisions, short text, more animation."))}${opt("level","adv",S.level,U("🛠 متقدم","🛠 Advanced"),U("للمهندسين: افتراضات ووحدات ومعادلات قابلة للتعديل.","For engineers: editable assumptions, units and equations."))}</div>
+   <label class="chk ${S.d.eventsOn?"on":""}"><input type="checkbox" data-chk="eventsOn" ${S.d.eventsOn?"checked":""}><div><b>${U("تفعيل الأحداث العشوائية أثناء الرحلة","Enable random voyage events")}</b><span>${U("عاصفة، تغير أسعار الوقود، ازدحام الميناء…","Storms, fuel-price changes, port congestion…")}</span></div></label>
+   <div class="disclaimer">⚠️ ${U("جميع المشاريع والمواقع والموانئ والمستخدمين في اللعبة أمثلة افتراضية تعليمية، ولا تشير إلى مشروع أو اتفاقية أو عقد فعلي. النقاط جزء من نموذج تعليمي ولا تعني أن أي مشروع مجدٍ تجاريًا.","All projects, sites, ports and users in the game are hypothetical educational examples and do not refer to any real project, agreement or contract. Scores are part of an educational model and do not imply commercial viability.")}</div>
+  </div>`;
+}
+function rSite(){
+  const d=S.d;
+  const svg=mapSVG({bb:[51,15.5,61,27],aria:U("خريطة عُمان","Map of Oman"),
+    labels:[{ll:[58.4,23.6],t:U("مسقط","Muscat"),dy:-6},{ll:[56.5,21],t:U("سلطنة عُمان","Sultanate of Oman"),fs:12,b:1,c:"#06663a"},{ll:[59,17],t:U("بحر العرب","Arabian Sea"),fs:10,c:"#0b5fa5"},{ll:[53,25.7],t:U("الخليج العربي","Arabian Gulf"),fs:9,c:"#0b5fa5"}],
+    pins:[{ll:LOCS.duqm.ll,id:"duqm",c:d.loc==="duqm"?"#0a8a4a":"#b5562f",t:U("قرب الدقم","Near Duqm"),r:d.loc==="duqm"?10:7,on:d.loc==="duqm",fs:12},{ll:LOCS.salalah.ll,id:"salalah",c:d.loc==="salalah"?"#0a8a4a":"#b5562f",t:U("قرب صلالة","Near Salalah"),r:d.loc==="salalah"?10:7,on:d.loc==="salalah",fs:12}]});
+  const cf=k=>fmt(A(k)*100)+"%";
+  return `<div class="stage">${sceneWrap(svg,U("انقر على موقع في الخريطة أو اختر من القائمة","Tap a site on the map or pick from the list"))}<div class="card panel">
+   <div class="eyebrow">${t("stage")} 1 ${t("of")} 8</div><h2>${U("اختر موقع المشروع في عُمان","Choose the project site in Oman")}</h2>
+   <p class="lead">${U("يحتاج المشروع إلى شمس ورياح وأرض واسعة ومياه بحر للتحلية وميناء للتصدير.","The project needs sun, wind, open land, seawater for desalination and an export port.")}</p>
+   ${group(U("الموقع الافتراضي","Hypothetical site"),opt("loc","duqm",d.loc,U("منطقة قرب الدقم","Area near Duqm"),U(`شمس ${cf("cfS_duqm")} · رياح ${cf("cfW_duqm")} (افتراض)`,`Solar ${cf("cfS_duqm")} · wind ${cf("cfW_duqm")} (assumed)`))+opt("loc","salalah",d.loc,U("منطقة قرب صلالة","Area near Salalah"),U(`شمس ${cf("cfS_sal")} · رياح ${cf("cfW_sal")} (افتراض؛ رياح الخريف موسمية)`,`Solar ${cf("cfS_sal")} · wind ${cf("cfW_sal")} (assumed; Khareef winds are seasonal)`)),"two")}
+   ${d.loc?outs([[U("مسافة المسار التوضيحي","Illustrative route distance"),`${fmt(routeNm(d.loc))} ${U("ميل بحري","nm")}`]]):""}
+   <div class="note warn">${U("اختيار الموقع في اللعبة لا يعني وجود مشروع أو اتفاقية فعلية في هذا الموقع.","Choosing a site in the game does not imply a real project or agreement there.")}</div>
+   ${more([U("معامل القدرة = متوسط الإنتاج الفعلي ÷ الإنتاج الأقصى النظري. قيمه هنا افتراضات تعليمية تقريبية لكل موقع.","Capacity factor = average actual output ÷ maximum possible output. Values here are rough educational assumptions."),U("الموانئ حلقة أساسية في سلسلة الإمداد: تخزين، تحميل، وسلامة.","Ports are a key link: storage, loading and safety."),U("المسافة محسوبة من خط مسار مبسط على الخريطة وليست مسارًا ملاحيًا دقيقًا.","The distance is computed from a simplified map polyline, not a navigational route.")])}
+   ${quizHTML(1)}</div></div>`;
+}
+const PRESETS={solar:{solar:1100,wind:150},balanced:{solar:650,wind:400},wind:{solar:250,wind:650}};
+function rEnergy(){
+  const d=S.d,o=compute(d);
+  const prof=profileSVG(d);
+  return `<div class="stage">${sceneWrap(sceneEnergy(d),U("الشمس تتحرك عبر اليوم، والتوربينات تدور بسرعة تعكس قدرة الرياح","The sun moves across the day; turbines spin with wind capacity"))}<div class="card panel">
+   <div class="eyebrow">${t("stage")} 2 ${t("of")} 8</div><h2>${U("إنتاج الكهرباء المتجددة","Generate renewable electricity")}</h2>
+   <p class="lead">${U("اختر مزيج الطاقة. الشمس قوية نهارًا فقط، والرياح تتغير مع الطقس، والمزج بينهما يرفع الاستقرار.","Choose your energy mix. Solar only works by day, wind varies with weather; mixing raises stability.")}</p>
+   ${group(U("المزيج","Mix"),opt("preset","solar",d.preset,U("☀️ شمسي غالبًا","☀️ Mostly solar"),U("1100 م.و شمس + 150 م.و رياح","1100 MW solar + 150 MW wind"))+opt("preset","balanced",d.preset,U("⚖️ متوازن","⚖️ Balanced"),U("650 م.و شمس + 400 م.و رياح","650 MW solar + 400 MW wind"))+opt("preset","wind",d.preset,U("🌬 رياح غالبًا","🌬 Mostly wind"),U("250 م.و شمس + 650 م.و رياح","250 MW solar + 650 MW wind"))+(S.level==="adv"?opt("preset","custom",d.preset,U("🛠 مخصص","🛠 Custom"),U("حدد القدرات بنفسك","Set capacities yourself")):""))}
+   <div class="adv-only blockish"><div class="range"><label><span>☀️ ${U("قدرة شمسية","Solar capacity")}</span><b>${fmt(d.solar)} MW</b></label><input type="range" min="0" max="1600" step="50" value="${d.solar}" data-rng="solar"></div>
+   <div class="range"><label><span>🌬 ${U("قدرة رياح","Wind capacity")}</span><b>${fmt(d.wind)} MW</b></label><input type="range" min="0" max="1200" step="50" value="${d.wind}" data-rng="wind"></div>
+   <label class="chk ${d.battery?"on":""}"><input type="checkbox" data-chk="battery" ${d.battery?"checked":""}><div><b>${U("إضافة بطاريات لتنعيم الإنتاج","Add batteries to smooth output")}</b><span>+${fmt(A("battGain")*100)}% ${U("استفادة","utilisation")} · ${musd(A("batt"))}</span></div></label></div>
+   ${prof}
+   ${outs([[U("كهرباء مولدة","Generated"),mwh(o.eGen)],[U("مستخدمة فعليًا","Actually used"),mwh(o.eUse)],[U("استقرار/استفادة","Stability / use"),fmt(o.util*100)+"%"],[U("فائض غير مستخدم","Curtailed"),mwh(o.eCurt)]])}
+   <div class="card" style="padding:12px;background:var(--warn-l);border-color:#f0d9a8"><b>🌪 ${U("حدث: عاصفة غبار غطّت الألواح","Event: a dust storm covered the panels")}</b><p style="margin:4px 0 8px;font-size:14px">${U(`قد ينخفض الإنتاج الشمسي ${fmt(A("dust")*100)}%. ماذا تفعل؟`,`Solar output may drop ${fmt(A("dust")*100)}%. What do you do?`)}</p>
+   <div class="opts two">${opt("dust","clean",d.dust,U("🧽 تنظيف آلي","🧽 Robotic cleaning"),musd(A("clean")))+opt("dust","ignore",d.dust,U("⏭ تجاهل","⏭ Ignore"),U("دون تكلفة، إنتاج أقل","No cost, lower output"))}</div></div>
+   <div class="adv-only blockish note info">E = P × CF × ${fmt(A("days"))} ${U("يوم","d")} × 24 h · ${U("الاستفادة نموذج مبسط لتكامل المصدرين","Utilisation is a simplified complementarity model")}</div>
+   ${more([U("الكهرباء المتجددة تتغير مع الليل والنهار والسحب والغبار والرياح؛ لذلك نصمم بقدرة أكبر من الحاجة المتوسطة.","Renewable output varies with day/night, clouds, dust and wind, so capacity is oversized relative to average need."),U("الكهرباء الفائضة التي لا يستطيع المحلل استخدامها تُحسب «فائضًا غير مستخدم» ولكن تكلفتها تُدفع.","Surplus power the electrolyser cannot use is counted as curtailed, but it is still paid for."),U("التكلفة تُحسب هنا مرة واحدة فقط لكل الكهرباء؛ المراحل التالية لا تعيد احتسابها.","Electricity cost is counted only here; later stages do not count it again.")])}
+   ${quizHTML(2)}</div></div>`;
+}
+function profileSVG(d){
+  const L0=LOCS[d.loc||"duqm"];const ps=[],pw=[];
+  for(let h=0;h<=24;h++){const sun=Math.max(0,Math.sin((h-6)/12*Math.PI));const sv=d.solar*sun*A(L0.cfS)/0.32;const wv=d.wind*A(L0.cfW)*(1+0.35*Math.cos((h-2)/24*2*Math.PI));ps.push(sv);pw.push(wv);}
+  const mx=Math.max(1,...ps.map((v,i)=>v+pw[i]));const X=h=>20+h*15,Y=v=>90-v/mx*70;
+  const area=(arr,base)=>"M"+arr.map((v,h)=>`${X(h)} ${Y(v+(base?base[h]:0))}`).join(" L")+" L"+[...arr].map((v,h)=>`${X(24-h)} ${Y(base?base[24-h]:0)}`).join(" L")+"Z";
+  return `<svg viewBox="0 0 400 110" role="img" aria-label="${esc(U("منحنى إنتاج يومي توضيحي","Illustrative daily output profile"))}" style="width:100%;margin-top:8px;background:#fbfaf5;border-radius:10px"><path d="${area(pw)}" fill="#0b5fa5" opacity=".55"/><path d="${area(ps,pw)}" fill="#ffc83a" opacity=".85"/><line x1="20" y1="90" x2="380" y2="90" stroke="#999"/>${[0,6,12,18,24].map(h=>`<text x="${X(h)}" y="104" font-size="9" text-anchor="middle">${h}:00</text>`).join("")}<text x="24" y="14" font-size="9">☀️ ${esc(U("شمس","solar"))}  🌬 ${esc(U("رياح","wind"))} — ${esc(U("يوم توضيحي","illustrative day"))}</text></svg>`;
+}
+function rWater(){
+  const d=S.d,o=compute(d);
+  return `<div class="stage">${sceneWrap(sceneWater(d),U("الفقاعات الزرقاء هيدروجين، والحمراء أكسجين — ضعف عدد جزيئات الهيدروجين","Blue bubbles are hydrogen, red are oxygen — twice as many H₂ molecules"))}<div class="card panel">
+   <div class="eyebrow">${t("stage")} 3 ${t("of")} 8</div><h2>${U("المياه والتحليل الكهربائي","Water & electrolysis")}</h2>
+   <p class="lead">${U("يحتاج المحلل الكهربائي إلى ماء نقي جدًا. الكهرباء تفصل الماء إلى هيدروجين وأكسجين.","The electrolyser needs very pure water. Electricity splits water into hydrogen and oxygen.")}</p>
+   <div class="eq">2H₂O → 2H₂ + O₂</div>
+   ${group(U("مصدر المياه","Water source"),opt("water","desal",d.water,U("🌊 تحلية مياه البحر","🌊 Seawater desalination"),U("وفير قرب الساحل، يتطلب إدارة المياه المالحة الراجعة","Plentiful on the coast; brine must be managed"))+opt("water","reuse",d.water,U("♻️ مياه صرف معالجة","♻️ Treated wastewater"),U("يقلل الضغط على المياه العذبة؛ الكمية قد تكون محدودة","Eases pressure on fresh water; supply may be limited"))+opt("water","ground",d.water,U("🏜 مياه جوفية","🏜 Groundwater"),U("أرخص في النموذج لكنه يستنزف موردًا نادرًا","Cheapest in the model but depletes a scarce resource"),U("مخاطرة","risk")))}
+   ${group(U("تقنية المحلل","Electrolyser technology"),opt("elec","alk",d.elec,U("قلوي (ALK)","Alkaline (ALK)"),U(`${fmt(A("eAlk"),1)} ك.و.س/كجم · أرخص · أقل مرونة`,`${fmt(A("eAlk"),1)} kWh/kg · cheaper · less flexible`))+opt("elec","pem",d.elec,"PEM",U(`${fmt(A("ePem"),1)} ك.و.س/كجم · يتبع تذبذب الكهرباء أفضل`,`${fmt(A("ePem"),1)} kWh/kg · follows variable power better`)),"two")}
+   ${outs([[U("هيدروجين منتج","Hydrogen produced"),tn(o.h2)+" H₂"],[U("مياه منقاة مطلوبة","Purified water"),`${fmt(o.water)} m³`],[U("أكسجين ناتج","Oxygen by-product"),tn(o.o2)],[U("كهرباء التحليل","Electrolysis power"),mwh(o.eSplit.el)]])}
+   <div class="note">${U(`نظريًا يحتاج كل 1 كجم هيدروجين إلى ${fmt(WATER_STOICH,2)} كجم ماء؛ النموذج يفترض ${fmt(A("waterL"))} لترًا ماءً منقى لكل كجم بسبب فاقد التنقية والتشغيل. طاقة معالجة المياه ≈ ${fmt(o.perKg.water,2)} ك.و.س/كجم فقط مقابل ${fmt(o.perKg.el)} للتحليل.`,`In theory 1 kg H₂ needs ${fmt(WATER_STOICH,2)} kg water; the model assumes ${fmt(A("waterL"))} L purified water per kg due to treatment and process losses. Water treatment energy ≈ ${fmt(o.perKg.water,2)} kWh/kg versus ${fmt(o.perKg.el)} for electrolysis.`)}</div>
+   <div class="adv-only blockish note info">H₂ [t] = E<sub>used</sub> ÷ (e<sub>el</sub> + e<sub>water</sub> + e<sub>NH₃</sub> + e<sub>storage</sub>) = ${fmt(o.eUse)} MWh ÷ ${fmt(o.kWhPerKg,2)} kWh/kg<br>${U("كل الكهرباء المستخدمة تُوزّع مرة واحدة على هذه الاستخدامات (لا احتساب مزدوج).","All used electricity is allocated once across these uses (no double counting).")}</div>
+   ${more([U("الحد النظري للطاقة ≈ 39.4 ك.و.س/كجم (القيمة الحرارية العليا)؛ الأنظمة الحقيقية تستهلك أكثر.","Theoretical minimum ≈ 39.4 kWh/kg (HHV); real systems use more."),U("تقنية PEM أكثر مرونة مع تغير الكهرباء؛ القلوي أنضج وأرخص غالبًا.","PEM handles variable power better; alkaline is mature and usually cheaper."),U("الأكسجين ناتج ثانوي قد يُستفاد منه أو يُطلق بأمان.","Oxygen is a by-product that can be used or safely vented.")])}
+   ${quizHTML(3)}</div></div>`;
+}
+function rAmmonia(){
+  const d=S.d,o=compute(d);
+  return `<div class="stage">${sceneWrap(sceneAmmonia(d),U("النيتروجين من الهواء + الهيدروجين من المحلل ← الأمونيا","Nitrogen from air + hydrogen from the electrolyser → ammonia"))}<div class="card panel">
+   <div class="eyebrow">${t("stage")} 4 ${t("of")} 8</div><h2>${U("إنتاج الأمونيا الخضراء","Make green ammonia")}</h2>
+   <p class="lead">${U("نقل الهيدروجين لمسافات بعيدة صعب لأنه يُسال عند −253°C. نحوله إلى أمونيا تُسال عند نحو −33°C ويسهل شحنها.","Shipping hydrogen far is hard: it liquefies at −253°C. Ammonia liquefies at about −33°C and is easier to ship.")}</p>
+   <div class="eq">N₂ + 3H₂ → 2NH₃</div>
+   ${group(U("طريقة التشغيل","Operating mode"),opt("synth","buffer",d.synth,U("🛢 تشغيل مستقر مع خزن هيدروجين مؤقت","🛢 Steady with H₂ buffer storage"),U(`كفاءة ${fmt(A("convBuf")*100,1)}% · +${musd(A("cBuf"))}`,`Efficiency ${fmt(A("convBuf")*100,1)}% · +${musd(A("cBuf"))}`))+opt("synth","flex",d.synth,U("〰️ تشغيل يتبع الكهرباء المتذبذبة","〰️ Follow variable power"),U(`أرخص، كفاءة ${fmt(A("convFlex")*100,1)}%`,`Cheaper, efficiency ${fmt(A("convFlex")*100,1)}%`)))}
+   ${outs([[U("هيدروجين داخل","H₂ in"),tn(o.h2)],[U("نيتروجين من الهواء","N₂ from air"),tn(o.n2)],[U("أمونيا منتجة","Ammonia produced"),tn(o.nh3)+" NH₃"],[U("كهرباء فصل الهواء والتصنيع","ASU + synthesis power"),mwh(o.eSplit.syn)]])}
+   <div class="note info">${U(`تذكير: 1 طن أمونيا يحتوي ${fmt(H_FRAC*1000)} كجم هيدروجين فقط. لذلك 1 طن هيدروجين ← نظريًا ${fmt(1/H_FRAC,2)} طن أمونيا، ثم نطبق كفاءة التحويل.`,`Remember: 1 t of ammonia contains only ${fmt(H_FRAC*1000)} kg of hydrogen. So 1 t H₂ → theoretically ${fmt(1/H_FRAC,2)} t NH₃, then conversion efficiency applies.`)}</div>
+   <div class="adv-only blockish note info">NH₃ = H₂ × η / w<sub>H</sub> = ${fmt(o.h2)} × ${fmt(d.synth==="buffer"?A("convBuf"):A("convFlex"),3)} / ${fmt(H_FRAC,4)} = ${fmt(o.nh3)} t · w<sub>H</sub> = 3×${M_H}/${fmt(M_NH3,3)}<br>${U("الهيدروجين غير المحوّل","Unconverted H₂")}: ${tn(o.h2Lost)}</div>
+   ${more([U("وصف الأمونيا بـ«الخضراء» يعتمد على أن الهيدروجين والكهرباء المستخدمة في التصنيع من مصادر متجددة.","Ammonia is “green” only if its hydrogen and process power come from renewables."),U("وحدة فصل الهواء تأخذ النيتروجين من الهواء الجوي (نحو 78% نيتروجين).","The air separation unit takes nitrogen from air (about 78% N₂)."),U("مفاعل الأمونيا يعمل بكفاءة أعلى عند تشغيل مستقر؛ التذبذب السريع قد يقلل الكفاءة.","The synthesis loop prefers steady operation; rapid swings can lower efficiency.")])}
+   ${quizHTML(4)}</div></div>`;
+}
+function rStorage(){
+  const d=S.d,o=compute(d),sf=d.safety;
+  const chk=(k,ti,de,cost)=>`<label class="chk ${sf[k]?"on":""}"><input type="checkbox" data-safe="${k}" ${sf[k]?"checked":""}><div><b>${ti}</b><span>${de} · ${musd(cost)}</span></div></label>`;
+  return `<div class="stage">${sceneWrap(sceneStorage(d),U("الأمونيا تُبرّد إلى نحو −33°C وتُخزن ثم تُضخ إلى الناقلة","Ammonia is cooled to about −33°C, stored and pumped to the carrier"))}<div class="card panel">
+   <div class="eyebrow">${t("stage")} 5 ${t("of")} 8</div><h2>${U("التخزين والتصدير","Storage & export")}</h2>
+   <p class="lead">${U("تُخزن الأمونيا مبردة في خزانات معزولة حتى وصول الناقلة، ثم تُحمّل في الميناء.","Ammonia is stored refrigerated in insulated tanks until the carrier arrives, then loaded at the port.")}</p>
+   ${group(U("نوع التخزين","Storage type"),opt("storage","reliq",d.storage,U("❄️ خزان مبرد مع إعادة تسييل","❄️ Refrigerated tank + reliquefaction"),U(`فاقد ${fmt(A("lossReliq"),3)}%/يوم`,`Loss ${fmt(A("lossReliq"),3)}%/day`))+opt("storage","basic",d.storage,U("🧊 خزان مبرد أساسي","🧊 Basic refrigerated tank"),U(`أرخص، فاقد ${fmt(A("lossBasic"),2)}%/يوم`,`Cheaper, loss ${fmt(A("lossBasic"),2)}%/day`)),"two")}
+   <p class="q">🦺 ${U("إجراءات السلامة (الأمونيا سامة ويجب منع تسربها)","Safety measures (ammonia is toxic; leaks must be prevented)")}</p>
+   <div class="opts">${chk("detect",U("أجهزة كشف التسرب","Leak detectors"),U("إنذار مبكر","early warning"),A("sDetect"))}${chk("esd",U("إيقاف طارئ (ESD)","Emergency shutdown (ESD)"),U("يعزل الخزانات تلقائيًا","isolates tanks automatically"),A("sEsd"))}${chk("scrub",U("ستائر مائية وغسل الغاز","Water curtains & scrubbers"),U("يحدّ من انتشار السحابة","limits vapour spread"),A("sScrub"))}${chk("train",U("تدريب الفريق والتمارين","Crew training & drills"),U("استجابة صحيحة","correct response"),A("sTrain"))}</div>
+   ${outs([[U("أمونيا مخزنة","Stored NH₃"),tn(o.nh3)],[U(`فاقد التخزين (${fmt(A("storeDays"))} أيام)`,`Storage loss (${fmt(A("storeDays"))} d)`),tn(o.storeLoss+o.loadLoss),"loss"],[U("محمّلة على الناقلة","Loaded on carrier"),tn(o.shipped)],[U("تكلفة التخزين والسلامة","Storage & safety cost"),musd(o.cost.s5)]])}
+   ${o.leftover>1?`<div class="note warn">${U(`سعة الناقلة ${tn(A("shipCap"))}؛ بقيت ${tn(o.leftover)} في عُمان للشحنة التالية. أنتجتَ أكثر من حاجة هذه الرحلة، وتكلفتها محسوبة.`,`Carrier capacity is ${tn(A("shipCap"))}; ${tn(o.leftover)} stays in Oman for the next shipment. You over-produced and that cost is counted.`)}</div>`:""}
+   ${more([U("الأمونيا مادة سامة ومهيجة؛ الكشف المبكر والإيقاف الطارئ والتدريب أساس التشغيل الآمن.","Ammonia is toxic and irritant; early detection, emergency shutdown and training are the basis of safe operation."),U("الهيدروجين قابل للاشتعال بسهولة ويتسرب بسهولة؛ لذلك تهم التهوية والكشف عن التسرب في كل مراحل الهيدروجين.","Hydrogen is highly flammable and leaks easily; ventilation and leak detection matter at every hydrogen step."),U("إعادة التسييل تعيد البخار المتصاعد إلى سائل بدل حرقه أو فقده.","Reliquefaction turns boil-off vapour back to liquid instead of flaring or losing it.")])}
+   ${quizHTML(5)}</div></div>`;
+}
+let shipAnim=null;
+function rVoyage(){
+  const d=S.d,o=compute(d);const ev=o.eventIds;
+  const svg=mapSVG({route:d.loc,ship:true,aria:U("خريطة الرحلة البحرية","Voyage map"),labels:[{ll:[65,16],t:U("بحر العرب","Arabian Sea"),c:"#0b5fa5"},{ll:[88,12],t:U("خليج البنغال","Bay of Bengal"),c:"#0b5fa5"},{ll:[100.5,4.5],t:U("مضيق ملقا","Strait of Malacca"),c:"#0b5fa5",fs:8,dx:-14,dy:6},{ll:[114,14],t:U("بحر الصين الجنوبي","South China Sea"),c:"#0b5fa5",fs:8}],
+    pins:[{ll:LOCS[d.loc].ll,c:"#0a8a4a",t:U("عُمان","Oman"),r:5},{ll:KR_PORT,c:"#0047a0",t:U("كوريا","Korea"),r:5}]});
+  const evh=ev.map(id=>{const ch=d.events[id];return `<li>${evTitle(id)}: ${ch?`<b>${ch==="a"?evOpt(id,"a"):evOpt(id,"b")}</b>`:U("لم يحدث بعد","not yet")}</li>`;}).join("");
+  return `<div class="stage">${sceneWrap(svg,`<span id="voyInfo">${U("اليوم","Day")} ${d.sailed?fmt(o.daysOut,1):0} / ${fmt(o.daysOut,1)}</span>`)}<div class="card panel">
+   <div class="eyebrow">${t("stage")} 6 ${t("of")} 8</div><h2>${U("الرحلة البحرية","The voyage")}</h2>
+   <p class="lead">${U("اختر سرعة الناقلة ووقودها ثم ابدأ الإبحار. المسار توضيحي وليس ملاحيًا دقيقًا.","Choose the carrier's speed and fuel, then set sail. The route is illustrative, not navigational.")}</p>
+   ${d.sailed?"":`<div class="range"><label><span>⚓ ${U("السرعة","Speed")}</span><b>${fmt(d.speed)} ${U("عقدة","kn")}</b></label><input type="range" min="11" max="18" step="0.5" value="${d.speed}" data-rng="speed"></div>
+   ${group(U("وقود الناقلة","Carrier fuel"),opt("fuel","oil",d.fuel,U("🛢 زيت وقود منخفض الكبريت","🛢 Low-sulphur fuel oil"),U("الشائع اليوم","common today"))+opt("fuel","lng",d.fuel,U("🔥 غاز طبيعي مسال","🔥 LNG"),U("CO₂ أقل، مع تسرب ميثان","less CO₂, plus methane slip"))+opt("fuel","nh3",d.fuel,U("💠 أمونيا (تقنية ناشئة)","💠 Ammonia (emerging)"),U("لا CO₂ من العادم، يستهلك جزءًا من الشحنة","no exhaust CO₂, uses some cargo"),U("ناشئ","new")))}`}
+   ${outs([[U("المسافة (افتراض)","Distance (assumed)"),`${fmt(o.dist)} ${U("ميل بحري","nm")}`],[U("مدة الذهاب","Outbound days"),`${fmt(o.daysOut,1)} ${U("يوم","d")}`],[U("وقود الرحلة ذهابًا وإيابًا","Round-trip fuel"),tn(o.fuelT)],[U("انبعاثات الشحن","Shipping emissions"),`${fmt(o.em.ship)} t CO₂e`]])}
+   ${d.sailed?`<p class="q">${U("أحداث الرحلة","Voyage events")}</p><ul class="decisions">${evh||`<li>${U("لا أحداث (معطلة)","No events (disabled)")}</li>`}</ul>`:""}
+   <button class="btn blue" id="bSail" type="button" ${d.sailed?"disabled":""} style="width:100%;margin-top:8px">${d.sailed?U("✓ وصلت الناقلة","✓ The carrier arrived"):U("⛵ ابدأ الإبحار","⛵ Set sail")}</button>
+   <div class="adv-only blockish note info">${U("الوقود اليومي","Daily fuel")} = F₁₆ × (v/16)³ · ${U("أيام الإيجار","Charter days")} = ${fmt(o.charterDays,1)} · ${U("الأمونيا كوقود تُخصم من الشحنة ولا تُضاف تكلفتها مرة أخرى","NH₃ fuel is deducted from cargo; its cost is not added again")}</div>
+   ${more([U("الناقلات المبردة تنقل الأمونيا سائلة عند نحو −33°C.","Refrigerated carriers transport ammonia as a liquid at about −33°C."),U("المسافة والمدة هنا افتراضات محسوبة من خط مبسط؛ الرحلات الحقيقية تختلف حسب المسار والطقس.","Distance and duration are assumptions from a simplified line; real voyages vary with route and weather."),U("احتسبنا رحلة العودة الفارغة لأن الناقلة تُستأجر للرحلة كاملة.","The empty return leg is counted because the carrier is chartered for the full round trip.")])}
+   ${quizHTML(6)}</div></div>`;
+}
+function evTitle(id){return {storm:U("🌊 عاصفة موسمية في بحر العرب","🌊 Monsoon storm in the Arabian Sea"),fuel:U("💲 ارتفاع سعر الوقود 25%","💲 Fuel price up 25%"),leak:U("🚨 إنذار تسرب بسيط على متن الناقلة","🚨 Minor leak alarm on board"),congest:U("⚓ ازدحام في ميناء الوصول","⚓ Congestion at the arrival port")}[id];}
+function evOpt(id,c){const m={storm:{a:U("تغيير المسار بأمان (+1.5 يوم)","Reroute safely (+1.5 days)"),b:U("الاستمرار بالسرعة (مخاطرة)","Push on (risky)")},
+ fuel:{a:U("قبول السعر","Accept the price"),b:U("إبطاء السفينة 1.5 عقدة","Slow down 1.5 kn")},
+ leak:{a:U("التوقف والفحص (+0.5 يوم)","Stop and inspect (+0.5 day)"),b:U("التجاهل ومتابعة الإبحار","Ignore and continue")},
+ congest:{a:U("الانتظار (+2 يوم)","Wait (+2 days)"),b:U("دفع رسوم رصيف ذي أولوية (0.25 مليون $)","Pay priority berth (0.25 M$)")}};return m[id][c];}
+function evDesc(id){return {storm:U("الأمواج عالية في موسم الرياح الموسمية. السلامة أولًا أم الالتزام بالموعد؟","High waves during the monsoon. Safety first, or keep the schedule?"),fuel:U("ارتفعت أسعار الوقود فجأة. يمكنك الإبطاء لتوفير الوقود على حساب الوقت.","Fuel prices jumped. You can slow down to save fuel at the cost of time."),leak:U("أجهزة الاستشعار رصدت أثرًا ضئيلًا للأمونيا قرب صمام.","Sensors detected a trace of ammonia near a valve."),congest:U("الرصيف مشغول عند وصولك.","The berth is busy when you arrive.")}[id];}
+function sail(){
+  const d=S.d;const ev=pickEvents(d);const path=document.getElementById("routeP"),ship=document.getElementById("ship");
+  const btn=$("#bSail");if(btn)btn.disabled=true;
+  const total=compute(d).daysOut;const stops=ev.map((id,i)=>({id,at:i===0?0.3:0.7}));
+  const reduce=document.body.classList.contains("reduced")||(matchMedia("(prefers-reduced-motion: reduce)").matches&&S.motion!=="on");
+  let f=0,last=null;const len=path?path.getTotalLength():0;
+  const place=()=>{if(!path||!ship)return;const p=path.getPointAtLength(len*f),q=path.getPointAtLength(Math.min(len,len*f+2));const a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;ship.setAttribute("transform",`translate(${p.x} ${p.y}) rotate(${a})`);const vi=$("#voyInfo");if(vi)vi.textContent=`${U("اليوم","Day")} ${fmt(total*f,1)} / ${fmt(compute(S.d).daysOut,1)}`;};
+  const step=ts=>{if(document.body.classList.contains("paused")){last=ts;shipAnim=requestAnimationFrame(step);return;}
+    if(last==null)last=ts;const dt=(ts-last)/1000;last=ts;
+    const next=stops.find(s=>!d.events[s.id]&&f<s.at);
+    f=Math.min(1,f+dt/9);
+    if(next&&f>=next.at){f=next.at;place();shipAnim=null;askEvent(next.id,()=>{shipAnim=requestAnimationFrame(step);last=null;});return;}
+    place();
+    if(f<1)shipAnim=requestAnimationFrame(step);else{d.sailed=true;save();render();toast(U("وصلت الناقلة إلى كوريا الجنوبية 🇰🇷","The carrier reached South Korea 🇰🇷"));}
+  };
+  if(reduce){const go=i=>{if(i<stops.length&&!d.events[stops[i].id]){f=stops[i].at;place();askEvent(stops[i].id,()=>go(i+1));}else if(i<stops.length)go(i+1);else{f=1;place();d.sailed=true;save();render();}};go(0);return;}
+  shipAnim=requestAnimationFrame(step);
+}
+function askEvent(id,cb){
+  const body=`<p>${evDesc(id)}</p><div class="opts">${["a","b"].map(c=>`<button type="button" class="opt" data-ev="${id}" data-c="${c}"><b>${evOpt(id,c)}</b></button>`).join("")}</div>`;
+  openDlg(evTitle(id),body,"",true);
+  $("#dlgB").querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{S.d.events[id]=b.dataset.c;save();
+    let res="";if(id==="storm"&&b.dataset.c==="b")res=stormDamage(S.d)?U("⚠️ تعرضت الناقلة لأضرار طفيفة: 0.8 مليون $ إصلاحات.","⚠️ Minor damage: 0.8 M$ repairs."):U("نجوت هذه المرة، لكن المخاطرة سُجلت.","You got away with it, but the risk was recorded.");
+    if(id==="leak"&&b.dataset.c==="b")res=U("⚠️ تجاهل إنذار السلامة يرفع المخاطر كثيرًا.","⚠️ Ignoring a safety alarm greatly raises risk.");
+    if(id==="leak"&&b.dataset.c==="a")res=U("✓ وُجد صمام مرتخٍ وأُحكم. قرار سليم.","✓ A loose valve was found and tightened. Good call.");
+    closeDlg();if(res)toast(res);cb();});
+}
+function rKorea(){
+  const d=S.d,o=compute(d);
+  const cr=o.P.crack[d.heat];
+  return `<div class="stage">${sceneWrap(sceneKorea(d),U("اختر: استخدام الأمونيا مباشرة أو تكسيرها لاستعادة الهيدروجين","Choose: use ammonia directly, or crack it to recover hydrogen"))}<div class="card panel">
+   <div class="eyebrow">${t("stage")} 7 ${t("of")} 8</div><h2>${U("الاستقبال والاستخدام في كوريا الجنوبية","Receiving & use in South Korea")}</h2>
+   <p class="lead">${U(`وصلت ${tn(o.avail)} من الأمونيا إلى محطة استقبال افتراضية. كيف ستُستخدم؟`,`${tn(o.avail)} of ammonia reached a hypothetical receiving terminal. How will it be used?`)}</p>
+   ${group(U("المسار","Pathway"),opt("path","direct",d.path,U("① استخدام الأمونيا مباشرة","① Use ammonia directly"),U("دون تكسير؛ أقل فاقد وتكلفة","no cracking; fewer losses and costs"))+opt("path","crack",d.path,U("② تكسير الأمونيا واستعادة الهيدروجين","② Crack ammonia, recover hydrogen"),U("يحتاج طاقة وتنقية؛ ينتج هيدروجينًا نقيًا","needs energy and purification; yields pure H₂")),"two")}
+   ${d.path==="direct"?group(U("التطبيق","Application"),opt("directUse","feed",d.directUse,U("🧪 مادة أولية للصناعات الكيميائية","🧪 Chemical-industry feedstock"),U("مثل الأسمدة والمواد الكيميائية","e.g. fertiliser and chemicals"))+opt("directUse","cofire",d.directUse,U("⚡ وقود في محطة كهرباء (حرق مشترك)","⚡ Fuel in a power plant (co-firing)"),U(`كفاءة ${fmt(A("cofEff")*100)}% (افتراض)`,`${fmt(A("cofEff")*100)}% efficiency (assumed)`)),"two")+
+     outs([[U("أمونيا مسلّمة","Ammonia delivered"),tn(o.avail)+" NH₃"],d.directUse==="cofire"?[U("كهرباء منتجة","Electricity produced"),mwh(o.P.direct.cofire.mwh)]:[U("محتوى هيدروجين نظري (ليس مستعادًا)","Theoretical H₂ content (not recovered)"),tn(o.h2Content)]])+`<div class="note">${U("هذا المسار لا يحتاج إلى تكسير الأمونيا لاستعادة الهيدروجين.","This pathway does not need cracking to recover hydrogen.")}</div>`:""}
+   ${d.path==="crack"?group(U("مصدر حرارة التكسير","Cracking heat source"),opt("heat","nh3",d.heat,U("🔥 حرق جزء من الأمونيا","🔥 Burn part of the ammonia"),U("لا CO₂ مباشر، لكن تقل الكمية","no direct CO₂, but less cargo"))+opt("heat","grid",d.heat,U("🔌 كهرباء الشبكة","🔌 Grid electricity"),U("انبعاثات الشبكة","grid emissions"))+opt("heat","re",d.heat,U("🌞 كهرباء متجددة","🌞 Renewable electricity"),U("أغلى، انبعاثات أقل","dearer, lower emissions")))+
+     group(U("استخدام الهيدروجين","Hydrogen use"),opt("h2Use","fc",d.h2Use,U("⚡ محطة كهرباء بخلايا الوقود","⚡ Fuel-cell power plant"),U(`كفاءة ${fmt(A("fcEff")*100)}%`,`${fmt(A("fcEff")*100)}% efficiency`))+opt("h2Use","industry",d.h2Use,U("🏭 استخدام صناعي","🏭 Industrial use"),U("مثل التكرير أو الصلب","e.g. refining or steel")),"two")+
+     outs([[U("أمونيا للتكسير","NH₃ to cracker"),tn(cr.x)],[U("أمونيا محروقة للتسخين","NH₃ burned for heat"),tn(cr.y),"loss"],[U("هيدروجين مستعاد ونقي","Recovered pure H₂"),tn(cr.h2)+" H₂"],[U("فاقد التنقية/التحول","Purification/conversion loss"),tn(cr.unconv+cr.psaLoss),"loss"]].concat(d.h2Use==="fc"?[[U("كهرباء منتجة","Electricity produced"),mwh(cr.mwhFC)]]:[]))+
+     `<div class="eq">2NH₃ → N₂ + 3H₂</div><div class="note warn">${U("التكسير يحتاج طاقة، والتنقية تفقد جزءًا من الهيدروجين؛ لذلك الهيدروجين المستعاد أقل من محتوى الأمونيا النظري.","Cracking needs energy and purification loses some hydrogen, so recovered H₂ is less than the theoretical content.")}</div>`:""}
+   <div class="adv-only blockish note info">H₂<sub>rec</sub> = x × w<sub>H</sub> × η<sub>crack</sub> × η<sub>PSA</sub> · ${U("حرارة","heat")} = ${fmt(A("crackHeat"),1)} kWh/kg H₂ · ${U("عند حرق الأمونيا","if NH₃-fired")}: y = q·H₂ / (LHV<sub>NH₃</sub>·η<sub>burner</sub>)</div>
+   ${more([U("لا نفترض وجود منشأة أو مشترٍ أو عقد كوري حقيقي؛ كل ذلك أمثلة افتراضية.","We do not assume any real Korean facility, buyer or contract; all are hypothetical."),U("المقارنة بين المسارين تتم على أساس نفس كمية الأمونيا الواصلة.","Both pathways are compared from the same amount of arriving ammonia."),U("حرق الأمونيا قد يطلق أكاسيد النيتروجين وN₂O؛ هذه غير مشمولة في الحساب الافتراضي.","Burning ammonia can emit NOₓ and N₂O; these are excluded from the default calculation.")])}
+   ${quizHTML(7)}</div></div>`;
+}
+function ring(score){const r=50,c=2*Math.PI*r,p=Math.max(0,Math.min(100,score))/100;return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="score ${fmt(score)}"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#eef1ee" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 60 60)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#0a8a4a"/><stop offset="1" stop-color="#0b5fa5"/></linearGradient></defs><text x="60" y="58" text-anchor="middle" font-size="28" font-weight="800">${fmt(score)}</text><text x="60" y="78" text-anchor="middle" font-size="11" fill="#5b6d66">/ 100</text></svg>`;}
+function costBars(o){
+  const names={s2:U("الكهرباء","Electricity"),s3:U("المياه والتحليل","Water & electrolysis"),s4:U("الأمونيا","Ammonia"),s5:U("التخزين والسلامة","Storage & safety"),s6:U("الشحن","Shipping"),s7:U("كوريا والاستخدام","Korea & use")};
+  const mx=Math.max(...Object.values(o.cost));
+  return `<div style="display:grid;gap:6px">${Object.entries(o.cost).map(([k,v])=>`<div class="sp" style="grid-template-columns:130px 1fr 80px"><span>${names[k]}</span><div class="m"><i style="width:${v/mx*100}%"></i></div><b style="direction:ltr;text-align:end">${fmt(v,2)}</b></div>`).join("")}</div><p class="note">${U("بملايين الدولارات · كل تكلفة محسوبة مرة واحدة في مرحلتها","In M$ · each cost counted once in its stage")}</p>`;
+}
+function tips(o,d){
+  const t=[];
+  if(o.avail<A("target"))t.push(U("لم تصل إلى هدف الشحنة: زد القدرة المتجددة أو حسّن الاستفادة (مزج الشمس والرياح، البطاريات، PEM).","Target missed: add renewable capacity or improve utilisation (mix, batteries, PEM)."));
+  if(o.leftover>1000)t.push(U("أنتجت أكثر من سعة الناقلة؛ قلل القدرة لتوفير التكلفة.","You produced more than the carrier holds; reduce capacity to save cost."));
+  if(o.costTotal>A("budget"))t.push(U("تجاوزت الميزانية: جرب سرعة أبطأ، أو مزيجًا أرخص، أو الاستخدام المباشر بدل التكسير.","Over budget: try slower steaming, a cheaper mix, or direct use instead of cracking."));
+  if(o.em.elec>o.em.ship&&d.solar>d.wind)t.push(U("انبعاثات دورة حياة الشمسية أعلى من الرياح في الافتراضات؛ زيادة الرياح تقلل الانبعاثات.","Solar life-cycle emissions exceed wind in the assumptions; more wind lowers emissions."));
+  if(d.fuel==="oil")t.push(U("وقود الناقلة مصدر رئيسي للانبعاثات؛ جرّب الإبطاء أو وقودًا بديلًا.","Ship fuel is a major emission source; try slow steaming or an alternative fuel."));
+  if(d.path==="crack"&&d.heat==="grid")t.push(U("تسخين المكسّر بكهرباء الشبكة يرفع الانبعاثات كثيرًا.","Heating the cracker with grid power raises emissions a lot."));
+  if(o.score.risk<20)t.push(U("أكمل إجراءات السلامة ولا تتجاهل الإنذارات لتحسين إدارة المخاطر.","Complete safety measures and never ignore alarms to improve risk management."));
+  if(d.water==="ground")t.push(U("المياه الجوفية مورد نادر في عُمان؛ التحلية أو إعادة الاستخدام أكثر استدامة.","Groundwater is scarce in Oman; desalination or reuse is more sustainable."));
+  if(!t.length)t.push(U("أداء ممتاز! جرّب المسار الآخر وقارن النتائج.","Excellent! Try the other pathway and compare results."));
+  return t;
+}
+function resultsHTML(forPrint){
+  const d=S.d,o=compute(d);const bal=checkBalance(o);
+  const cr=o.P.crack[d.heat];const isC=d.path==="crack";
+  const sc=o.score;
+  const parts=[[U("هدف الشحنة","Target"),sc.target],[U("التكلفة","Cost"),sc.cost],[U("الانبعاثات","Emissions"),sc.em],[U("المخاطر","Risk"),sc.risk]];
+  const stars=Object.entries(S.d.quiz).filter(([n,v])=>v===QUIZ[n].a).length;
+  const locN=d.loc==="salalah"?U("قرب صلالة","near Salalah"):U("قرب الدقم","near Duqm");
+  const decs=[
+    U(`الموقع: ${locN}`,`Site: ${locN}`),
+    U(`الكهرباء: ${fmt(d.solar)} م.و شمس + ${fmt(d.wind)} م.و رياح${d.battery?" + بطاريات":""} → استفادة ${fmt(o.util*100)}%`,`Power: ${fmt(d.solar)} MW solar + ${fmt(d.wind)} MW wind${d.battery?" + batteries":""} → ${fmt(o.util*100)}% utilisation`),
+    U(`المياه: ${{desal:"تحلية",reuse:"مياه معالجة",ground:"جوفية"}[d.water]} · المحلل: ${d.elec==="pem"?"PEM":"قلوي"}`,`Water: ${d.water} · electrolyser: ${d.elec.toUpperCase()}`),
+    U(`الأمونيا: ${d.synth==="buffer"?"تشغيل مستقر":"تشغيل متذبذب"} · التخزين: ${d.storage==="reliq"?"مع إعادة تسييل":"أساسي"}`,`Ammonia: ${d.synth==="buffer"?"steady":"flexible"} · storage: ${d.storage==="reliq"?"with reliquefaction":"basic"}`),
+    U(`الشحن: ${fmt(d.speed)} عقدة · وقود ${{oil:"زيت",lng:"غاز مسال",nh3:"أمونيا"}[d.fuel]}`,`Shipping: ${fmt(d.speed)} kn · ${d.fuel} fuel`),
+    isC?U(`كوريا: تكسير (${{nh3:"حرق أمونيا",grid:"كهرباء الشبكة",re:"كهرباء متجددة"}[d.heat]}) ← ${d.h2Use==="fc"?"خلايا وقود":"صناعة"}`,`Korea: cracking (${d.heat}) → ${d.h2Use==="fc"?"fuel cell":"industry"}`):U(`كوريا: استخدام مباشر ← ${d.directUse==="feed"?"مادة أولية كيميائية":"حرق مشترك"}`,`Korea: direct use → ${d.directUse==="feed"?"chemical feedstock":"co-firing"}`)
+  ];
+  // comparison on same basis
+  const cmpRows=[
+    {k:"direct-feed",n:U("مباشر – مادة أولية","Direct – feedstock"),nh3:o.avail,h2:null,mwh:null,co2:o.em.elec+o.em.ship+o.arrived*A("eTerm")/1000*A("efGrid"),cost:o.costTotal-o.use.cost+o.P.direct.feed.cost,sel:!isC&&d.directUse==="feed"},
+    {k:"direct-cof",n:U("مباشر – حرق مشترك","Direct – co-firing"),nh3:o.avail,h2:null,mwh:o.P.direct.cofire.mwh,co2:o.em.elec+o.em.ship+o.arrived*A("eTerm")/1000*A("efGrid"),cost:o.costTotal-o.use.cost+o.P.direct.cofire.cost,sel:!isC&&d.directUse==="cofire"},
+    ...["nh3","grid","re"].map(h=>{const c=o.P.crack[h];return{k:"crack-"+h,n:U("تكسير – ","Crack – ")+{nh3:U("حرق أمونيا","NH₃-fired"),grid:U("كهرباء الشبكة","grid power"),re:U("كهرباء متجددة","renewable power")}[h],nh3:0,h2:c.h2,mwh:c.mwhFC,co2:o.em.elec+o.em.ship+o.arrived*A("eTerm")/1000*A("efGrid")+c.co2,cost:o.costTotal-o.use.cost+c.cost,sel:isC&&d.heat===h};})
+  ];
+  const html=`
+  ${forPrint?`<h1>${t("title")}</h1><p style="margin:0 0 8pt">${U("تقرير نتائج المحاكاة التعليمية","Educational simulation results report")} · ${new Date().toLocaleDateString(S.lang==="ar"?"ar-u-nu-latn":"en-GB")}</p>`:`<div class="eyebrow">${t("stage")} 8 ${t("of")} 8</div><h2 style="margin:0 0 6px">${U("النتيجة النهائية","Final results")}</h2>`}
+  <div class="card" style="padding:14px"><div class="score">${ring(sc.total)}<div class="score-parts">${parts.map(([n,v])=>`<div class="sp"><span>${n}</span><div class="m"><i style="width:${v/25*100}%"></i></div><b>${fmt(v)}/25</b></div>`).join("")}<div style="font-size:13px">⭐ ${U("نجوم المعرفة","Knowledge stars")}: ${stars} / ${Object.keys(QUIZ).length}</div></div></div>
+  <p class="note warn" style="margin-bottom:0">${U("النقاط جزء من نموذج تعليمي مبسّط ولا تعني أن مشروعًا معينًا مجدٍ تجاريًا.","Scores are part of a simplified educational model and do not imply that any project is commercially viable.")}</p></div>
+  <div class="section"><h3>📦 ${U("تدفق الطاقة والمادة","Energy & mass flow")}</h3><div class="flow">
+    <div class="f el"><small>${U("كهرباء متجددة مولدة","Renewable generated")}</small><strong>${mwh(o.eGen)}</strong>${U("مستخدمة","used")}: ${mwh(o.eUse)}</div>
+    <div class="f h2"><small>${U("هيدروجين في عُمان","Hydrogen in Oman")}</small><strong>${tn(o.h2)}</strong>${U("مياه","water")}: ${fmt(o.water)} m³</div>
+    <div class="f nh3"><small>${U("أمونيا منتجة","Ammonia produced")}</small><strong>${tn(o.nh3)}</strong></div>
+    <div class="f nh3"><small>${U("أمونيا مشحونة","Ammonia shipped")}</small><strong>${tn(o.shipped)}</strong>${o.leftover>1?U("متبقٍ في عُمان: ","left in Oman: ")+tn(o.leftover):""}</div>
+    <div class="f nh3"><small>${U("أمونيا واصلة لكوريا","Ammonia in Korea")}</small><strong>${tn(o.avail)}</strong></div>
+    ${isC?`<div class="f h2"><small>${U("هيدروجين مستعاد","Recovered hydrogen")}</small><strong>${tn(cr.h2)}</strong></div>`:`<div class="f"><small>${U("محتوى H₂ نظري (غير مستعاد)","Theoretical H₂ content (not recovered)")}</small><strong>${tn(o.h2Content)}</strong></div>`}
+  </div>
+  <div class="res-grid" style="margin-top:10px">
+    <div class="card"><small>${U("التكلفة التقديرية","Estimated cost")}</small><strong>${musd(o.costTotal)}</strong><small>${U("الميزانية","Budget")}: ${musd(A("budget"))}</small></div>
+    <div class="card"><small>${U("الانبعاثات التقديرية","Estimated emissions")}</small><strong>${fmt(o.emTotal)} t CO₂e</strong><small>${fmt(o.emPerNh3)} ${U("كجم/طن أمونيا واصلة","kg/t NH₃ delivered")}</small></div>
+    <div class="card"><small>${isC?U("كثافة لكل كجم H₂ مستعاد","Per kg recovered H₂"):U("لكل كجم H₂ محتوى نظري","Per kg theoretical H₂ content")}</small><strong>${fmt(o.emPerH2,2)}</strong><small>kg CO₂e/kg H₂</small></div>
+    <div class="card"><small>${U("كفاءة السلسلة (طاقة نهائية ÷ كهرباء مولدة)","Chain efficiency (final energy ÷ generated)")}</small><strong>${fmt(100*(isC?cr.h2*A("lhvH2"):o.avail*A("lhvNh3")/3.6)/o.eGen)}%</strong><small>LHV</small></div>
+  </div></div>
+  <div class="section"><h3>💰 ${U("التكلفة حسب المرحلة","Cost by stage")}</h3>${costBars(o)}</div>
+  <div class="section"><h3>🌍 ${U("الانبعاثات وحدود الحساب","Emissions & boundary")}</h3>
+   <div class="tbl-wrap"><table><tr><th>${U("المصدر","Source")}</th><th>t CO₂e</th></tr><tr><td>${U("دورة حياة الكهرباء المتجددة","Renewable electricity life cycle")}</td><td class="num">${fmt(o.em.elec)}</td></tr><tr><td>${U("وقود الشحن (ذهاب وعودة، من الخزان إلى العادم)","Ship fuel (round trip, tank-to-wake)")}</td><td class="num">${fmt(o.em.ship)}</td></tr><tr><td>${U("محطة الاستقبال والتكسير في كوريا","Korean terminal & cracking")}</td><td class="num">${fmt(o.em.korea)}</td></tr></table></div>
+   <p class="note">${U("مشمول: دورة حياة توليد الكهرباء الشمسية والرياح، ووقود الناقلة، وكهرباء محطة الاستقبال وتسخين المكسّر. مستبعد: بناء المحللات والمصانع والخزانات والناقلة، وإنتاج الوقود قبل الاحتراق، وانبعاثات N₂O وتسرب الأمونيا (عدا علاوة مبسطة لوقود الأمونيا)، ونقل المنتج داخل كوريا، والاستخدام النهائي.","Included: solar/wind generation life cycle, ship fuel, terminal electricity and cracker heat. Excluded: construction of electrolysers, plants, tanks and ship; upstream fuel production; N₂O and ammonia slip (except a simple allowance for NH₃ fuel); in-country delivery; end use.")}</p></div>
+  <div class="section"><h3>⚖️ ${U("مقارنة المسارات على أساس متسق","Pathway comparison on a consistent basis")}</h3>
+   <p class="note">${U(`الأساس: نفس كمية الأمونيا المتاحة في كوريا (${tn(o.avail)}) ونفس القرارات في عُمان والشحن.`,`Basis: the same ammonia available in Korea (${tn(o.avail)}) and the same Oman and shipping decisions.`)}</p>
+   <div class="tbl-wrap"><table class="cmp"><tr><th>${U("المسار","Pathway")}</th><th>${U("أمونيا مسلّمة (طن)","NH₃ delivered (t)")}</th><th>${U("H₂ مستعاد (طن)","H₂ recovered (t)")}</th><th>${U("كهرباء ممكنة (م.و.س)","Possible power (MWh)")}</th><th>t CO₂e</th><th>M$</th></tr>
+   ${cmpRows.map(r=>`<tr class="${r.sel?"sel":""}"><td>${r.n}</td><td class="num">${r.nh3?fmt(r.nh3):"–"}</td><td class="num">${r.h2!=null?fmt(r.h2):"–"}</td><td class="num">${r.mwh!=null?fmt(r.mwh):"–"}</td><td class="num">${fmt(r.co2)}</td><td class="num">${fmt(r.cost,2)}</td></tr>`).join("")}</table></div>
+   <p class="note">${U("«كهرباء ممكنة» لمسارات التكسير تفترض استخدام الهيدروجين في خلايا وقود. لا يُعرض الهيدروجين في الأمونيا كهيدروجين مستعاد قبل التكسير.","“Possible power” for cracking rows assumes fuel-cell use. Hydrogen inside ammonia is never shown as recovered before cracking.")}</p></div>
+  <div class="section"><h3>🧭 ${U("أهم قراراتك","Your key decisions")}</h3><ul class="decisions">${decs.map(x=>`<li>${x}</li>`).join("")}${o.eventIds.map(id=>`<li>${evTitle(id)} → ${d.events[id]?evOpt(id,d.events[id]):"–"}</li>`).join("")}</ul></div>
+  <div class="section"><h3>💡 ${U("فرص التحسين في المحاولة التالية","Ideas for your next attempt")}</h3><ul class="decisions">${tips(o,d).map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <div class="section adv-only blockish"><h3>🔬 ${U("فحص توازن الكتلة والطاقة","Mass & energy balance check")}</h3><p class="note ${bal.ok?"":"bad"}">${bal.ok?"✓ "+U("كل الموازين متسقة ضمن النموذج.","All balances are consistent within the model."):"✗ "+bal.errs.join(", ")}</p>
+   <div class="tbl-wrap"><table><tr><td>H₂ → NH₃: ${fmt(o.h2,1)} × ${fmt(bal.conv,4)} = ${fmt(o.nh3*H_FRAC,1)} t H ${U("في","in")} ${fmt(o.nh3,1)} t NH₃</td></tr><tr><td>NH₃: ${fmt(o.nh3,1)} − ${fmt(o.storeLoss,1)} − ${fmt(o.loadLoss,1)} − ${fmt(o.leftover,1)} = ${fmt(o.shipped,1)} ${U("مشحونة","shipped")}</td></tr><tr><td>${U("البحر","Sea")}: ${fmt(o.shipped,1)} − ${fmt(o.seaLoss,1)} − ${fmt(o.cargoFuel,1)} ${U("وقود","fuel")} − ${fmt(o.unloadLoss,1)} = ${fmt(o.avail,1)}</td></tr><tr><td>${U("الكهرباء المستخدمة","Used electricity")}: ${fmt(o.eSplit.el)} + ${fmt(o.eSplit.water)} + ${fmt(o.eSplit.syn)} + ${fmt(o.eSplit.store)} = ${fmt(o.eUse)} MWh</td></tr></table></div></div>
+  ${forPrint?`<div class="section"><h3>${t("srcTitle")}</h3><p class="note">${t("srcNote")}</p><ul style="font-size:9pt">${Object.values(SOURCES).map(s=>`<li>${esc(s.t)}${s.y?" ("+s.y+")":""} — ${esc(s.u)}</li>`).join("")}</ul><p class="note">${U("كل القيم غير المصنفة «موثّقة» افتراضات تعليمية قابلة للتعديل. المشاريع والموانئ والمستخدمون أمثلة افتراضية.","All values not marked “documented” are editable educational assumptions. Projects, ports and users are hypothetical.")}</p></div>`:""}`;
+  return html;
+}
+function rResults(){
+  return `<div class="card panel" id="results">${resultsHTML(false)}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn pri" type="button" data-act="print">${t("print")}</button><button class="btn sec" type="button" data-act="again">${t("again")}</button><button class="btn sec" type="button" data-act="otherPath">${U("↔ جرّب المسار الآخر","↔ Try the other pathway")}</button><button class="btn sec" type="button" data-act="sources">${t("sources")}</button></div></div>`;
+}
+
+/* =====================================================================
+   RENDER / NAV
+   ===================================================================== */
+const STAGES=[rIntro,rSite,rEnergy,rWater,rAmmonia,rStorage,rVoyage,rKorea,rResults];
+function canNext(){const d=S.d;switch(S.stage){case 1:return!!d.loc;case 2:return!!d.dust;case 6:return d.sailed;case 7:return!!d.path;default:return true;}}
+function renderChrome(){
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";document.title=t("title");
+  $("#appTitle").innerHTML=`${t("title")}<small>${t("sub")}</small>`;
+  $("#bLang").textContent="🌐 "+t("lang");
+  $("#bLevel").textContent=S.level==="adv"?t("lvlA"):t("lvlS");
+  const reduced=document.body.classList.contains("reduced");
+  $("#bMotion").textContent=reduced?t("motionOff"):t("motion");$("#bMotion").setAttribute("aria-pressed",String(reduced));
+  $("#bPresent").textContent=t("present");$("#bPresent").setAttribute("aria-pressed",String(S.present));
+  $("#bSources").textContent=t("sources");$("#bRestart").textContent=t("restart");
+  document.body.classList.toggle("adv",S.level==="adv");document.body.classList.toggle("present",S.present);
+  $("#steps").innerHTML=T[S.lang].st.map((n,i)=>`<li class="${i<S.stage?"done":""} ${i===S.stage?"cur":""}"><button type="button" ${i>S.maxStage?"disabled":""} data-go="${i}" aria-current="${i===S.stage?"step":"false"}"><span class="bar"></span><span class="lbl">${n}</span></button></li>`).join("");
+  $("#bPrev").textContent=t("prev");$("#bPrev").style.visibility=S.stage===0?"hidden":"visible";
+  $("#bNext").textContent=S.stage===0?t("start"):S.stage===7?t("finish"):S.stage===8?t("again"):t("next");
+  const ok=canNext();$("#bNext").disabled=!ok;
+  $("#navInfo").textContent=ok?(S.stage>0&&S.stage<8?`${t("stage")} ${S.stage} ${t("of")} 8`:""):t("needChoice");
+  renderHUD();
+}
+function renderHUD(){
+  if(S.stage===0){$("#hud").innerHTML="";return;}
+  const o=compute(Object.assign({},S.d,{loc:S.d.loc||"duqm",dust:S.d.dust||"clean"}));
+  const b=A("budget"),cr=o.costTotal/b,nr=o.avail/A("target");
+  const k=(label,val,pct,cls)=>`<div class="kpi ${cls}"><div class="k">${label}</div><div class="v">${val}</div><div class="meter"><i style="width:${Math.min(100,pct*100)}%"></i></div></div>`;
+  $("#hud").innerHTML=k(t("kBudget"),`${fmt(o.costTotal,1)} / ${fmt(b)} M$`,cr,cr>1?"bad":cr>.9?"warn":"")+k(t("kNh3"),`${fmt(o.avail/1000,1)}k / ${fmt(A("target")/1000)}k t`,nr,nr<1?"warn":"")+k(t("kCo2"),fmt(o.emPerNh3),Math.min(1,o.emPerNh3/900),o.emPerNh3>600?"bad":o.emPerNh3>350?"warn":"")+k(t("kScore"),`${fmt(o.score.total)} / 100`,o.score.total/100,"")+`<p class="hud-note">${t("hudNote")}</p>`;
+}
+function render(){
+  if(shipAnim){cancelAnimationFrame(shipAnim);shipAnim=null;}
+  $("#app").innerHTML=STAGES[S.stage]();
+  renderChrome();bind();
+  if(S.stage===6&&S.d.sailed){const p=document.getElementById("routeP"),sh=document.getElementById("ship");if(p&&sh){const e=p.getPointAtLength(p.getTotalLength());sh.setAttribute("transform",`translate(${e.x} ${e.y})`);}}
+  else if(S.stage===6){const p=document.getElementById("routeP"),sh=document.getElementById("ship");if(p&&sh){const e=p.getPointAtLength(0);sh.setAttribute("transform",`translate(${e.x} ${e.y})`);}}
+  save();
+}
+function softRender(){const y=window.scrollY;const open=[...document.querySelectorAll("details.more")].map(x=>x.open);render();document.querySelectorAll("details.more").forEach((x,i)=>{if(open[i])x.open=true;});window.scrollTo(0,y);}
+function go(i){S.stage=Math.max(0,Math.min(8,i));S.maxStage=Math.max(S.maxStage,S.stage);render();window.scrollTo({top:0,behavior:document.body.classList.contains("reduced")?"auto":"smooth"});}
+function bind(){
+  const app=$("#app");
+  app.querySelectorAll(".opt[data-k]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k,v=b.dataset.v;
+    if(k==="level"){S.level=v;softRender();return;}
+    if(k==="preset"){S.d.preset=v;if(PRESETS[v])Object.assign(S.d,PRESETS[v]);}
+    else S.d[k]=v;
+    if(k==="path"&&S.maxStage>7)S.maxStage=7;
+    softRender();});
+  app.querySelectorAll("[data-rng]").forEach(r=>{r.oninput=()=>{S.d[r.dataset.rng]=+r.value;if(r.dataset.rng!=="speed")S.d.preset="custom";const lab=r.previousElementSibling.querySelector("b");lab.textContent=r.dataset.rng==="speed"?`${fmt(+r.value)} ${U("عقدة","kn")}`:`${fmt(+r.value)} MW`;renderHUD();};r.onchange=()=>softRender();});
+  app.querySelectorAll("[data-chk]").forEach(c=>c.onchange=()=>{S.d[c.dataset.chk]=c.checked;softRender();});
+  app.querySelectorAll("[data-safe]").forEach(c=>c.onchange=()=>{S.d.safety[c.dataset.safe]=c.checked;softRender();});
+  app.querySelectorAll("[data-pin]").forEach(p=>{const f=()=>{S.d.loc=p.dataset.pin;softRender();};p.onclick=f;p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+  app.querySelectorAll("[data-quiz]").forEach(b=>b.onclick=()=>{const n=b.dataset.quiz,i=b.dataset.i;S.d.quiz[n]=i==="skip"?"skip":+i;softRender();});
+  app.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act));
+  const sb=$("#bSail");if(sb)sb.onclick=sail;
+}
+function act(a){
+  if(a==="pp"){document.body.classList.toggle("paused");document.querySelectorAll('[data-act="pp"]').forEach(b=>b.textContent=document.body.classList.contains("paused")?t("play"):t("pause"));}
+  else if(a==="replay"){document.body.classList.remove("paused");const box=$("#sceneBox");if(box){const h=box.innerHTML;box.innerHTML="";void box.offsetWidth;box.innerHTML=h;}if(S.stage===6&&S.d.sailed){/* replay animation visually only */const p=document.getElementById("routeP"),sh=document.getElementById("ship");if(p&&sh){let f=0;const len=p.getTotalLength();const st=()=>{f+=0.01;const q=p.getPointAtLength(len*Math.min(1,f));sh.setAttribute("transform",`translate(${q.x} ${q.y})`);if(f<1)requestAnimationFrame(st);};requestAnimationFrame(st);}}bind();}
+  else if(a==="print")doPrint();
+  else if(a==="again")newGame();
+  else if(a==="otherPath"){S.d.path=S.d.path==="crack"?"direct":"crack";S.stage=7;render();}
+  else if(a==="sources")openSources();
+}
+function newGame(){const keep={eventsOn:S.d.eventsOn};S.d=Object.assign(DEFAULTS(),keep);S.stage=0;S.maxStage=0;render();}
+function doPrint(){$("#report-print").innerHTML=`<div class="card" style="padding:0;border:0">${resultsHTML(true)}</div>`;document.body.classList.contains("adv");setTimeout(()=>window.print(),50);}
+
+/* ---------- dialogs ---------- */
+function openDlg(title,body,foot,modalOnly){const d=$("#dlg");$("#dlgT").textContent=title;$("#dlgB").innerHTML=body;$("#dlgF").innerHTML=foot||"";$("#dlgX").style.display=modalOnly?"none":"";d.dataset.lock=modalOnly?"1":"";if(typeof d.showModal==="function"){if(!d.open)d.showModal();}else d.setAttribute("open","");}
+function closeDlg(){const d=$("#dlg");if(d.open&&d.close)d.close();else d.removeAttribute("open");}
+$("#dlg").addEventListener("cancel",e=>{if($("#dlg").dataset.lock)e.preventDefault();});
+$("#dlgX").onclick=closeDlg;
+function openSources(){
+  const adv=S.level==="adv";
+  let h=`<p class="note warn">${t("srcNote")}</p><h4>${U("المصادر","Sources")}</h4><ol style="padding-inline-start:20px;font-size:14px">`;
+  for(const [k,s] of Object.entries(SOURCES))h+=`<li style="margin-bottom:6px"><b>${esc(s.t)}</b>${s.y?` (${s.y})`:""}<br><a href="${s.u}" target="_blank" rel="noopener" style="word-break:break-all;direction:ltr;unicode-bidi:isolate">${esc(s.u)}</a><br><span style="color:var(--muted)">${L(s.s)}</span></li>`;
+  h+=`</ol><h4>${U("الافتراضات","Assumptions")}</h4><p class="note info">${adv?t("editHint"):U("بدّل إلى المستوى المتقدم لتعديل القيم.","Switch to Advanced level to edit values.")}</p>
+  <p style="font-size:13px"><span class="badge doc">${t("doc")}</span> ${U("قيمة من مصدر مذكور","value from a cited source")} · <span class="badge edu">${t("edu")}</span> ${U("قيمة تقريبية للتعلم، ليست بيانات مشروع","rounded value for learning, not project data")} · <span class="badge calc">${t("calc")}</span> ${U("محسوبة من الكيمياء","derived from chemistry")}</p>
+  <div class="tbl-wrap"><table><tr><th>${t("colName")}</th><th>${t("colVal")}</th><th>${t("colUnit")}</th><th>${t("colType")}</th><th>${t("colSrc")}</th></tr>
+  <tr><td>${U("نسبة الهيدروجين في الأمونيا","H mass fraction in NH₃")}</td><td class="num">${fmt(H_FRAC,4)}</td><td>–</td><td><span class="badge calc">${t("calc")}</span></td><td>${SOURCES.chem.t.split("&")[0]}</td></tr>
+  <tr><td>${U("ماء نظري لكل كجم H₂","Stoichiometric water per kg H₂")}</td><td class="num">${fmt(WATER_STOICH,2)}</td><td>kg</td><td><span class="badge calc">${t("calc")}</span></td><td>2H₂O → 2H₂ + O₂</td></tr>`;
+  let g="";
+  for(const [k,a] of Object.entries(A0)){if(a.g!==g){g=a.g;h+=`<tr><th colspan="5">${L(GROUPS[g])}</th></tr>`;}
+    const v=A(k);h+=`<tr><td>${L(a.l)}</td><td class="num">${adv?`<input type="number" inputmode="decimal" step="${a.step}" min="${a.min}" max="${a.max}" value="${v}" data-as="${k}" aria-label="${esc(L(a.l))}">`:fmt(v,a.step<1?(String(a.step).split(".")[1]||"").length:0)}</td><td style="direction:ltr">${a.u}</td><td><span class="badge ${a.t}">${a.t==="doc"?t("doc"):t("edu")}</span>${k in S.over?" ✎":""}</td><td>${a.src?`<small>${esc(SOURCES[a.src].t.split("—")[0])}</small>`:"–"}</td></tr>`;}
+  h+=`</table></div>`;
+  openDlg(t("srcTitle"),h,`${adv?`<button class="btn sec" type="button" id="bResetA">${t("resetA")}</button>`:""}<button class="btn pri" type="button" id="bCloseS">${t("close")}</button>`);
+  $("#dlgB").querySelectorAll("[data-as]").forEach(i=>i.onchange=()=>{const k=i.dataset.as,a=A0[k];let v=parseFloat(i.value);if(!isFinite(v)){delete S.over[k];}else{v=Math.min(a.max,Math.max(a.min,v));i.value=v;if(v===a.v)delete S.over[k];else S.over[k]=v;}save();renderChrome();if(S.stage>0){const y=window.scrollY;$("#app").innerHTML=STAGES[S.stage]();bind();window.scrollTo(0,y);}});
+  const r=$("#bResetA");if(r)r.onclick=()=>{S.over={};save();closeDlg();render();openSources();};
+  $("#bCloseS").onclick=closeDlg;
+}
+
+/* ---------- header controls ---------- */
+$("#bLang").onclick=()=>{S.lang=S.lang==="ar"?"en":"ar";softRender();};
+$("#bLevel").onclick=()=>{S.level=S.level==="adv"?"simple":"adv";softRender();};
+$("#bMotion").onclick=()=>{const r=!document.body.classList.contains("reduced");document.body.classList.toggle("reduced",r);document.body.classList.toggle("motion-ok",!r);S.motion=r?"off":"on";save();renderChrome();};
+$("#bPresent").onclick=()=>{S.present=!S.present;if(S.present&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{});}else if(!S.present&&document.fullscreenElement){document.exitFullscreen().catch(()=>{});}softRender();};
+$("#bSources").onclick=openSources;
+$("#bRestart").onclick=()=>{openDlg(t("restart"),`<p>${t("restartQ")}</p>`,`<button class="btn sec" type="button" id="rc">${t("cancel")}</button><button class="btn pri" type="button" id="ry">${t("yes")}</button>`);$("#rc").onclick=closeDlg;$("#ry").onclick=()=>{closeDlg();newGame();};};
+$("#bPrev").onclick=()=>go(S.stage-1);
+$("#bNext").onclick=()=>{if(S.stage===8){newGame();return;}if(canNext())go(S.stage+1);};
+$("#steps").onclick=e=>{const b=e.target.closest("[data-go]");if(b&&!b.disabled)go(+b.dataset.go);};
+document.addEventListener("keydown",e=>{if($("#dlg").open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowRight")S.lang==="ar"?$("#bPrev").click():$("#bNext").click();if(e.key==="ArrowLeft")S.lang==="ar"?$("#bNext").click():$("#bPrev").click();});
+window.addEventListener("beforeprint",()=>{if(!$("#report-print").innerHTML)$("#report-print").innerHTML=`<div class="card" style="padding:0;border:0">${resultsHTML(true)}</div>`;});
+window.addEventListener("afterprint",()=>{$("#report-print").innerHTML="";});
+
+/* ---------- boot ---------- */
+(function boot(){
+  try{const k="__t";localStorage.setItem(k,"1");localStorage.removeItem(k);}catch(e){storageOK=false;}
+  const had=storageOK&&load();
+  if(S.motion==="off")document.body.classList.add("reduced");else if(S.motion==="on")document.body.classList.add("motion-ok");
+  if(!S.d.loc&&S.stage>1)S.stage=1;
+  render();
+  if(!storageOK)toast(t("noStorage"));else if(had&&S.stage>0)toast(t("resumed"));
+})();
+/* expose for automated tests */
+window.GH2={compute,checkBalance,S:()=>S,A,H_FRAC,WATER_STOICH,routeNm,DEFAULTS};
+</script>
+</body>
+</html>
