@@ -8,48 +8,56 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a bright children's game
-   IDEA a journey of one hydrogen molecule (Hydro) through four stations, like a board-game route across Oman
-   PICTURE each station is a live, tappable scene: sun+wind+electrolyser, pressure gauge+tank, pipe puzzle, a city to power
-   COLOUR sky blue ground, sun yellow, hydrogen green, Oman red accent, navy ink
+/* VOICE occasion: a bright children's game, bilingual (Arabic / English)
+   IDEA a journey of one hydrogen molecule (Hydro) through four stations, in three difficulty levels
+   PICTURE each station is a live, tappable scene: sun+wind+electrolyser, gauge+tank, pipe puzzle, a city to power
+   COLOUR sky blue ground, sun yellow, hydrogen green, Oman red accent, navy ink; certificate in green and gold
    TYPE Baloo Bhaijaan 2 (display) + Tajawal (text)
-   LAYOUT laptop: station route on top, scene left, guide panel right; phone: route, scene (8:5), then panel */
-:root{color-scheme:light;--sky:#8fd8ff;--sky2:#d4f2ff;--sand:#f2cf86;--ink:#1d2a44;--sun:#ffc93c;--green:#1fa463;--green2:#d8f5e6;--red:#d62828;--card:#fff;--soft:#eef8ff}
+   LAYOUT laptop: toolbar + route on top, scene, guide panel beside it; phone: route, scene (8:5), then panel */
+:root{color-scheme:light;--sky:#8fd8ff;--sand:#f2cf86;--ink:#1d2a44;--sun:#ffc93c;--green:#1fa463;--green2:#d8f5e6;--red:#d62828;--card:#fff;--soft:#eef8ff;--gold:#c9a227}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:linear-gradient(#5ec8f5,#bfeaff);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,.disp,button,svg text{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:max(10px,env(safe-area-inset-top,0px)) max(3vw,16px,env(safe-area-inset-right,0px)) 8px max(3vw,16px,env(safe-area-inset-left,0px))}
-h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.05;letter-spacing:-.01em;color:#fff;text-shadow:0 3px 0 var(--ink);flex:1 1 220px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:max(10px,env(safe-area-inset-top,0px)) max(3vw,16px,env(safe-area-inset-right,0px)) 8px max(3vw,16px,env(safe-area-inset-left,0px))}
+h1{margin:0;font-size:clamp(22px,2.5vw,32px);line-height:1.05;color:#fff;text-shadow:0 3px 0 var(--ink);flex:1 1 200px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
-.st{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 14px;border-radius:16px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;min-height:48px;line-height:1.2}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.st,.tb{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;border-radius:16px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;min-height:48px;line-height:1.2}
+.tb{flex-direction:row;gap:6px}
+.tb svg{width:20px;height:20px}
 .st small{font-size:14px;color:#c9ced8;letter-spacing:2px}
 .st small b{color:#f5a300;font-weight:800}
 .st[aria-current=true]{background:var(--sun);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
-.total{background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.total{background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px;font-weight:700;white-space:nowrap;min-height:48px;display:flex;align-items:center}
 main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:4px max(3vw,16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(3vw,16px,env(safe-area-inset-left,0px));min-height:0}
-.stage{position:relative;border-radius:26px;overflow:hidden;border:4px solid var(--ink);background:linear-gradient(var(--sky) 55%,var(--sand) 55%);box-shadow:0 6px 0 var(--ink);container-type:inline-size;min-height:0}
+.stage{position:relative;border-radius:26px;overflow:hidden;border:4px solid var(--ink);background:#5ec8f5;box-shadow:0 6px 0 var(--ink);container-type:inline-size;min-height:0}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
 .panel{background:var(--card);border-radius:26px;border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.panel h2{margin:0;font-size:30px;line-height:1.1;color:var(--green)}
+.panel h2{margin:0;font-size:30px;line-height:1.1;color:var(--green);display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.panel h2 span{font-size:16px;color:#fff;background:var(--ink);border-radius:99px;padding:2px 12px;font-weight:700}
 .guide{display:flex;gap:10px;align-items:flex-start}
 #mascot{flex:0 0 74px;display:block}
-.say{margin:0;background:var(--soft);border:3px solid var(--ink);border-radius:18px;padding:10px 12px;font-size:17px;font-weight:500;position:relative}
+.say{margin:0;background:var(--soft);border:3px solid var(--ink);border-radius:18px;padding:10px 12px;font-size:17px;font-weight:500}
 .say.good{background:var(--green2)}
 .say.bad{background:#ffe1dc}
+.clue{background:#fff7d6!important}
 .fact{background:#fff7d6;border-radius:18px;padding:10px 14px;border:3px dashed #e9b200}
 .fact b{font-family:"Baloo Bhaijaan 2";font-size:18px}
 .fact p{margin:2px 0 0}
-.big,.opt{font-size:19px;font-weight:700;border:3px solid var(--ink);border-radius:18px;padding:10px 16px;min-height:52px;cursor:pointer;background:var(--green);color:#fff;box-shadow:0 5px 0 var(--ink);touch-action:manipulation}
+.big,.opt{font-size:19px;font-weight:700;border:3px solid var(--ink);border-radius:18px;padding:10px 16px;min-height:52px;cursor:pointer;background:var(--green);color:#fff;box-shadow:0 5px 0 var(--ink);touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .big:active,.opt:active,.big.hold{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
 .big:disabled{background:#b9c2cf;cursor:not-allowed}
-.big:focus-visible,.opt:focus-visible,.st:focus-visible,.tile:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.big:focus-visible,.opt:focus-visible,.st:focus-visible,.tb:focus-visible,.tile:focus-visible,.lv:focus-visible{outline:4px solid var(--red);outline-offset:3px}
 .big.alt{background:var(--sun);color:var(--ink)}
+.big.white{background:#fff;color:var(--ink)}
+.big.dark{background:var(--ink);color:#fff}
+.big svg{width:22px;height:22px;flex:none}
 .meter{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px;font-weight:700}
 .meter b{font-family:"Baloo Bhaijaan 2";font-size:24px;color:var(--sun);white-space:nowrap}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.opt{background:#fff;color:var(--ink);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:16px}
+.opt{background:#fff;color:var(--ink);padding:8px 4px;flex-direction:column;gap:2px;font-size:16px}
 .opt svg{width:54px;height:34px}
 .opt.ok{background:var(--green2)}
 .opt.no{background:#ffe1dc}
@@ -72,7 +80,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:4px
 @keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-190px);opacity:0}}
 .smoke circle{animation:smoke 3s ease-out infinite;transform-box:fill-box}
 @keyframes smoke{from{transform:translate(0,0);opacity:.8}to{transform:translate(-30px,-70px) scale(1.8);opacity:0}}
-.pipes{position:absolute;inset:0;display:grid;place-content:center;grid-template-columns:repeat(7,var(--t));grid-template-rows:repeat(4,var(--t));--t:min(84px,13.2cqw);direction:ltr;background:radial-gradient(circle at 30% 20%,#fff8,transparent 50%),linear-gradient(#c8f0d6,#a8e2bd)}
+.pipes{position:absolute;inset:0;display:grid;place-content:center;direction:ltr;background:radial-gradient(circle at 30% 20%,#fff8,transparent 50%),linear-gradient(#c8f0d6,#a8e2bd)}
 .tile{width:var(--t);height:var(--t);padding:0;border:2px solid #7fc39a;background:#e9fbef;cursor:pointer;border-radius:10px;touch-action:manipulation}
 .tile svg{width:100%;height:100%;display:block;transition:transform .2s}
 .tile .in{stroke:#c7cfda}
@@ -84,18 +92,30 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:4px
 .hs.lit{opacity:1}
 .ln{fill:none;stroke:var(--green);stroke-width:7;stroke-dasharray:14 10;opacity:0;transition:opacity .4s}
 .ln.lit{opacity:1;animation:flow .6s linear infinite}
-.ov{position:fixed;inset:0;background:#1d2a44cc;display:grid;place-items:center;padding:16px;z-index:9}
-.card{background:#fff;border:5px solid var(--ink);border-radius:30px;max-width:560px;width:100%;padding:24px;text-align:center;box-shadow:0 8px 0 var(--ink);max-height:100%;overflow:auto}
+.ov{position:fixed;inset:0;background:#1d2a44cc;display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}
+.card{background:#fff;border:5px solid var(--ink);border-radius:30px;max-width:620px;width:100%;padding:22px;text-align:center;box-shadow:0 8px 0 var(--ink);max-height:100%;overflow:auto}
+.card.wide{max-width:1000px}
 .card h2{font-size:clamp(28px,5vw,40px);margin:4px 0;line-height:1.1;color:var(--green)}
 .card p{margin:8px 0}
-.cert{border:6px double var(--green);background:linear-gradient(#fffdf2,#fff7d6)}
-.cname{font-family:"Baloo Bhaijaan 2";font-size:34px;color:var(--red);min-height:1.3em;line-height:1.3}
-.card input{font:inherit;font-size:18px;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;width:100%;max-width:320px;text-align:center}
-.bigstars{font-size:40px;color:#f5a300;letter-spacing:4px}
+.card input{font:inherit;font-size:18px;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;width:100%;max-width:360px;text-align:center;min-height:52px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.lv{border:3px solid var(--ink);border-radius:20px;background:#fff;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);font-size:18px;font-weight:800}
+.lv svg{width:64px;height:40px}
+.lv small{font-family:Tajawal;font-weight:500;font-size:14px;color:#55607a}
+.lv[aria-pressed=true]{background:var(--sun);box-shadow:0 4px 0 var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
 .chips span{background:var(--green2);border-radius:99px;padding:4px 12px;font-weight:700}
+.certwrap{background:#eef2f6;border-radius:16px;padding:10px;margin:10px 0}
+#cv{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 4px 16px #1d2a4433}
+.msg{min-height:1.6em;font-weight:700;color:var(--green)}
+.share{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;text-align:start}
+#qr{background:#fff;padding:10px;border:3px solid var(--ink);border-radius:16px;width:244px;height:244px;display:grid;place-items:center}
+#qr img,#qr canvas{width:220px;height:220px}
+.link{font:15px/1.4 ui-monospace,Menlo,monospace;background:var(--soft);border:2px solid var(--ink);border-radius:12px;padding:8px 10px;overflow-wrap:anywhere;direction:ltr;text-align:left;user-select:all}
 .cf{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.2s ease-in forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(700px) rotate(540deg)}}
+#printArea{display:none}
 @media(max-width:820px){
 html,body{height:auto}
 body{display:block}
@@ -105,34 +125,83 @@ main{grid-template-columns:minmax(0,1fr)}
 #mascot{flex-basis:60px}#mascot svg{width:60px}
 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;order:3}
 .st{padding:4px 2px;font-size:15px}
+.share{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 }
+@media(max-width:460px){.levels{gap:6px}.lv{font-size:16px}.lv svg{width:48px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+@page{size:A4 landscape;margin:0}
+@media print{body>*{display:none!important}#printArea{display:block!important}#printArea img{width:100%;height:auto;display:block}body{background:#fff}}
 </style>
 </head>
 <body>
 <header>
-<h1>مغامرة الهيدروجين الأخضر</h1>
-<nav id="nav" aria-label="محطات الرحلة"></nav>
-<div class="total" id="total">النجوم 0 / 12</div>
+<h1 id="ttl">مغامرة الهيدروجين الأخضر</h1>
+<nav id="nav"></nav>
+<div class="tools">
+<button class="tb" id="lvBtn"></button>
+<button class="tb" id="langBtn" lang="en">English</button>
+<button class="tb" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.6 15.4 6.4M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="2"/></svg><span id="shareTx"></span></button>
+<div class="total" id="total"></div>
+</div>
 </header>
 <main>
 <section class="stage" id="stage" aria-live="polite"></section>
 <aside class="panel">
-<h2 id="lvTitle">الإنتاج</h2>
+<h2><b id="lvTitle"></b><span id="lvTag"></span></h2>
 <div class="guide"><span id="mascot"></span><p class="say" id="say"></p></div>
 <div id="ctrl"></div>
-<div class="fact"><b>هل تعلم؟</b><p id="fact"></p></div>
-<button class="big alt" id="next" hidden>المحطة التالية</button>
+<div class="fact"><b id="dyk"></b><p id="fact"></p></div>
+<button class="big alt" id="next" hidden></button>
 </aside>
 </main>
 <div class="ov" id="ov" hidden></div>
+<div id="printArea"><img id="printImg" alt=""></div>
 <script>
 {
 const $=id=>document.getElementById(id);
 const stage=$('stage');
-const NAMES=['الإنتاج','التخزين','النقل','الاستخدام'];
-let S={cur:0,stars:[0,0,0,0],name:''};
+const ART_URL='https://claude.ai/artifact/YKfjTT78pFA3TJXHz1tCiP';
+
+/* ---------- text in both languages ---------- */
+const TX={
+ar:{title:'مغامرة الهيدروجين الأخضر',st:['الإنتاج','التخزين','النقل','الاستخدام'],lv:['مبتدئ','مستكشف','خبير'],age:['6 إلى 8 سنوات','9 إلى 11 سنة','12 إلى 14 سنة'],level:'المستوى',stars:'النجوم',share:'مشاركة',dyk:'هل تعلم؟',next:'المحطة التالية: ',getCert:'احصل على شهادتك',
+ introT:'رحلة هيدرو',introP:'أنا هيدرو، جزيء هيدروجين صغير! ساعدني في رحلتي من الشمس والرياح في عُمان حتى المدينة، واجمع النجوم في كل محطة.',pick:'اختر مستواك',go:'ابدأ المغامرة',change:'غيّر المستوى',
+ s1:{say:'اضغط على الشمس وتوربين الرياح لتوليد كهرباء نظيفة، ثم شغّل جهاز التحليل لتقسيم الماء.',sun:'رائع! الألواح الشمسية تحوّل ضوء الشمس إلى كهرباء.',cloud:'غيمة تغطي الشمس! الألواح تعطي كهرباء أقل. جرّب توربين الرياح.',turb:'ووش! الرياح تدير التوربين فيولّد كهرباء، حتى في الليل.',fac:'أوه! هذا المصنع يحرق الغاز ويُخرج ثاني أكسيد الكربون. هيدروجينه «رمادي». نحن نريد الأخضر!',bub:'فقاعات! الهيدروجين يخرج عند القطب السالب (−) والأكسجين عند القطب الموجب (+).',done:'أحسنت! صنعنا هيدروجيناً أخضر نظيفاً. لكن أين نضعه؟ هيا إلى محطة التخزين!',made:'الهيدروجين المُنتَج',run:'شغّل التحليل الكهربائي',power:'الكهرباء',fac2:'مصنع غاز',ely:'جهاز التحليل الكهربائي',water:'ماء H₂O'},
+ s2:{introP:'الهيدروجين غاز خفيف ويأخذ مكاناً كبيراً. لنضغطه في خزان سيارة! اضغط باستمرار على الزر حتى يصل المؤشر إلى المنطقة الخضراء (700 بار) ثم ارفع إصبعك.',introC:'طريقة أخرى: نبرّده كثيراً حتى يصبح سائلاً! اضغط باستمرار حتى تصل الحرارة إلى حوالي −253 درجة مئوية.',btnP:'اضغط باستمرار لضخ الغاز',btnC:'اضغط باستمرار للتبريد',gP:'مقياس الضغط',gC:'مقياس الحرارة',bar:' بار',tank:r=>'خزان الهيدروجين · الجولة '+r+' من 2',overP:'أكثر من اللازم! فتح صمّام الأمان وأخرج الغاز. جرّب مرة أخرى وارفع إصبعك عند المنطقة الخضراء.',overC:'برد زائد عن الحاجة يهدر الطاقة! لنبدأ من جديد ونتوقف عند المنطقة الخضراء.',okP:'ممتاز! الخزان ممتلئ بضغط 700 بار. الآن جولة التبريد...',done:'رائع! أصبح الهيدروجين سائلاً بارداً جداً. تعلّمت طريقتين للتخزين: الضغط والتبريد. هيا إلى النقل!',more:'جيد، استمر! اضغط مرة أخرى حتى تصل إلى المنطقة الخضراء.'},
+ s3:{say:'خط الأنابيب مكسور! اضغط على قطع الأنابيب لتدويرها، وصِل المصنع الأخضر (يمين) بالمدينة (يسار).',line:'حالة الخط',off:'غير متصل',on:'متصل!',ok:'وصل الهيدروجين إلى المدينة عبر الأنبوب! والآن: ما أفضل وسيلة نقل في كل حالة؟',tile:'أنبوب، اضغط للتدوير',qn:(i,n)=>'سؤال '+i+' من '+n+': ',wrong:'فكّر مرة أخرى: كم المسافة؟ وهل يوجد بحر أو طريق؟',done:'أحسنت! أنت خبير نقل الهيدروجين. هيا نرى أين نستخدمه!',lab:{pipe:'أنبوب',truck:'شاحنة',ship:'سفينة'},
+  Q:[{q:'مصنع قريب في المنطقة الصناعية بالدقم يحتاج الهيدروجين كل يوم. ما الأفضل؟',a:'pipe',why:'صحيح! الأنبوب ينقل كميات كبيرة باستمرار للمسافات القريبة.'},{q:'محطة تعبئة سيارات في مدينة لا تصلها الأنابيب. كيف نوصله؟',a:'truck',why:'صحيح! الشاحنة تحمل أسطوانات مضغوطة إلى أي مكان فيه طريق.'},{q:'نريد تصدير الهيدروجين إلى بلاد بعيدة عبر البحر.',a:'ship',why:'صحيح! السفينة تنقله لمسافات طويلة، سائلاً أو على شكل أمونيا.'},{q:'مدرسة في قرية جبلية تحتاج كمية صغيرة لمختبر العلوم مرة واحدة في الشهر.',a:'truck',why:'صحيح! لكمية صغيرة ومرة واحدة، لا نبني أنبوباً كاملاً؛ الشاحنة أنسب.'}]},
+ s4:{say:'المدينة تحتاج طاقة نظيفة! اقرأ اللغز ثم اضغط على المكان الصحيح في الصورة لتوصل له الهيدروجين.',lit:'أماكن مضاءة',wrong:'ليس هذا. اقرأ اللغز مرة أخرى وابحث عن الكلمات المهمة.',done:'أضأت المدينة كلها بالهيدروجين الأخضر! انظر كيف تعمل خلية الوقود: هيدروجين + أكسجين = كهرباء + ماء.',fc:'خلية وقود',fcOut:'كهرباء + ماء',
+  name:{bus:'حافلة مدرسية',steel:'مصنع الحديد',farm:'مزرعة',ship:'سفينة',power:'محطة كهرباء'},
+  clue:{bus:['أنقل الطلاب إلى المدرسة. داخلي خلية وقود تحوّل الهيدروجين إلى كهرباء، ولا يخرج مني إلا بخار الماء. من أنا؟','صحيح! حافلة الهيدروجين هادئة ونظيفة، وعادمها ماء فقط.'],steel:['أصنع الحديد للمباني والجسور. كنت أستخدم الفحم، والآن يمكنني استخدام الهيدروجين فأقلل الدخان كثيراً. من أنا؟','صحيح! «الحديد الأخضر» يُصنع بالهيدروجين بدل الفحم.'],farm:['أحتاج السماد لتنمو نباتاتي. السماد يُصنع من الأمونيا، والأمونيا تُصنع من الهيدروجين والنيتروجين. من أنا؟','صحيح! الهيدروجين الأخضر يساعد في صنع سماد للمزارع.'],ship:['أعبر البحار الواسعة، وأريد وقوداً نظيفاً مثل الأمونيا الخضراء المصنوعة من الهيدروجين. من أنا؟','صحيح! السفن يمكن أن تستخدم وقوداً من الهيدروجين بدل النفط.'],power:['في الليل تغيب الشمس، لكن الناس يحتاجون الكهرباء. أحوّل الهيدروجين المخزّن نهاراً إلى كهرباء ليلاً. من أنا؟','صحيح! الهيدروجين يخزّن طاقة الشمس لنستعملها في الليل.']}},
+ facts:[['التحليل الكهربائي يقسم جزيء الماء H₂O إلى هيدروجين H₂ وأكسجين O₂.','يُسمّى الهيدروجين «أخضر» عندما تأتي الكهرباء من الشمس أو الرياح، فلا يخرج دخان.','عُمان فيها شمس قوية طوال السنة ورياح قوية في ظفار والدقم، لذلك هي مكان رائع لصنع الهيدروجين الأخضر.','نحتاج حوالي 9 لترات من الماء لصنع كيلوغرام واحد من الهيدروجين. في عُمان يمكن تحلية ماء البحر لذلك.','الهيدروجين أخف عنصر في الكون كله، وهو أيضاً الأكثر انتشاراً فيه.','تطمح عُمان لإنتاج حوالي مليون طن من الهيدروجين الأخضر كل سنة بحلول عام 2030.'],['خزان سيارة الهيدروجين يحفظ الغاز بضغط 700 بار، أي حوالي 700 مرة ضغط الهواء من حولنا.','يصبح الهيدروجين سائلاً عند −253 درجة مئوية، وهذا من أبرد الأشياء على الأرض!','يمكن ربط الهيدروجين مع النيتروجين لصنع الأمونيا، وهي أسهل في التخزين والنقل.','الخزانات مصنوعة من ألياف قوية جداً ولها صمّام أمان يُخرج الغاز إذا زاد الضغط.','يمكن تخزين كميات ضخمة من الهيدروجين في كهوف ملحية عميقة تحت الأرض.'],['الأنابيب تنقل الهيدروجين مثل طريق سريع للغاز، بكميات كبيرة وبدون توقف.','الشاحنات تحمل الهيدروجين في أسطوانات مضغوطة إلى محطات التعبئة.','السفن تنقل الهيدروجين بعيداً عبر البحار، سائلاً أو على شكل أمونيا.','ميناء الدقم وميناء صلالة في عُمان قريبان من طرق السفن العالمية، وهذا يسهّل التصدير.'],['خلية الوقود تجمع الهيدروجين مع أكسجين الهواء، فتنتج كهرباء وماء فقط.','الهيدروجين يُستخدم في صنع الأمونيا، ومنها تُصنع الأسمدة التي تساعد على إطعام مليارات الناس.','يمكن تخزين كهرباء الشمس على شكل هيدروجين، ثم استخدامها في الليل.','استبدال الفحم بالهيدروجين في مصانع الحديد يقلل التلوث بدرجة كبيرة.']],
+ sh:{t:'شارك اللعبة',p:'امسح الرمز بكاميرا الهاتف، أو انسخ الرابط وأرسله لأصدقائك ومعلميك.',copy:'نسخ الرابط',copied:'تم نسخ الرابط!',copyFail:'حدّد الرابط وانسخه يدوياً.',wa:'واتساب',native:'مشاركة عبر الهاتف',qr:'حفظ رمز QR',close:'إغلاق',msg:'العب «مغامرة الهيدروجين الأخضر» وتعلّم عن الطاقة النظيفة: '},
+ c:{head:'شهادتك جاهزة!',name:'اكتب اسمك كما تريده على الشهادة',ph:'اسم البطل',png:'حفظ صورة',pdf:'حفظ PDF للطباعة',print:'طباعة',again:'العب من جديد',close:'إغلاق',saved:'تم الحفظ.',fail:'تعذّر الحفظ هنا. افتح اللعبة في المتصفح وحاول مرة أخرى.',making:'جارٍ تجهيز الملف...',
+  title:'شهادة إتمام',sub:'مهندس الهيدروجين الأخضر الصغير',to:'تُمنح هذه الشهادة بكل فخر إلى',b1:l=>'تقديراً لإتمامه رحلة الهيدروجين الأخضر بنجاح في مستوى «'+l+'»',b2:'وتعلّمه إنتاج الهيدروجين الأخضر وتخزينه ونقله واستخدامه',score:(s)=>s+' من 12 نجمة',date:'التاريخ',sign:'هيدرو',signL:'مرشد الرحلة',id:'رقم الشهادة',game:'مغامرة الهيدروجين الأخضر'}},
+en:{title:'Green Hydrogen Adventure',st:['Production','Storage','Transport','Use'],lv:['Beginner','Explorer','Expert'],age:['ages 6 to 8','ages 9 to 11','ages 12 to 14'],level:'Level',stars:'Stars',share:'Share',dyk:'Did you know?',next:'Next station: ',getCert:'Get your certificate',
+ introT:"Hydro's Journey",introP:"I'm Hydro, a little hydrogen molecule! Help me travel from Oman's sun and wind all the way to the city, and collect stars at every station.",pick:'Choose your level',go:'Start the adventure',change:'Change level',
+ s1:{say:'Tap the sun and the wind turbine to make clean electricity, then run the electrolyser to split water.',sun:'Great! Solar panels turn sunlight into electricity.',cloud:'A cloud is covering the sun! The panels make less power. Try the wind turbine.',turb:'Whoosh! Wind spins the turbine and makes electricity, even at night.',fac:'Oops! This plant burns gas and releases carbon dioxide. Its hydrogen is "grey". We want green!',bub:'Bubbles! Hydrogen comes out at the negative electrode (−) and oxygen at the positive one (+).',done:"Well done! We made clean green hydrogen. But where do we keep it? On to the storage station!",made:'Hydrogen made',run:'Run the electrolyser',power:'Power',fac2:'Gas plant',ely:'Electrolyser',water:'Water H₂O'},
+ s2:{introP:"Hydrogen is a light gas that takes up lots of space. Let's squeeze it into a car tank! Press and hold the button until the needle reaches the green zone (700 bar), then let go.",introC:"Another way: cool it down until it turns into a liquid! Press and hold until the temperature reaches about −253 °C.",btnP:'Press and hold to pump',btnC:'Press and hold to cool',gP:'Pressure gauge',gC:'Thermometer',bar:' bar',tank:r=>'Hydrogen tank · round '+r+' of 2',overP:'Too much! The safety valve let the gas out. Try again and let go in the green zone.',overC:'Colder than needed wastes energy! Start again and stop in the green zone.',okP:'Excellent! The tank is full at 700 bar. Now the cooling round...',done:'Amazing! The hydrogen is now a super-cold liquid. You learned two ways to store it: squeezing and cooling. On to transport!',more:'Good, keep going! Press again until you reach the green zone.'},
+ s3:{say:'The pipeline is broken! Tap the pipe pieces to turn them and connect the green plant (right) to the city (left).',line:'Pipeline',off:'Not connected',on:'Connected!',ok:'Hydrogen reached the city through the pipe! Now: what is the best way to move it in each case?',tile:'Pipe, tap to turn',qn:(i,n)=>'Question '+i+' of '+n+': ',wrong:'Think again: how far is it? Is there a sea or a road?',done:"Well done! You're a hydrogen transport expert. Let's see where we use it!",lab:{pipe:'Pipeline',truck:'Truck',ship:'Ship'},
+  Q:[{q:'A nearby factory in the Duqm industrial zone needs hydrogen every day. What is best?',a:'pipe',why:'Right! A pipeline moves large amounts non-stop over short distances.'},{q:'A car filling station in a town with no pipeline. How do we get it there?',a:'truck',why:'Right! A truck carries pressurised cylinders anywhere there is a road.'},{q:'We want to export hydrogen to faraway countries across the sea.',a:'ship',why:'Right! Ships carry it over long distances, as a liquid or as ammonia.'},{q:'A school in a mountain village needs a small amount for its science lab once a month.',a:'truck',why:'Right! For a small amount once in a while, we don’t build a whole pipeline; a truck fits better.'}]},
+ s4:{say:'The city needs clean energy! Read the riddle, then tap the right place in the picture to send it hydrogen.',lit:'Places powered',wrong:'Not this one. Read the riddle again and look for the key words.',done:'You powered the whole city with green hydrogen! See how a fuel cell works: hydrogen + oxygen = electricity + water.',fc:'Fuel cell',fcOut:'Electricity + water',
+  name:{bus:'School bus',steel:'Steel plant',farm:'Farm',ship:'Ship',power:'Power station'},
+  clue:{bus:['I take students to school. My fuel cell turns hydrogen into electricity, and only water vapour comes out of me. Who am I?','Right! A hydrogen bus is quiet and clean; its exhaust is just water.'],steel:['I make steel for buildings and bridges. I used to burn coal, but now I can use hydrogen and make much less smoke. Who am I?','Right! "Green steel" is made with hydrogen instead of coal.'],farm:['My plants need fertiliser to grow. Fertiliser is made from ammonia, and ammonia is made from hydrogen and nitrogen. Who am I?','Right! Green hydrogen helps make fertiliser for farms.'],ship:['I cross wide oceans and want clean fuel like green ammonia made from hydrogen. Who am I?','Right! Ships can run on hydrogen-based fuel instead of oil.'],power:['At night the sun is gone, but people still need electricity. I turn hydrogen stored during the day into power at night. Who am I?','Right! Hydrogen stores the sun’s energy so we can use it at night.']}},
+ facts:[['Electrolysis splits a water molecule, H₂O, into hydrogen (H₂) and oxygen (O₂).','Hydrogen is called "green" when the electricity comes from the sun or wind, so there is no smoke.','Oman has strong sunshine all year and strong winds in Dhofar and Duqm, which makes it a great place to make green hydrogen.','It takes about 9 litres of water to make 1 kilogram of hydrogen. In Oman, seawater can be desalinated for this.','Hydrogen is the lightest element in the universe, and also the most common one.','Oman aims to produce about one million tonnes of green hydrogen every year by 2030.'],['A hydrogen car tank keeps the gas at 700 bar, about 700 times the pressure of the air around us.','Hydrogen turns into a liquid at −253 °C, one of the coldest things on Earth!','Hydrogen can be joined with nitrogen to make ammonia, which is easier to store and ship.','Tanks are made of super-strong fibres and have a safety valve that releases gas if the pressure gets too high.','Huge amounts of hydrogen can be stored in deep salt caverns underground.'],['Pipelines move hydrogen like a motorway for gas: large amounts, non-stop.','Trucks carry hydrogen in pressurised cylinders to filling stations.','Ships carry hydrogen across the seas, as a liquid or as ammonia.','Oman’s ports at Duqm and Salalah are close to global shipping routes, which makes exporting easier.'],['A fuel cell combines hydrogen with oxygen from the air and makes only electricity and water.','Hydrogen is used to make ammonia, and ammonia makes the fertilisers that help feed billions of people.','Solar electricity can be stored as hydrogen and used later at night.','Using hydrogen instead of coal in steel plants cuts pollution a lot.']],
+ sh:{t:'Share the game',p:'Scan the code with a phone camera, or copy the link and send it to friends and teachers.',copy:'Copy link',copied:'Link copied!',copyFail:'Select the link and copy it by hand.',wa:'WhatsApp',native:'Share from phone',qr:'Save QR code',close:'Close',msg:'Play "Green Hydrogen Adventure" and learn about clean energy: '},
+ c:{head:'Your certificate is ready!',name:'Type your name as you want it on the certificate',ph:"Hero's name",png:'Save image',pdf:'Save PDF to print',print:'Print',again:'Play again',close:'Close',saved:'Saved.',fail:"Couldn't save here. Open the game in a browser and try again.",making:'Preparing the file...',
+  title:'Certificate of Completion',sub:'Young Green Hydrogen Engineer',to:'This certificate is proudly presented to',b1:l=>'for successfully completing the Green Hydrogen Adventure at the "'+l+'" level',b2:'and learning how green hydrogen is produced, stored, transported and used',score:s=>s+' of 12 stars',date:'Date',sign:'Hydro',signL:'Journey guide',id:'Certificate no.',game:'Green Hydrogen Adventure'}}
+};
+let S={cur:0,diff:1,lang:'ar',stars:[[0,0,0,0],[0,0,0,0],[0,0,0,0]],name:''};
+const T=()=>TX[S.lang];
 let miss=0,timers=[],raf=0,factIx=0,facts=[];
+
+/* ---------- difficulty ---------- */
+const DIFF=[
+ {goal:8,cost:20,cloud:0,zoneP:[610,770],zoneC:[-270,-236],speed:.17,rows:3,cols:4,quiz:2,use:['bus','farm','ship']},
+ {goal:12,cost:25,cloud:9000,zoneP:[660,740],zoneC:[-262,-244],speed:.24,rows:4,cols:5,quiz:3,use:['bus','steel','farm','ship']},
+ {goal:16,cost:30,cloud:6000,zoneP:[680,720],zoneC:[-258,-248],speed:.3,rows:5,cols:6,quiz:4,use:['bus','steel','farm','ship','power']}
+];
+const D=()=>DIFF[S.diff];
 
 /* ---------- helpers ---------- */
 let ac=null;
@@ -145,30 +214,47 @@ function nextFact(){factIx=(factIx+1)%facts.length;$('fact').textContent=facts[f
 function ctrl(h){$('ctrl').innerHTML=h}
 function cleanup(){timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[];cancelAnimationFrame(raf);raf=0}
 function popEl(el){el.classList.remove('pop');void el.getBoundingClientRect();el.classList.add('pop')}
-function shakeEl(el){el.classList.remove('shake');void el.getBoundingClientRect();el.classList.add('shake')}
+function shakeEl(el){if(!el)return;el.classList.remove('shake');void el.getBoundingClientRect();el.classList.add('shake')}
 function party(){const c=['#ffc93c','#1fa463','#d62828','#5ec8f5','#fff'];for(let i=0;i<34;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'%';d.style.background=c[i%5];d.style.animationDelay=Math.random()*.6+'s';stage.appendChild(d);setTimeout(()=>d.remove(),3200)}}
-function mascot(w,id){return `<svg viewBox="0 0 120 100" width="${w}" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#7fd0ff"/></radialGradient></defs><circle cx="40" cy="58" r="32" fill="url(#${id})" stroke="#1d2a44" stroke-width="4"/><circle cx="78" cy="50" r="36" fill="url(#${id})" stroke="#1d2a44" stroke-width="4"/><circle cx="66" cy="44" r="6" fill="#1d2a44"/><circle cx="88" cy="44" r="6" fill="#1d2a44"/><circle cx="68" cy="42" r="2" fill="#fff"/><circle cx="90" cy="42" r="2" fill="#fff"/><path d="M66 60 Q77 70 89 60" fill="none" stroke="#1d2a44" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="58" r="5" fill="#ff9fb0"/><circle cx="98" cy="57" r="5" fill="#ff9fb0"/><text x="40" y="68" text-anchor="middle" font-size="28" font-weight="800" fill="#1fa463">H</text></svg>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function mascot(w,id){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" width="${w}" height="${Math.round(w*100/120)}" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#7fd0ff"/></radialGradient></defs><circle cx="40" cy="58" r="32" fill="url(#${id})" stroke="#1d2a44" stroke-width="4"/><circle cx="78" cy="50" r="36" fill="url(#${id})" stroke="#1d2a44" stroke-width="4"/><circle cx="66" cy="44" r="6" fill="#1d2a44"/><circle cx="88" cy="44" r="6" fill="#1d2a44"/><circle cx="68" cy="42" r="2" fill="#fff"/><circle cx="90" cy="42" r="2" fill="#fff"/><path d="M66 60 Q77 70 89 60" fill="none" stroke="#1d2a44" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="58" r="5" fill="#ff9fb0"/><circle cx="98" cy="57" r="5" fill="#ff9fb0"/><path d="M30 46 V70 M50 46 V70 M30 58 H50" stroke="#1fa463" stroke-width="6" stroke-linecap="round"/></svg>`}
 $('mascot').innerHTML=mascot(74,'mg1');
+const LVICON=[`<svg viewBox="0 0 64 40"><circle cx="32" cy="22" r="14" fill="#7fd0ff" stroke="#1d2a44" stroke-width="3"/></svg>`,`<svg viewBox="0 0 64 40"><circle cx="22" cy="22" r="13" fill="#7fd0ff" stroke="#1d2a44" stroke-width="3"/><circle cx="42" cy="22" r="13" fill="#7fd0ff" stroke="#1d2a44" stroke-width="3"/></svg>`,`<svg viewBox="0 0 64 40"><circle cx="14" cy="24" r="11" fill="#7fd0ff" stroke="#1d2a44" stroke-width="3"/><circle cx="32" cy="16" r="11" fill="#1fa463" stroke="#1d2a44" stroke-width="3"/><circle cx="50" cy="24" r="11" fill="#7fd0ff" stroke="#1d2a44" stroke-width="3"/></svg>`];
 function starStr(n){return '<b>'+'★'.repeat(n)+'</b>'+'★'.repeat(3-n)}
-function renderNav(){
-  $('nav').innerHTML=NAMES.map((n,i)=>`<button class="st" data-i="${i}" aria-current="${i===S.cur}">${n}<small>${starStr(S.stars[i])}</small></button>`).join('');
-  const t=S.stars.reduce((a,b)=>a+b,0);$('total').textContent='النجوم '+t+' / 12';
+const total=()=>S.stars[S.diff].reduce((a,b)=>a+b,0);
+
+/* ---------- chrome & language ---------- */
+function renderChrome(){
+  const t=T();
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';document.title=t.title;
+  $('ttl').textContent=t.title;
+  $('nav').setAttribute('aria-label',t.title);
+  $('nav').innerHTML=t.st.map((n,i)=>`<button class="st" data-i="${i}" aria-current="${i===S.cur}">${n}<small>${starStr(S.stars[S.diff][i])}</small></button>`).join('');
+  $('total').textContent=t.stars+' '+total()+' / 12';
+  $('lvBtn').textContent=t.level+': '+t.lv[S.diff];
+  $('langBtn').textContent=S.lang==='ar'?'English':'العربية';$('langBtn').lang=S.lang==='ar'?'en':'ar';
+  $('shareTx').textContent=t.share;
+  $('dyk').textContent=t.dyk;
+  $('lvTitle').textContent=t.st[S.cur];$('lvTag').textContent=t.lv[S.diff];
 }
 $('nav').addEventListener('click',e=>{const b=e.target.closest('.st');if(b)go(+b.dataset.i)});
+$('langBtn').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';try{localStorage.setItem('gh2lang',S.lang)}catch(e){}go(S.cur)};
+$('lvBtn').onclick=()=>levelPicker(false);
+$('shareBtn').onclick=shareBox;
 function finish(){
-  const st=Math.max(1,3-miss);S.stars[S.cur]=Math.max(S.stars[S.cur],st);renderNav();party();good();
-  const n=$('next');n.hidden=false;n.textContent=S.cur<3?'المحطة التالية: '+NAMES[S.cur+1]:'احصل على شهادتك';
+  const st=Math.max(1,3-miss);S.stars[S.diff][S.cur]=Math.max(S.stars[S.diff][S.cur],st);renderChrome();party();good();
+  const n=$('next');n.hidden=false;n.textContent=S.cur<3?T().next+T().st[S.cur+1]:T().getCert;
 }
 $('next').onclick=()=>{if(S.cur<3)go(S.cur+1);else cert()};
-function go(i){cleanup();stage.style.background=['#5ec8f5','#e3f4ff','#b8e9c9','#5ec8f5'][i];S.cur=i;miss=0;$('next').hidden=true;$('lvTitle').textContent=NAMES[i];renderNav();LV[i]()}
+function go(i){cleanup();S.cur=i;miss=0;$('next').hidden=true;stage.style.background=['#5ec8f5','#e3f4ff','#b8e9c9','#5ec8f5'][i];renderChrome();setFacts(T().facts[i]);LV[i]()}
 
 /* ---------- Station 1: production ---------- */
 function L1(){
-  let E=0,H=0,cloudy=false;const goal=12;
+  const t=T().s1,d=D();let E=0,H=0,cloudy=false;const goal=d.goal;
   let rays='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;rays+=`<line x1="${660+Math.cos(a)*58}" y1="${92+Math.sin(a)*58}" x2="${660+Math.cos(a)*78}" y2="${92+Math.sin(a)*78}"/>`}
   let blades='';for(const a of [0,120,240])blades+=`<path transform="rotate(${a} 520 160)" d="M520 160 L509 72 Q520 56 531 72 Z" fill="#fff" stroke="#1d2a44" stroke-width="3"/>`;
   let panels='';for(let i=0;i<3;i++){const x=575+i*62;panels+=`<polygon points="${x},372 ${x+52},372 ${x+66},326 ${x+14},326" fill="#2b4f9e" stroke="#1d2a44" stroke-width="3"/><line x1="${x+7}" y1="349" x2="${x+59}" y2="349" stroke="#8fb4ff" stroke-width="2"/><line x1="${x+33}" y1="372" x2="${x+40}" y2="326" stroke="#8fb4ff" stroke-width="2"/><line x1="${x+26}" y1="372" x2="${x+26}" y2="392" stroke="#1d2a44" stroke-width="4"/>`}
-  stage.innerHTML=`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="الشمس والرياح وجهاز التحليل الكهربائي">
+  stage.innerHTML=`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${t.ely}">
   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8f5"/><stop offset="1" stop-color="#d4f2ff"/></linearGradient></defs>
   <rect width="800" height="500" fill="url(#sky)"/>
   <path d="M0 330 L90 255 L170 300 L260 225 L360 300 L450 245 L560 310 L650 262 L800 318 V400 H0Z" fill="#c98b5e" opacity=".45"/>
@@ -179,7 +265,7 @@ function L1(){
   <path class="cab" id="cab1" d="M520 386 Q480 410 432 360"/><path class="cab" id="cab2" d="M605 392 Q520 440 432 385"/>
   <g id="turb" class="tap"><circle cx="520" cy="200" r="110" fill="transparent"/><polygon points="512,388 528,388 523,160 517,160" fill="#fff" stroke="#1d2a44" stroke-width="3"/><g id="blades">${blades}</g><circle cx="520" cy="160" r="11" fill="#d62828" stroke="#1d2a44" stroke-width="3"/></g>
   <g id="solar">${panels}</g>
-  <g id="fac" class="tap"><rect x="132" y="196" width="26" height="90" fill="#6c757d" stroke="#1d2a44" stroke-width="3"/><path d="M36 380 V292 L76 266 V292 L116 266 V292 L170 266 V380Z" fill="#8d99ae" stroke="#1d2a44" stroke-width="4"/><rect x="56" y="320" width="24" height="24" fill="#5c6677"/><rect x="104" y="320" width="24" height="24" fill="#5c6677"/><g class="smoke" fill="#7b818a"><circle cx="145" cy="190" r="14"/><circle cx="145" cy="190" r="12" style="animation-delay:1s"/><circle cx="145" cy="190" r="10" style="animation-delay:2s"/></g><text x="103" y="372" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">مصنع غاز</text></g>
+  <g id="fac" class="tap"><rect x="132" y="196" width="26" height="90" fill="#6c757d" stroke="#1d2a44" stroke-width="3"/><path d="M36 380 V292 L76 266 V292 L116 266 V292 L170 266 V380Z" fill="#8d99ae" stroke="#1d2a44" stroke-width="4"/><rect x="56" y="320" width="24" height="24" fill="#5c6677"/><rect x="104" y="320" width="24" height="24" fill="#5c6677"/><g class="smoke" fill="#7b818a"><circle cx="145" cy="190" r="14"/><circle cx="145" cy="190" r="12" style="animation-delay:1s"/><circle cx="145" cy="190" r="10" style="animation-delay:2s"/></g><text x="103" y="372" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">${t.fac2}</text></g>
   <rect x="250" y="215" width="182" height="186" rx="18" fill="#e9f7ff" stroke="#1d2a44" stroke-width="5"/>
   <rect x="258" y="262" width="166" height="132" rx="10" fill="#5ab8f0"/>
   <path d="M258 270 q20 -9 41 0 t41 0 t41 0 t43 0" fill="none" stroke="#bfe6ff" stroke-width="4"/>
@@ -187,46 +273,41 @@ function L1(){
   <rect x="287" y="232" width="16" height="140" rx="4" fill="#4a5568"/><rect x="379" y="232" width="16" height="140" rx="4" fill="#d62828"/>
   <circle cx="295" cy="214" r="15" fill="#4a5568"/><text x="295" y="223" text-anchor="middle" font-size="26" fill="#fff" font-weight="800">−</text>
   <circle cx="387" cy="214" r="15" fill="#d62828"/><text x="387" y="223" text-anchor="middle" font-size="26" fill="#fff" font-weight="800">+</text>
-  <text x="341" y="385" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">ماء H₂O</text>
-  <text x="341" y="430" text-anchor="middle" font-size="19" font-weight="700" fill="#1d2a44">جهاز التحليل الكهربائي</text>
+  <text x="341" y="385" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">${t.water}</text>
+  <text x="341" y="430" text-anchor="middle" font-size="19" font-weight="700" fill="#1d2a44">${t.ely}</text>
   <g id="bub"></g>
-  <g transform="translate(24,22)"><rect width="214" height="46" rx="12" fill="#fff" stroke="#1d2a44" stroke-width="4"/><rect x="214" y="15" width="9" height="16" rx="2" fill="#1d2a44"/><rect id="ebar" x="6" y="6" width="0" height="34" rx="8" fill="#1fa463"/><text id="etx" x="107" y="31" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2a44">الكهرباء 0%</text></g>
+  <g transform="translate(24,22)"><rect width="214" height="46" rx="12" fill="#fff" stroke="#1d2a44" stroke-width="4"/><rect x="214" y="15" width="9" height="16" rx="2" fill="#1d2a44"/><rect id="ebar" x="6" y="6" width="0" height="34" rx="8" fill="#1fa463"/><text id="etx" x="107" y="31" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2a44"></text></g>
   </svg>`;
-  say('أهلاً! أنا هيدرو. اضغط على الشمس وتوربين الرياح لتوليد كهرباء نظيفة، ثم شغّل جهاز التحليل لتقسيم الماء.');
-  setFacts(['التحليل الكهربائي يقسم جزيء الماء H₂O إلى هيدروجين H₂ وأكسجين O₂.','يُسمّى الهيدروجين «أخضر» عندما تأتي الكهرباء من الشمس أو الرياح، فلا يخرج دخان.','عُمان فيها شمس قوية طوال السنة ورياح قوية في ظفار والدقم، لذلك هي مكان رائع لصنع الهيدروجين الأخضر.','نحتاج حوالي 9 لترات من الماء لصنع كيلوغرام واحد من الهيدروجين. في عُمان يمكن تحلية ماء البحر لذلك.','الهيدروجين أخف عنصر في الكون كله، وهو أيضاً الأكثر انتشاراً فيه.','تطمح عُمان لإنتاج حوالي مليون طن من الهيدروجين الأخضر كل سنة بحلول عام 2030.']);
-  ctrl(`<div class="meter"><span>الهيدروجين المُنتَج</span><b id="hc">0 / ${goal}</b></div><button class="big" id="run" style="width:100%;margin-top:10px" disabled>شغّل التحليل الكهربائي</button>`);
-  const upd=()=>{E=Math.min(100,E);$('ebar').setAttribute('width',E/100*202);$('etx').textContent='الكهرباء '+Math.round(E)+'%';['cab1','cab2'].forEach(c=>$(c).classList.toggle('live',E>=25));$('run').disabled=E<25||H>=goal};
-  $('sun').onclick=()=>{popEl($('sun'));if(cloudy){E+=3;beep(300);say('غيمة تغطي الشمس! الألواح الشمسية تعطي كهرباء أقل. جرّب توربين الرياح.')}else{E+=12;beep(520);say('رائع! الألواح الشمسية تحوّل ضوء الشمس إلى كهرباء.','good')}upd()};
-  $('turb').onclick=()=>{E+=10;beep(440);const b=$('blades');b.style.animationDuration='.35s';timers.push(setTimeout(()=>b.style.animationDuration='',1500));say('ووش! الرياح تدير التوربين فيولّد كهرباء، حتى في الليل.','good');upd()};
-  $('fac').onclick=()=>{miss++;bad();shakeEl($('fac'));say('أوه! هذا المصنع يحرق الغاز ويُخرج ثاني أكسيد الكربون. هيدروجينه «رمادي». نحن نريد الأخضر!','bad')};
+  say(t.say);
+  ctrl(`<div class="meter"><span>${t.made}</span><b id="hc">0 / ${goal}</b></div><button class="big" id="run" style="width:100%;margin-top:10px" disabled>${t.run}</button>`);
+  const upd=()=>{E=Math.min(100,E);$('ebar').setAttribute('width',E/100*202);$('etx').textContent=t.power+' '+Math.round(E)+'%';['cab1','cab2'].forEach(c=>$(c).classList.toggle('live',E>=d.cost));$('run').disabled=E<d.cost||H>=goal};
+  $('sun').onclick=()=>{popEl($('sun'));if(cloudy){E+=3;beep(300);say(t.cloud)}else{E+=12;beep(520);say(t.sun,'good')}upd()};
+  $('turb').onclick=()=>{E+=10;beep(440);const b=$('blades');b.style.animationDuration='.35s';timers.push(setTimeout(()=>b.style.animationDuration='',1500));say(t.turb,'good');upd()};
+  $('fac').onclick=()=>{miss++;bad();shakeEl($('fac'));say(t.fac,'bad')};
   $('run').onclick=()=>{
-    if(E<25)return;E-=25;H+=2;
-    const g=$('bub'),mk=(x,lab,fill,d)=>`<g class="bub" style="animation-delay:${d}s"><circle cx="${x}" cy="340" r="17" fill="${fill}" stroke="#1d2a44" stroke-width="3"/><text x="${x}" y="347" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2a44">${lab}</text></g>`;
+    if(E<d.cost||H>=goal)return;E-=d.cost;H+=2;
+    const g=$('bub'),mk=(x,lab,fill,dl)=>`<g class="bub" style="animation-delay:${dl}s"><circle cx="${x}" cy="340" r="17" fill="${fill}" stroke="#1d2a44" stroke-width="3"/><text x="${x}" y="347" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2a44">${lab}</text></g>`;
     g.insertAdjacentHTML('beforeend',mk(282,'H₂','#fff',0)+mk(310,'H₂','#fff',.35)+mk(372,'O₂','#9fd8ff',.15));
     timers.push(setTimeout(()=>{while(g.childNodes.length>6)g.firstChild.remove()},2600));
     good();$('hc').textContent=H+' / '+goal;nextFact();
-    say(H>=goal?'أحسنت! صنعنا هيدروجيناً أخضر نظيفاً. لكن أين نضعه؟ هيا إلى محطة التخزين!':'فقاعات! الهيدروجين يخرج عند القطب السالب (−) والأكسجين عند القطب الموجب (+).','good');
+    say(H>=goal?t.done:t.bub,'good');
     upd();if(H>=goal)timers.push(setTimeout(finish,900));
   };
-  timers.push(setInterval(()=>{cloudy=true;$('cloud').classList.add('over');timers.push(setTimeout(()=>{cloudy=false;const c=$('cloud');if(c)c.classList.remove('over')},3800))},9000));
+  if(d.cloud)timers.push(setInterval(()=>{cloudy=true;$('cloud').classList.add('over');timers.push(setTimeout(()=>{cloudy=false;const c=$('cloud');if(c)c.classList.remove('over')},3800))},d.cloud));
   upd();
 }
 
 /* ---------- Station 2: storage ---------- */
 function L2(){
-  const R=[
-    {name:'الضغط',unit:' بار',from:0,to:800,zone:[660,740],btn:'اضغط باستمرار لضخ الغاز',intro:'الهيدروجين غاز خفيف جداً ويأخذ مكاناً كبيراً. لنضغطه داخل خزان سيارة! اضغط باستمرار على الزر حتى يصل المؤشر إلى المنطقة الخضراء (700 بار) ثم ارفع إصبعك.',mode:'p'},
-    {name:'التبريد',unit:'°C',from:25,to:-273,zone:[-262,-244],btn:'اضغط باستمرار للتبريد',intro:'طريقة أخرى: نبرّده كثيراً حتى يصبح سائلاً! اضغط باستمرار حتى تصل الحرارة إلى حوالي −253 درجة مئوية.',mode:'c'}
-  ];
-  setFacts(['خزان سيارة الهيدروجين يحفظ الغاز بضغط 700 بار، أي حوالي 700 مرة ضغط الهواء من حولنا.','يصبح الهيدروجين سائلاً عند −253 درجة مئوية، وهذا من أبرد الأشياء على الأرض!','يمكن ربط الهيدروجين مع النيتروجين لصنع الأمونيا، وهي أسهل في التخزين والنقل.','الخزانات مصنوعة من ألياف قوية جداً ولها صمّام أمان يُخرج الغاز إذا زاد الضغط.','يمكن تخزين كميات ضخمة من الهيدروجين في كهوف ملحية عميقة تحت الأرض.']);
+  const t=T().s2,d=D();
+  const R=[{unit:t.bar,from:0,to:800,zone:d.zoneP,btn:t.btnP,intro:t.introP,mode:'p'},{unit:'°C',from:25,to:-273,zone:d.zoneC,btn:t.btnC,intro:t.introC,mode:'c'}];
   let r=0,v=0,holding=false,last=0,done=false;
   const P=[];for(let i=0;i<36;i++)P.push({x:505+Math.random()*180,y:150+Math.random()*225,f:1+Math.random()*2,p:Math.random()*6});
-  const pt=(v)=>{const th=Math.PI*(1-v);return [230+150*Math.cos(th),300-150*Math.sin(th)]};
   const arc=(a,b,rad)=>{const t0=Math.PI*(1-a),t1=Math.PI*(1-b);return `M${230+rad*Math.cos(t0)} ${300-rad*Math.sin(t0)} A${rad} ${rad} 0 0 1 ${230+rad*Math.cos(t1)} ${300-rad*Math.sin(t1)}`};
   function draw(){
     const c=R[r];let za=(c.zone[0]-c.from)/(c.to-c.from),zb=(c.zone[1]-c.from)/(c.to-c.from);if(za>zb)[za,zb]=[zb,za];c.za=za;c.zb=zb;
     let ticks='';for(let i=0;i<=4;i++){const vv=i/4,th=Math.PI*(1-vv);ticks+=`<text x="${230+178*Math.cos(th)}" y="${306-172*Math.sin(th)}" text-anchor="middle" font-size="17" font-weight="700" fill="#1d2a44">${Math.round(c.from+(c.to-c.from)*vv)}</text>`}
-    stage.innerHTML=`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="مقياس وخزان الهيدروجين">
+    stage.innerHTML=`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${c.mode==='p'?t.gP:t.gC}">
     <rect width="800" height="500" fill="#e3f4ff"/><rect y="425" width="800" height="75" fill="#c4dcec"/>
     <path d="M80 300 A150 150 0 0 1 380 300 Z" fill="#fff" stroke="#1d2a44" stroke-width="6"/>
     <path d="${arc(0,1,126)}" fill="none" stroke="#dfe7ef" stroke-width="24"/>
@@ -235,7 +316,7 @@ function L2(){
     ${ticks}
     <g id="needle"><line x1="230" y1="300" x2="118" y2="300" stroke="#d62828" stroke-width="8" stroke-linecap="round"/><circle cx="230" cy="300" r="15" fill="#1d2a44"/></g>
     <rect x="140" y="318" width="180" height="54" rx="14" fill="#1d2a44"/><text id="rd" x="230" y="356" text-anchor="middle" font-size="30" font-weight="800" fill="#ffc93c"></text>
-    <text x="230" y="406" text-anchor="middle" font-size="22" font-weight="800" fill="#1d2a44">${c.mode==='p'?'مقياس الضغط':'مقياس الحرارة'}</text>
+    <text x="230" y="406" text-anchor="middle" font-size="22" font-weight="800" fill="#1d2a44">${c.mode==='p'?t.gP:t.gC}</text>
     <path d="M320 345 Q420 345 480 260" fill="none" stroke="#1d2a44" stroke-width="10"/>
     <defs><clipPath id="tc"><rect x="484" y="124" width="222" height="272" rx="66"/></clipPath></defs>
     <rect x="575" y="94" width="40" height="30" rx="5" fill="#9aa5b8" stroke="#1d2a44" stroke-width="4"/>
@@ -243,35 +324,35 @@ function L2(){
     <g clip-path="url(#tc)"><rect id="liq" x="480" y="400" width="230" height="0" fill="#8fd6ff"/><g id="pt">${P.map(()=>'<circle r="9" fill="#fff" stroke="#1d2a44" stroke-width="3"/>').join('')}</g><rect id="frost" x="480" y="120" width="230" height="280" fill="#dff6ff" opacity="0"/></g>
     <rect x="480" y="120" width="230" height="280" rx="70" fill="none" stroke="#1d2a44" stroke-width="6"/>
     <rect x="555" y="236" width="80" height="48" rx="12" fill="#1fa463" opacity=".9"/><text x="595" y="270" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">H₂</text>
-    <text x="595" y="455" text-anchor="middle" font-size="21" font-weight="800" fill="#1d2a44">خزان الهيدروجين · الجولة ${r+1} من 2</text>
+    <text x="595" y="455" text-anchor="middle" font-size="21" font-weight="800" fill="#1d2a44">${t.tank(r+1)}</text>
     </svg>`;
     say(c.intro);
     ctrl(`<button class="big" id="hold" style="width:100%">${c.btn}</button>`);
     const h=$('hold');
     const start=e=>{if(done)return;e.preventDefault();holding=true;last=performance.now();h.classList.add('hold')};
     const stop=()=>{if(!holding)return;holding=false;h.classList.remove('hold');check()};
-    h.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(t=>h.addEventListener(t,stop));
+    h.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(x=>h.addEventListener(x,stop));
     h.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});h.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
     h.addEventListener('contextmenu',e=>e.preventDefault());
   }
   function check(){
     const c=R[r];
-    if(v>c.zb){miss++;bad();v=0;shakeEl($('stage').firstElementChild);say(c.mode==='p'?'أكثر من اللازم! فتح صمّام الأمان وأخرج الغاز. جرّب مرة أخرى وارفع إصبعك عند المنطقة الخضراء.':'بردٌ زائد عن الحاجة يهدر الطاقة! لنبدأ من جديد ونتوقف عند المنطقة الخضراء.','bad')}
-    else if(v>=c.za){good();nextFact();
-      if(r===0){say('ممتاز! الخزان ممتلئ بضغط 700 بار. الآن جولة التبريد...','good');done=true;timers.push(setTimeout(()=>{r=1;v=0;done=false;draw()},1800))}
-      else{done=true;say('رائع! أصبح الهيدروجين سائلاً بارداً جداً. تعلّمت طريقتين للتخزين: الضغط والتبريد. هيا إلى النقل!','good');finish()}}
-    else say('جيد، استمر! اضغط مرة أخرى حتى تصل إلى المنطقة الخضراء.');
+    if(v>c.zb){miss++;bad();v=0;shakeEl(stage.firstElementChild);say(c.mode==='p'?t.overP:t.overC,'bad')}
+    else if(v>=c.za){good();nextFact();done=true;
+      if(r===0){say(t.okP,'good');timers.push(setTimeout(()=>{r=1;v=0;done=false;draw()},1800))}
+      else{say(t.done,'good');finish()}}
+    else say(t.more);
   }
-  function loop(t){
+  function loop(ts){
     const c=R[r];
-    if(holding){v+=(t-last)/1000*.24;if(v>=1){v=1;holding=false;$('hold')&&$('hold').classList.remove('hold');check()}}
-    last=t;
+    if(holding){v+=(ts-last)/1000*d.speed;if(v>=1){v=1;holding=false;const h=$('hold');if(h)h.classList.remove('hold');check()}}
+    last=ts;
     const n=$('needle');if(n){
       n.setAttribute('transform',`rotate(${v*180} 230 300)`);
       $('rd').textContent=Math.round(c.from+(c.to-c.from)*v)+c.unit;
       const cs=$('pt').children,liquid=c.mode==='c'?Math.max(0,Math.min(1,(v-.8)/.14)):0;
       const sp=c.mode==='c'?(1-v)*1.2+.08:1.4,amp=c.mode==='c'?16*(1-v)+1.5:14;
-      for(let i=0;i<cs.length;i++){const p=P[i];const vis=c.mode==='p'?i<6+v*30:true;const x=p.x+Math.sin(t/300*p.f*sp+p.p)*amp;let y=p.y+Math.cos(t/260*p.f*sp+p.p)*amp;y=y*(1-liquid)+(330+(i%6)*10)*liquid;cs[i].setAttribute('cx',x);cs[i].setAttribute('cy',y);cs[i].style.display=vis?'':'none'}
+      for(let i=0;i<cs.length;i++){const p=P[i];const vis=c.mode==='p'?i<6+v*30:true;const x=p.x+Math.sin(ts/300*p.f*sp+p.p)*amp;let y=p.y+Math.cos(ts/260*p.f*sp+p.p)*amp;y=y*(1-liquid)+(330+(i%6)*10)*liquid;cs[i].setAttribute('cx',x);cs[i].setAttribute('cy',y);cs[i].style.display=vis?'':'none'}
       $('liq').setAttribute('y',400-liquid*90);$('liq').setAttribute('height',liquid*90);
       $('frost').setAttribute('opacity',c.mode==='c'?v*.45:0);
     }
@@ -282,112 +363,199 @@ function L2(){
 
 /* ---------- Station 3: transport ---------- */
 function L3(){
+  const t=T().s3,d=D(),RW=d.rows,CL=d.cols;
   const N=1,E=2,So=4,W=8,DIR=[[N,-1,0,So],[E,0,1,W],[So,1,0,N],[W,0,-1,E]];
-  const rot=(m,r)=>{for(let i=0;i<r;i++)m=((m<<1)|(m>>3))&15;return m};
-  const PATH={'1,4':10,'1,3':6,'2,3':9,'2,2':10,'2,1':3,'1,1':12,'1,0':6,'2,0':9};
-  const T=[];
-  for(let r=0;r<4;r++)for(let c=0;c<5;c++){
+  const rot=(m,k)=>{for(let i=0;i<k;i++)m=((m<<1)|(m>>3))&15;return m};
+  /* random monotone path from the plant (east edge) to the city (west edge) */
+  const PATH={};const sr=Math.floor(Math.random()*RW);let row=sr;
+  for(let c=CL-1;c>=0;c--){
+    let tr=Math.random()<.35?row:Math.floor(Math.random()*RW);
+    if(row===tr){PATH[row+','+c]=E|W}
+    else{const dn=tr>row;PATH[row+','+c]=E|(dn?So:N);for(let y=Math.min(row,tr)+1;y<Math.max(row,tr);y++)PATH[y+','+c]=N|So;PATH[tr+','+c]=(dn?N:So)|W}
+    row=tr;
+  }
+  const dr=row;
+  const Tl=[];
+  for(let r=0;r<RW;r++)for(let c=0;c<CL;c++){
     const want=PATH[r+','+c];let base,ro;
     if(want){base=(want===5||want===10)?5:3;let r0=0;while(rot(base,r0)!==want)r0++;ro=base===5?(r0+1)%4:(r0+1+Math.floor(Math.random()*3))%4}
     else{base=[5,3,3,7][Math.floor(Math.random()*4)];ro=Math.floor(Math.random()*4)}
-    T.push({r,c,base,ro,deg:ro*90});
+    Tl.push({r,c,base,ro,deg:ro*90});
   }
   const arm={[N]:'M50 50 V0',[E]:'M50 50 H100',[So]:'M50 50 V100',[W]:'M50 50 H0'};
-  const tileSvg=b=>{const d=[N,E,So,W].filter(x=>b&x).map(x=>arm[x]).join(' ');return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" stroke="#7a8699" stroke-width="34" fill="none"/><path class="in" d="${d}" stroke-width="16" fill="none"/><circle cx="50" cy="50" r="17" fill="#7a8699"/></svg>`};
+  const tileSvg=(b,deg)=>{const p=[N,E,So,W].filter(x=>b&x).map(x=>arm[x]).join(' ');return `<svg viewBox="0 0 100 100" aria-hidden="true" style="transform:rotate(${deg}deg)"><path d="${p}" stroke="#7a8699" stroke-width="34" fill="none"/><path class="in" d="${p}" stroke-width="16" fill="none"/><circle cx="50" cy="50" r="17" fill="#7a8699"/></svg>`};
   const plant=`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="0" y="42" width="30" height="16" fill="#7a8699"/><rect x="22" y="18" width="70" height="66" rx="12" fill="#1fa463" stroke="#1d2a44" stroke-width="5"/><text x="57" y="62" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">H₂</text><circle cx="80" cy="10" r="9" fill="#ffc93c"/></svg>`;
   const city=`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="70" y="42" width="30" height="16" fill="#7a8699"/><rect x="6" y="34" width="26" height="62" fill="#5ec8f5" stroke="#1d2a44" stroke-width="4"/><rect x="34" y="14" width="30" height="82" fill="#ffc93c" stroke="#1d2a44" stroke-width="4"/><rect x="64" y="56" width="22" height="40" fill="#d62828" stroke="#1d2a44" stroke-width="4"/><g fill="#1d2a44"><rect x="42" y="24" width="6" height="8"/><rect x="52" y="24" width="6" height="8"/><rect x="42" y="40" width="6" height="8"/><rect x="52" y="40" width="6" height="8"/><rect x="13" y="44" width="6" height="8"/><rect x="13" y="60" width="6" height="8"/></g></svg>`;
   let cells='';
-  for(let r=0;r<4;r++){
-    cells+=r===2?`<div class="end" style="grid-row:${r+1};grid-column:1">${city}</div>`:`<div style="grid-row:${r+1};grid-column:1"></div>`;
-    for(let c=0;c<5;c++){const i=r*5+c;cells+=`<button class="tile" data-i="${i}" style="grid-row:${r+1};grid-column:${c+2}" aria-label="أنبوب، اضغط للتدوير">${tileSvg(T[i].base).replace('<svg','<svg style="transform:rotate('+T[i].deg+'deg)"')}</button>`}
-    cells+=r===1?`<div class="end" style="grid-row:${r+1};grid-column:7">${plant}</div>`:`<div style="grid-row:${r+1};grid-column:7"></div>`;
+  for(let r=0;r<RW;r++){
+    cells+=r===dr?`<div class="end" style="grid-row:${r+1};grid-column:1">${city}</div>`:'';
+    for(let c=0;c<CL;c++){const i=r*CL+c;cells+=`<button class="tile" data-i="${i}" style="grid-row:${r+1};grid-column:${c+2}" aria-label="${t.tile}">${tileSvg(Tl[i].base,Tl[i].deg)}</button>`}
+    cells+=r===sr?`<div class="end" style="grid-row:${r+1};grid-column:${CL+2}">${plant}</div>`:'';
   }
-  stage.innerHTML=`<div class="pipes" id="pipes">${cells}</div>`;
-  say('خط الأنابيب مكسور! اضغط على قطع الأنابيب لتدويرها، وصِل المصنع الأخضر (يمين) بالمدينة (يسار).');
-  setFacts(['الأنابيب تنقل الهيدروجين مثل طريق سريع للغاز، بكميات كبيرة وبدون توقف.','الشاحنات تحمل الهيدروجين في أسطوانات مضغوطة إلى محطات التعبئة.','السفن تنقل الهيدروجين بعيداً عبر البحار، سائلاً أو على شكل أمونيا.','ميناء الدقم وميناء صلالة في عُمان قريبان من طرق السفن العالمية، وهذا يسهّل التصدير.']);
-  ctrl(`<div class="meter"><span>حالة الخط</span><b id="ps">غير متصل</b></div>`);
+  stage.innerHTML=`<div class="pipes" id="pipes" style="--t:min(84px,${(92/(CL+2)).toFixed(2)}cqw,${(56/RW).toFixed(2)}cqw);grid-template-columns:repeat(${CL+2},var(--t));grid-template-rows:repeat(${RW},var(--t))">${cells}</div>`;
+  say(t.say);
+  ctrl(`<div class="meter"><span>${t.line}</span><b id="ps">${t.off}</b></div>`);
   let solved=false;
   const check=()=>{
-    const mk=t=>rot(t.base,t.ro),at=(r,c)=>T[r*5+c];const seen=new Set();let ok=false;
-    if(mk(at(1,4))&E){const q=[[1,4]];seen.add('1,4');
-      while(q.length){const [r,c]=q.shift();const m=mk(at(r,c));if(r===2&&c===0&&(m&W))ok=true;
-        for(const [b,dr,dc,op] of DIR){if(!(m&b))continue;const nr=r+dr,nc=c+dc;if(nr<0||nr>3||nc<0||nc>4)continue;if(!(mk(at(nr,nc))&op))continue;const k=nr+','+nc;if(!seen.has(k)){seen.add(k);q.push([nr,nc])}}}}
-    document.querySelectorAll('.tile').forEach(b=>{const t=T[+b.dataset.i];b.classList.toggle('on',seen.has(t.r+','+t.c))});
-    if(ok&&!solved){solved=true;good();$('ps').textContent='متصل!';say('وصل الهيدروجين إلى المدينة عبر الأنبوب! والآن: ما أفضل وسيلة نقل في كل حالة؟','good');nextFact();timers.push(setTimeout(quiz,1200))}
+    const mk=x=>rot(x.base,x.ro),at=(r,c)=>Tl[r*CL+c];const seen=new Set();let ok=false;
+    if(mk(at(sr,CL-1))&E){const q=[[sr,CL-1]];seen.add(sr+','+(CL-1));
+      while(q.length){const [r,c]=q.shift();const m=mk(at(r,c));if(r===dr&&c===0&&(m&W))ok=true;
+        for(const [b,ddr,ddc,op] of DIR){if(!(m&b))continue;const nr=r+ddr,nc=c+ddc;if(nr<0||nr>=RW||nc<0||nc>=CL)continue;if(!(mk(at(nr,nc))&op))continue;const k=nr+','+nc;if(!seen.has(k)){seen.add(k);q.push([nr,nc])}}}}
+    document.querySelectorAll('.tile').forEach(b=>{const x=Tl[+b.dataset.i];b.classList.toggle('on',seen.has(x.r+','+x.c))});
+    if(ok&&!solved){solved=true;good();$('ps').textContent=t.on;say(t.ok,'good');nextFact();timers.push(setTimeout(quiz,1200))}
   };
-  $('pipes').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||solved)return;const t=T[+b.dataset.i];t.ro=(t.ro+1)%4;t.deg+=90;b.firstElementChild.style.transform='rotate('+t.deg+'deg)';beep(500,.06);check()});
+  $('pipes').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b||solved)return;const x=Tl[+b.dataset.i];x.ro=(x.ro+1)%4;x.deg+=90;b.firstElementChild.style.transform='rotate('+x.deg+'deg)';beep(500,.06);check()});
   check();
   const ICON={pipe:'<svg viewBox="0 0 60 36"><rect x="2" y="12" width="56" height="12" rx="3" fill="#7a8699"/><rect x="18" y="8" width="6" height="20" fill="#1d2a44"/><rect x="38" y="8" width="6" height="20" fill="#1d2a44"/></svg>',truck:'<svg viewBox="0 0 60 36"><rect x="2" y="6" width="36" height="20" rx="6" fill="#1fa463"/><rect x="38" y="12" width="18" height="14" rx="3" fill="#d62828"/><circle cx="14" cy="29" r="5" fill="#1d2a44"/><circle cx="46" cy="29" r="5" fill="#1d2a44"/></svg>',ship:'<svg viewBox="0 0 60 36"><path d="M2 20 H58 L50 32 H10Z" fill="#1d2a44"/><rect x="14" y="10" width="12" height="10" fill="#1fa463"/><rect x="28" y="10" width="12" height="10" fill="#ffc93c"/><rect x="42" y="4" width="8" height="16" fill="#fff" stroke="#1d2a44" stroke-width="2"/></svg>'};
-  const LAB={pipe:'أنبوب',truck:'شاحنة',ship:'سفينة'};
-  const Q=[{q:'مصنع قريب في نفس المنطقة الصناعية بالدقم يحتاج الهيدروجين كل يوم. ما الأفضل؟',a:'pipe',why:'صحيح! الأنبوب ينقل كميات كبيرة باستمرار للمسافات القريبة.'},{q:'محطة تعبئة سيارات في مدينة لا تصلها الأنابيب. كيف نوصله؟',a:'truck',why:'صحيح! الشاحنة تحمل أسطوانات مضغوطة إلى أي مكان فيه طريق.'},{q:'نريد تصدير الهيدروجين إلى بلاد بعيدة عبر البحر.',a:'ship',why:'صحيح! السفينة تنقله لمسافات طويلة، سائلاً أو على شكل أمونيا.'}];
-  let qi=0;
+  const Q=t.Q.slice(0,d.quiz);let qi=0;
   function quiz(){
-    if(qi>=Q.length){say('أحسنت! أنت خبير نقل الهيدروجين. هيا نرى أين نستخدمه!','good');finish();return}
+    if(qi>=Q.length){say(t.done,'good');finish();return}
     const x=Q[qi];
-    ctrl(`<p class="q">سؤال ${qi+1} من 3: ${x.q}</p><div class="opts">${['pipe','truck','ship'].map(k=>`<button class="opt" data-k="${k}">${ICON[k]}${LAB[k]}</button>`).join('')}</div>`);
+    ctrl(`<p class="q">${t.qn(qi+1,Q.length)}${x.q}</p><div class="opts">${['pipe','truck','ship'].map(k=>`<button class="opt" data-k="${k}">${ICON[k]}${t.lab[k]}</button>`).join('')}</div>`);
     $('ctrl').querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;
       if(b.dataset.k===x.a){b.classList.add('ok');good();say(x.why,'good');nextFact();$('ctrl').querySelectorAll('.opt').forEach(o=>o.disabled=true);qi++;timers.push(setTimeout(quiz,1700))}
-      else{b.classList.add('no');b.disabled=true;miss++;bad();say('فكّر مرة أخرى: كم المسافة؟ وهل يوجد بحر أو طريق؟','bad')}};
+      else{b.classList.add('no');b.disabled=true;miss++;bad();say(t.wrong,'bad')}};
   }
 }
 
 /* ---------- Station 4: use ---------- */
 function L4(){
+  const t=T().s4,d=D(),nm=t.name;
   let wheat='';for(let i=0;i<8;i++){const x=440+i*20;wheat+=`<path d="M${x} 408 Q${x+4} 380 ${x} 362" stroke="#2f8a3a" stroke-width="4" fill="none"/><ellipse cx="${x+1}" cy="360" rx="5" ry="10" fill="#f2c14e"/>`}
-  stage.innerHTML=`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="مدينة تحتاج إلى الهيدروجين">
+  const HS={
+   power:`<path class="ln" id="ln-power" d="M360 100 Q200 120 130 215"/><g class="hs" data-k="power"><rect x="70" y="222" width="130" height="92" rx="8" fill="#8fd6ff" stroke="#1d2a44" stroke-width="4"/><rect x="84" y="196" width="22" height="30" fill="#6c757d" stroke="#1d2a44" stroke-width="3"/><path d="M142 236 L124 270 H140 L130 300 L162 260 H146 L156 236Z" fill="#ffc93c" stroke="#1d2a44" stroke-width="3"/><text x="135" y="330" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2a44">${nm.power}</text></g>`,
+   steel:`<path class="ln" id="ln-steel" d="M395 120 Q350 170 335 225"/><g class="hs" data-k="steel"><rect x="372" y="170" width="24" height="64" fill="#6c757d" stroke="#1d2a44" stroke-width="3"/><path d="M258 400 V250 L300 225 V250 L342 225 V250 L410 228 V400Z" fill="#a3b1c6" stroke="#1d2a44" stroke-width="4"/><rect x="296" y="318" width="76" height="54" rx="8" fill="#ff7b00" stroke="#1d2a44" stroke-width="4"/><path d="M306 360 Q334 330 362 360" fill="#ffd23f"/><text x="334" y="300" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2a44">${nm.steel}</text></g>`,
+   farm:`<path class="ln" id="ln-farm" d="M420 120 Q500 200 500 285"/><g class="hs" data-k="farm"><rect x="430" y="350" width="170" height="58" fill="#7cc576"/>${wheat}<rect x="520" y="282" width="70" height="68" fill="#d62828" stroke="#1d2a44" stroke-width="4"/><path d="M512 286 L555 252 L598 286Z" fill="#9e1b1b" stroke="#1d2a44" stroke-width="4"/><rect x="545" y="318" width="20" height="32" fill="#fff"/><text x="470" y="340" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2a44">${nm.farm}</text></g>`,
+   bus:`<path class="ln" id="ln-bus" d="M380 110 Q260 170 145 330"/><g class="hs" data-k="bus"><rect x="40" y="330" width="190" height="76" rx="16" fill="#ffc93c" stroke="#1d2a44" stroke-width="4"/><g fill="#bfe6ff" stroke="#1d2a44" stroke-width="3"><rect x="56" y="342" width="34" height="26" rx="4"/><rect x="98" y="342" width="34" height="26" rx="4"/><rect x="140" y="342" width="34" height="26" rx="4"/><rect x="182" y="342" width="34" height="26" rx="4"/></g><text x="135" y="396" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2a44">${nm.bus}</text><circle cx="80" cy="408" r="15" fill="#1d2a44"/><circle cx="190" cy="408" r="15" fill="#1d2a44"/></g>`,
+   ship:`<path class="ln" id="ln-ship" d="M440 110 Q660 140 705 335"/><g class="hs" data-k="ship"><path d="M628 384 H788 L766 424 H650Z" fill="#1d2a44"/><rect x="644" y="356" width="34" height="28" fill="#1fa463"/><rect x="680" y="356" width="34" height="28" fill="#ffc93c"/><rect x="730" y="332" width="40" height="52" fill="#fff" stroke="#1d2a44" stroke-width="4"/><text x="708" y="470" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${nm.ship}</text></g>`
+  };
+  stage.innerHTML=`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${T().st[3]}">
   <defs><linearGradient id="sk4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8f5"/><stop offset="1" stop-color="#d4f2ff"/></linearGradient></defs>
   <rect width="800" height="500" fill="url(#sk4)"/>
   <path d="M0 300 L120 250 L240 290 L330 240 L460 285 L560 250 L640 290 V330 H0Z" fill="#c98b5e" opacity=".4"/>
   <rect y="330" width="800" height="170" fill="#f2cf86"/>
   <path d="M610 360 Q700 350 800 356 V500 H600Z" fill="#2e8fd8"/><path d="M630 440 q20 -8 40 0 t40 0 t40 0 t40 0" stroke="#9fd8ff" stroke-width="4" fill="none"/>
   <rect y="408" width="600" height="34" fill="#4a5568"/><path d="M10 425 H600" stroke="#fff" stroke-width="4" stroke-dasharray="22 18"/>
-  <path class="ln" id="ln-bus" d="M380 110 Q200 150 145 330"/><path class="ln" id="ln-steel" d="M395 120 Q350 170 335 225"/><path class="ln" id="ln-farm" d="M420 120 Q500 200 500 285"/><path class="ln" id="ln-ship" d="M440 110 Q660 140 705 335"/>
+  ${['power','steel','farm','bus','ship'].filter(k=>d.use.includes(k)).map(k=>HS[k]).join('')}
   <g><rect x="335" y="50" width="130" height="66" rx="33" fill="#1fa463" stroke="#1d2a44" stroke-width="5"/><text x="400" y="95" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">H₂</text></g>
-  <g class="hs" data-k="steel"><rect x="372" y="170" width="24" height="64" fill="#6c757d" stroke="#1d2a44" stroke-width="3"/><path d="M258 400 V250 L300 225 V250 L342 225 V250 L410 228 V400Z" fill="#a3b1c6" stroke="#1d2a44" stroke-width="4"/><rect x="296" y="318" width="76" height="54" rx="8" fill="#ff7b00" stroke="#1d2a44" stroke-width="4"/><path d="M306 360 Q334 330 362 360" fill="#ffd23f"/><text x="334" y="300" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2a44">مصنع الحديد</text></g>
-  <g class="hs" data-k="farm"><rect x="430" y="350" width="170" height="58" fill="#7cc576"/>${wheat}<rect x="520" y="282" width="70" height="68" fill="#d62828" stroke="#1d2a44" stroke-width="4"/><path d="M512 286 L555 252 L598 286Z" fill="#9e1b1b" stroke="#1d2a44" stroke-width="4"/><rect x="545" y="318" width="20" height="32" fill="#fff"/><text x="470" y="340" text-anchor="middle" font-size="19" font-weight="800" fill="#1d2a44">مزرعة</text></g>
-  <g class="hs" data-k="bus"><rect x="40" y="330" width="190" height="76" rx="16" fill="#ffc93c" stroke="#1d2a44" stroke-width="4"/><g fill="#bfe6ff" stroke="#1d2a44" stroke-width="3"><rect x="56" y="342" width="34" height="26" rx="4"/><rect x="98" y="342" width="34" height="26" rx="4"/><rect x="140" y="342" width="34" height="26" rx="4"/><rect x="182" y="342" width="34" height="26" rx="4"/></g><text x="135" y="396" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2a44">حافلة مدرسية</text><circle cx="80" cy="408" r="15" fill="#1d2a44"/><circle cx="190" cy="408" r="15" fill="#1d2a44"/></g>
-  <g class="hs" data-k="ship"><path d="M628 384 H788 L766 424 H650Z" fill="#1d2a44"/><rect x="644" y="356" width="34" height="28" fill="#1fa463"/><rect x="680" y="356" width="34" height="28" fill="#ffc93c"/><rect x="730" y="332" width="40" height="52" fill="#fff" stroke="#1d2a44" stroke-width="4"/><text x="708" y="470" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">سفينة</text></g>
   </svg>`;
-  const C=[{k:'bus',t:'أنقل الطلاب إلى المدرسة. داخلي خلية وقود تحوّل الهيدروجين إلى كهرباء، ولا يخرج مني إلا بخار الماء. من أنا؟',ok:'صحيح! حافلة الهيدروجين هادئة ونظيفة، وعادمها ماء فقط.'},{k:'steel',t:'أصنع الحديد للمباني والجسور. كنت أستخدم الفحم، والآن يمكنني استخدام الهيدروجين فأقلل الدخان كثيراً. من أنا؟',ok:'صحيح! «الحديد الأخضر» يُصنع بالهيدروجين بدل الفحم.'},{k:'farm',t:'أحتاج السماد لتنمو نباتاتي. السماد يُصنع من الأمونيا، والأمونيا تُصنع من الهيدروجين والنيتروجين. من أنا؟',ok:'صحيح! الهيدروجين الأخضر يساعد في صنع سماد نظيف للمزارع.'},{k:'ship',t:'أعبر البحار الواسعة، وأريد وقوداً نظيفاً مثل الأمونيا الخضراء المصنوعة من الهيدروجين. من أنا؟',ok:'صحيح! السفن يمكن أن تستخدم وقوداً من الهيدروجين بدل النفط.'}].sort(()=>Math.random()-.5);
-  setFacts(['خلية الوقود تجمع الهيدروجين مع أكسجين الهواء، فتنتج كهرباء وماء فقط.','الهيدروجين يُستخدم في صنع الأمونيا، ومنها تُصنع الأسمدة التي تُطعم مليارات الناس.','يمكن تخزين كهرباء الشمس على شكل هيدروجين، ثم استخدامها في الليل.','استبدال الفحم بالهيدروجين في مصانع الحديد يقلل التلوث بدرجة كبيرة.']);
+  const C=d.use.slice().sort(()=>Math.random()-.5);
   let ci=0;
-  const show=()=>{ctrl(`<div class="meter"><span>أماكن مضاءة</span><b>${ci} / 4</b></div><p class="say" style="margin-top:10px;background:#fff7d6">${C[ci].t}</p>`)};
-  say('المدينة تحتاج طاقة نظيفة! اقرأ اللغز ثم اضغط على المكان الصحيح في الصورة لتوصل له الهيدروجين.');
-  show();
+  const show=()=>{ctrl(`<div class="meter"><span>${t.lit}</span><b>${ci} / ${C.length}</b></div><p class="say clue" style="margin-top:10px">${t.clue[C[ci]][0]}</p>`)};
+  say(t.say);show();
   stage.querySelector('svg').addEventListener('click',e=>{
-    const h=e.target.closest('.hs');if(!h||ci>=4||h.classList.contains('lit'))return;
-    if(h.dataset.k===C[ci].k){h.classList.add('lit');$('ln-'+h.dataset.k).classList.add('lit');good();say(C[ci].ok,'good');nextFact();ci++;
-      if(ci<4)show();else{ctrl(fuelCell());say('أضأت المدينة كلها بالهيدروجين الأخضر! انظر كيف تعمل خلية الوقود: هيدروجين + أكسجين = كهرباء + ماء.','good');finish()}}
-    else{miss++;bad();shakeEl(h);say('ليس هذا. اقرأ اللغز مرة أخرى وابحث عن الكلمات المهمة.','bad')}
+    const h=e.target.closest('.hs');if(!h||ci>=C.length||h.classList.contains('lit'))return;
+    if(h.dataset.k===C[ci]){h.classList.add('lit');$('ln-'+h.dataset.k).classList.add('lit');good();say(t.clue[C[ci]][1],'good');nextFact();ci++;
+      if(ci<C.length)show();else{ctrl(fuelCell(t));say(t.done,'good');finish()}}
+    else{miss++;bad();shakeEl(h);say(t.wrong,'bad')}
   });
 }
-function fuelCell(){return `<svg viewBox="0 0 320 150" style="width:100%;height:auto" role="img" aria-label="خلية الوقود"><rect x="110" y="35" width="100" height="80" rx="14" fill="#1fa463" stroke="#1d2a44" stroke-width="4"/><text x="160" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">خلية وقود</text><circle cx="40" cy="50" r="20" fill="#fff" stroke="#1d2a44" stroke-width="3"/><text x="40" y="57" text-anchor="middle" font-size="15" font-weight="800">H₂</text><circle cx="40" cy="105" r="20" fill="#9fd8ff" stroke="#1d2a44" stroke-width="3"/><text x="40" y="112" text-anchor="middle" font-size="15" font-weight="800">O₂</text><path d="M62 50 H106 M62 105 H106" stroke="#1d2a44" stroke-width="4" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1d2a44"/></marker></defs><path d="M214 55 H250 M214 100 H250" stroke="#1d2a44" stroke-width="4" marker-end="url(#ar)"/><path d="M272 30 L258 58 H272 L262 82 L292 48 H276 L286 30Z" fill="#ffc93c" stroke="#1d2a44" stroke-width="3"/><path d="M275 92 Q262 112 275 124 Q288 112 275 92Z" fill="#5ab8f0" stroke="#1d2a44" stroke-width="3"/><text x="275" y="145" text-anchor="middle" font-size="13" font-weight="700">كهرباء + ماء</text></svg>`}
+function fuelCell(t){return `<svg viewBox="0 0 320 150" style="width:100%;height:auto;direction:ltr" role="img" aria-label="${t.fc}"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#1d2a44"/></marker></defs><rect x="110" y="35" width="100" height="80" rx="14" fill="#1fa463" stroke="#1d2a44" stroke-width="4"/><text x="160" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${t.fc}</text><circle cx="40" cy="50" r="20" fill="#fff" stroke="#1d2a44" stroke-width="3"/><text x="40" y="57" text-anchor="middle" font-size="15" font-weight="800">H₂</text><circle cx="40" cy="105" r="20" fill="#9fd8ff" stroke="#1d2a44" stroke-width="3"/><text x="40" y="112" text-anchor="middle" font-size="15" font-weight="800">O₂</text><path d="M62 50 H106 M62 105 H106" stroke="#1d2a44" stroke-width="4" marker-end="url(#ar)"/><path d="M214 55 H250 M214 100 H250" stroke="#1d2a44" stroke-width="4" marker-end="url(#ar)"/><path d="M272 30 L258 58 H272 L262 82 L292 48 H276 L286 30Z" fill="#ffc93c" stroke="#1d2a44" stroke-width="3"/><path d="M275 92 Q262 112 275 124 Q288 112 275 92Z" fill="#5ab8f0" stroke="#1d2a44" stroke-width="3"/><text x="275" y="145" text-anchor="middle" font-size="13" font-weight="700">${t.fcOut}</text></svg>`}
 
 const LV=[L1,L2,L3,L4];
 
+/* ---------- saving files (artifact viewer or plain browser) ---------- */
+let dl=null;
+try{window.claude?.use?.('downloads')?.then(x=>{dl=x}).catch(()=>{})}catch(e){}
+async function saveFile(name,blob){
+  if(dl){try{await dl.save({filename:name,data:blob});return true}catch(e){return e&&e.code==='declined'?null:false}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}catch(e){return false}
+}
+const scripts={};
+function loadScript(src){return scripts[src]||(scripts[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete scripts[src];no()};document.head.appendChild(s)}))}
+
 /* ---------- overlays ---------- */
-function intro(){
-  const o=$('ov');o.hidden=false;
-  o.innerHTML=`<div class="card">${mascot(150,'mg2')}<h2>رحلة هيدرو</h2><p>أنا هيدرو، جزيء هيدروجين صغير! ساعدني في رحلتي من الشمس والرياح في عُمان حتى المدينة، واجمع النجوم في كل محطة.</p><div class="chips">${NAMES.map(n=>'<span>'+n+'</span>').join('')}</div><button class="big" id="go">ابدأ المغامرة</button></div>`;
-  $('go').onclick=()=>{o.hidden=true;beep(520);go(S.cur)};
+function closeOv(){$('ov').hidden=true;$('ov').innerHTML=''}
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov'&&!$('ov').dataset.lock)closeOv()});
+function levelPicker(first){
+  const t=T(),o=$('ov');o.hidden=false;o.dataset.lock=first?'1':'';
+  let pick=S.diff;
+  o.innerHTML=`<div class="card">${first?mascot(140,'mg2')+`<h2>${t.introT}</h2><p>${t.introP}</p><div class="chips">${t.st.map(n=>'<span>'+n+'</span>').join('')}</div>`:`<h2>${t.change}</h2>`}<p><b>${t.pick}</b></p><div class="levels">${t.lv.map((n,i)=>`<button class="lv" data-i="${i}" aria-pressed="${i===pick}">${LVICON[i]}${n}<small>${t.age[i]}</small></button>`).join('')}</div><button class="big" id="go">${t.go}</button></div>`;
+  o.querySelector('.levels').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;pick=+b.dataset.i;o.querySelectorAll('.lv').forEach(x=>x.setAttribute('aria-pressed',x===b));beep(520,.08)};
+  $('go').onclick=()=>{const ch=pick!==S.diff;S.diff=pick;o.dataset.lock='';closeOv();beep(520);go(first||ch?0:S.cur)};
+}
+function shareBox(){
+  const t=T().sh,o=$('ov');o.hidden=false;o.dataset.lock='';
+  const url=(location.protocol==='https:'&&!window.claude)?location.href.split('#')[0]:ART_URL;
+  const wa='https://wa.me/?text='+encodeURIComponent(t.msg+url);
+  o.innerHTML=`<div class="card"><h2>${t.t}</h2><div class="share"><div id="qr" aria-label="QR"></div><div><p>${t.p}</p><div class="link" id="lnk">${esc(url)}</div><div class="row" style="justify-content:flex-start"><button class="big" id="cp">${t.copy}</button><a class="big alt" href="${esc(wa)}" target="_blank" rel="noopener">${t.wa}</a>${navigator.share&&!window.claude?`<button class="big white" id="ns">${t.native}</button>`:''}</div></div></div><p class="msg" id="smsg"></p><div class="row"><button class="big white" id="sq">${t.qr}</button><button class="big dark" id="sc">${t.close}</button></div></div>`;
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js').then(()=>{const q=$('qr');if(q){q.innerHTML='';new QRCode(q,{text:url,width:220,height:220,colorDark:'#1d2a44',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}}).catch(()=>{const q=$('qr');if(q)q.hidden=true});
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('smsg').textContent=t.copied}catch(e){const r=document.createRange();r.selectNodeContents($('lnk'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('smsg').textContent=t.copyFail}};
+  if($('ns'))$('ns').onclick=()=>{navigator.share({title:T().title,text:t.msg,url}).catch(()=>{})};
+  $('sq').onclick=()=>{const c=$('qr').querySelector('canvas');if(!c)return;c.toBlob(async b=>{const r=await saveFile('green-hydrogen-game-qr.png',b);$('smsg').textContent=r===false?T().c.fail:r?T().c.saved:''})};
+  $('sc').onclick=closeOv;
+}
+
+/* ---------- certificate ---------- */
+let certNo='';
+function star(c,x,y,r,fill){c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;c.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}c.closePath();c.fillStyle=fill;c.fill()}
+function octo(c,x,y,r,fill){c.fillStyle=fill;for(const off of [0,Math.PI/4]){c.beginPath();for(let i=0;i<4;i++){const a=off+i*Math.PI/2;c.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}c.closePath();c.fill()}}
+let mascotImg=null;
+function getMascot(){if(mascotImg)return Promise.resolve(mascotImg);return new Promise(ok=>{const i=new Image();i.onload=()=>{mascotImg=i;ok(i)};i.onerror=()=>ok(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mascot(240,'mgc'))})}
+async function drawCert(cv){
+  const W=1754,H=1240,t=T().c,ar=S.lang==='ar';cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  try{await Promise.all(['800 90px "Baloo Bhaijaan 2"','700 40px "Baloo Bhaijaan 2"','500 30px Tajawal','700 30px Tajawal'].map(f=>document.fonts.load(f,ar?'شهادة':'Cert')))}catch(e){}
+  const img=await getMascot();
+  const DF='"Baloo Bhaijaan 2", Tajawal, sans-serif',TF='Tajawal, "Segoe UI", sans-serif';
+  c.direction=ar?'rtl':'ltr';c.textAlign='center';c.textBaseline='alphabetic';
+  const bgG=c.createRadialGradient(W/2,H/2,100,W/2,H/2,1000);bgG.addColorStop(0,'#ffffff');bgG.addColorStop(1,'#fbf6e4');c.fillStyle=bgG;c.fillRect(0,0,W,H);
+  c.save();c.globalAlpha=.045;c.fillStyle='#0f6e44';c.font='800 640px '+DF;c.fillText('H₂',W/2,H/2+230);c.restore();
+  c.lineWidth=30;c.strokeStyle='#0f6e44';c.strokeRect(36,36,W-72,H-72);
+  c.lineWidth=5;c.strokeStyle='#c9a227';c.strokeRect(72,72,W-144,H-144);
+  c.lineWidth=2;c.strokeRect(86,86,W-172,H-172);
+  for(const [x,y] of [[112,112],[W-112,112],[112,H-112],[W-112,H-112]]){octo(c,x,y,46,'#c9a227');c.beginPath();c.arc(x,y,20,0,7);c.fillStyle='#0f6e44';c.fill();c.beginPath();c.arc(x,y,8,0,7);c.fillStyle='#c9a227';c.fill()}
+  c.font='700 26px '+TF;c.fillStyle='#8a7420';c.fillText(t.game,W/2,140);
+  if(img)c.drawImage(img,W/2-80,158,160,133);
+  c.font='800 104px '+DF;c.fillStyle='#0f6e44';c.fillText(t.title,W/2,395);
+  c.font='700 48px '+DF;c.fillStyle='#a7801a';c.fillText(t.sub,W/2,462);
+  c.strokeStyle='#c9a227';c.lineWidth=3;c.beginPath();c.moveTo(W/2-300,500);c.lineTo(W/2-24,500);c.moveTo(W/2+24,500);c.lineTo(W/2+300,500);c.stroke();octo(c,W/2,500,14,'#c9a227');
+  c.font='500 36px '+TF;c.fillStyle='#3b4660';c.fillText(t.to,W/2,568);
+  const name=(S.name||'').trim();let fs=96;c.font='800 '+fs+'px '+DF;while(name&&c.measureText(name).width>1150&&fs>48){fs-=4;c.font='800 '+fs+'px '+DF}
+  c.fillStyle='#1d2a44';if(name)c.fillText(name,W/2,672);
+  c.strokeStyle='#c9a227';c.lineWidth=3;c.beginPath();c.moveTo(W/2-460,702);c.lineTo(W/2+460,702);c.stroke();
+  c.font='500 34px '+TF;c.fillStyle='#3b4660';c.fillText(t.b1(T().lv[S.diff]),W/2,768);c.fillText(t.b2,W/2,818);
+  const sc=total();for(let i=0;i<12;i++)star(c,W/2+(i-5.5)*58,872,25,i<sc?'#f2b705':'#dfe3ea');
+  c.font='700 30px '+TF;c.fillStyle='#1d2a44';c.fillText(t.score(sc),W/2,930);
+  const dX=ar?W-400:400,sX=ar?400:W-400,dateStr=new Date().toLocaleDateString(ar?'ar-OM':'en-GB',{year:'numeric',month:'long',day:'numeric'});
+  c.strokeStyle='#1d2a44';c.lineWidth=2;
+  c.font='700 34px '+TF;c.fillStyle='#1d2a44';c.fillText(dateStr,dX,1058);c.beginPath();c.moveTo(dX-200,1078);c.lineTo(dX+200,1078);c.stroke();
+  c.font='500 26px '+TF;c.fillStyle='#5b667e';c.fillText(t.date,dX,1114);
+  c.font='800 52px '+DF;c.fillStyle='#0f6e44';c.fillText(t.sign,sX,1060);c.beginPath();c.moveTo(sX-200,1078);c.lineTo(sX+200,1078);c.stroke();
+  c.font='500 26px '+TF;c.fillStyle='#5b667e';c.fillText(t.signL,sX,1114);
+  const cx=W/2,cy=1066;
+  c.beginPath();for(let i=0;i<48;i++){const a=i*Math.PI/24,rr=i%2?84:94;c.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}c.closePath();c.fillStyle='#c9a227';c.fill();
+  c.beginPath();c.arc(cx,cy,74,0,7);c.fillStyle='#0f6e44';c.fill();c.lineWidth=3;c.strokeStyle='#f6e3a1';c.beginPath();c.arc(cx,cy,64,0,7);c.stroke();
+  c.fillStyle='#fff';c.font='800 52px '+DF;c.fillText('H₂',cx,cy+12);
+  for(let i=0;i<3;i++)star(c,cx-24+i*24,cy-36,8,'#ffd23f');
+  c.font='700 18px '+TF;c.fillStyle='#fff';c.fillText(T().lv[S.diff],cx,cy+44);
+  c.font='500 20px '+TF;c.fillStyle='#8a93a6';c.fillText(t.id+' '+certNo,ar?380:W-380,140);
 }
 function cert(){
-  const t=S.stars.reduce((a,b)=>a+b,0),d=new Date().toLocaleDateString('ar-OM',{year:'numeric',month:'long',day:'numeric'});
-  const o=$('ov');o.hidden=false;
-  o.innerHTML=`<div class="card cert">${mascot(110,'mg3')}<h2>شهادة مهندس الهيدروجين الأخضر</h2><p>تُمنح هذه الشهادة إلى</p><div class="cname" id="cn"></div><input id="nm" maxlength="40" placeholder="اكتب اسمك هنا" aria-label="اسمك"><p>لأنه أكمل رحلة الهيدروجين الأخضر وتعلّم:</p><div class="chips">${NAMES.map(n=>'<span>'+n+'</span>').join('')}</div><div class="bigstars">${'★'.repeat(t)}<span style="color:#d8dde5">${'★'.repeat(12-t)}</span></div><p><b>${t} من 12 نجمة</b> · ${d}</p><button class="big alt" id="again">العب من جديد</button> <button class="big" id="close">إغلاق</button></div>`;
-  const nm=$('nm');nm.value=S.name;$('cn').textContent=S.name||'...';
-  nm.oninput=()=>{S.name=nm.value;$('cn').textContent=nm.value||'...'};
-  $('again').onclick=()=>{S.stars=[0,0,0,0];o.hidden=true;go(0)};
-  $('close').onclick=()=>{o.hidden=true};
+  const t=T().c,o=$('ov');o.hidden=false;o.dataset.lock='';
+  const d=new Date();certNo='GH2-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(Math.floor(1000+Math.random()*9000));
+  const inViewer=!!window.claude;
+  o.innerHTML=`<div class="card wide">${''}<h2>${t.head}</h2><label for="nm"><b>${t.name}</b></label><div style="margin-top:6px"><input id="nm" maxlength="40" placeholder="${t.ph}" autocomplete="name"></div><div class="certwrap"><canvas id="cv" aria-label="${t.title}"></canvas></div><p class="msg" id="cmsg" aria-live="polite"></p><div class="row"><button class="big" id="bPng">${t.png} (PNG)</button><button class="big alt" id="bPdf">${t.pdf}</button>${inViewer?'':`<button class="big white" id="bPrint">${t.print}</button>`}</div><div class="row"><button class="big white" id="again">${t.again}</button><button class="big dark" id="close">${t.close}</button></div></div>`;
+  const cv=$('cv'),nm=$('nm');nm.value=S.name;
+  let tm=0;const redraw=()=>drawCert(cv);redraw();
+  nm.oninput=()=>{S.name=nm.value;clearTimeout(tm);tm=setTimeout(redraw,120)};
+  const msg=r=>{$('cmsg').textContent=r===false?t.fail:r?t.saved:''};
+  const fname=ext=>'green-hydrogen-certificate'+((S.name.trim().replace(/[^A-Za-z0-9]+/g,''))?'-'+S.name.trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,''):'')+'.'+ext;
+  $('bPng').onclick=async()=>{await redraw();cv.toBlob(async b=>msg(await saveFile(fname('png'),b)),'image/png')};
+  $('bPdf').onclick=async()=>{$('cmsg').textContent=t.making;try{await redraw();await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,297,210);msg(await saveFile(fname('pdf'),pdf.output('blob')))}catch(e){msg(false)}};
+  if($('bPrint'))$('bPrint').onclick=async()=>{await redraw();const im=$('printImg');im.onload=()=>{try{window.print()}catch(e){}};im.src=cv.toDataURL('image/png')};
+  $('again').onclick=()=>{S.stars[S.diff]=[0,0,0,0];S.cur=0;closeOv();levelPicker(false)};
+  $('close').onclick=closeOv;
   party();
 }
 
 /* ---------- boot ---------- */
-window.claude?.hot?.snapshot?.(()=>({cur:S.cur,stars:S.stars,name:S.name}));
+window.claude?.hot?.snapshot?.(()=>({cur:S.cur,diff:S.diff,lang:S.lang,stars:S.stars,name:S.name}));
 function start(d){
-  if(d&&Array.isArray(d.stars)){S.stars=d.stars.map(n=>Math.max(0,Math.min(3,+n||0)));S.cur=Math.max(0,Math.min(3,+d.cur||0));S.name=String(d.name||'')}
-  renderNav();$('lvTitle').textContent=NAMES[S.cur];stage.style.background=['#5ec8f5','#e3f4ff','#b8e9c9','#5ec8f5'][S.cur];LV[S.cur]();
-  if(!(d&&Array.isArray(d.stars)))intro();
+  const has=d&&Array.isArray(d.stars)&&Array.isArray(d.stars[0]);
+  if(has){S.stars=[0,1,2].map(i=>[0,1,2,3].map(j=>Math.max(0,Math.min(3,+(d.stars[i]||[])[j]||0))));S.cur=Math.max(0,Math.min(3,+d.cur||0));S.diff=Math.max(0,Math.min(2,+d.diff||0));S.lang=d.lang==='en'?'en':'ar';S.name=String(d.name||'')}
+  else{let l=null;try{l=localStorage.getItem('gh2lang')}catch(e){}const q=new URLSearchParams(location.search).get('lang');S.lang=(q||l)==='en'?'en':'ar'}
+  go(S.cur);
+  if(!has)levelPicker(true);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
